@@ -1,0 +1,7 @@
+tdh7_driver:
+  ros__parameters:
+    port: /dev/ttyUSB0          # CH343 on the Waveshare board; /dev/ttyACM0 on some hosts
+    baud: 115200
+    stream_hz: 30
+    torque_on_start: false
+    frame_id: tdh7_hand

@@ -1,0 +1,28 @@
+{
+ "finger_close_s": 0.89,
+ "thumb_close_s": 0.75,
+ "finger_spool_deg": 200,
+ "T_hold": 74,
+ "T_peak": 117,
+ "SF_hold": 2.9,
+ "SF_peak": 1.8,
+ "pinch_N": 6.5,
+ "pinch_peak_N": 10.9,
+ "pinch_margin": 1.59,
+ "pinch_peak_margin": 2.66,
+ "tripod_margin": 3.2,
+ "power_margin": 17.1,
+ "power_forces": [
+  9.0,
+  0.0,
+  8.5
+ ],
+ "etas": [
+  0.75,
+  0.64,
+  0.55
+ ],
+ "I_hold": 1.06,
+ "I_peak": 1.57,
+ "thumb_tip": 11.3
+}

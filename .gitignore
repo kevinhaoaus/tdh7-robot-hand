@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.tmp
+.vscode/
+.pio/
+build/
+install/
+log/
+~$*

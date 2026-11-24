@@ -1,0 +1,1085 @@
+[
+ {
+  "part": "index_proximal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; pivot bores horizontal (3 mm, print as-is)",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   69.2,
+   19.8,
+   18.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 12.3
+ },
+ {
+  "part": "index_middle",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   47.9,
+   18.8,
+   17.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 6.0
+ },
+ {
+  "part": "index_distal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; FSR pocket ceiling bridges",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   37.9,
+   17.8,
+   17.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 5.9
+ },
+ {
+  "part": "index_yoke",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "under the spread lever (paint-on)",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   33.9,
+   24.4,
+   22.6
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 6.5
+ },
+ {
+  "part": "index_tip_pad",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "open side up",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   21.9,
+   21.0,
+   10.1
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.9
+ },
+ {
+  "part": "index_pad_proximal",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   23.1,
+   17.8,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.6
+ },
+ {
+  "part": "index_pad_middle",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   3.6,
+   16.8,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.1
+ },
+ {
+  "part": "middle_proximal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; pivot bores horizontal (3 mm, print as-is)",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   73.4,
+   20.4,
+   19.4
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 14.2
+ },
+ {
+  "part": "middle_middle",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   52.0,
+   19.4,
+   18.4
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 7.3
+ },
+ {
+  "part": "middle_distal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; FSR pocket ceiling bridges",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   39.5,
+   18.4,
+   17.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 6.6
+ },
+ {
+  "part": "middle_yoke",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "under the boss overhang only",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   34.2,
+   20.4,
+   22.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 6.7
+ },
+ {
+  "part": "middle_tip_pad",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "open side up",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   22.5,
+   21.6,
+   10.3
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.0
+ },
+ {
+  "part": "middle_pad_proximal",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   26.1,
+   18.4,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.7
+ },
+ {
+  "part": "middle_pad_middle",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   6.7,
+   17.4,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.2
+ },
+ {
+  "part": "ring_proximal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; pivot bores horizontal (3 mm, print as-is)",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   69.2,
+   19.8,
+   18.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 12.3
+ },
+ {
+  "part": "ring_middle",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   50.3,
+   18.8,
+   17.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 6.5
+ },
+ {
+  "part": "ring_distal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; FSR pocket ceiling bridges",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   37.9,
+   17.8,
+   17.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 5.9
+ },
+ {
+  "part": "ring_yoke",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "under the spread lever (paint-on)",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   33.9,
+   26.9,
+   22.6
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 6.5
+ },
+ {
+  "part": "ring_tip_pad",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "open side up",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   21.9,
+   21.0,
+   10.1
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.9
+ },
+ {
+  "part": "ring_pad_proximal",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   23.1,
+   17.8,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.6
+ },
+ {
+  "part": "ring_pad_middle",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   6.0,
+   16.8,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.1
+ },
+ {
+  "part": "little_proximal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; pivot bores horizontal (3 mm, print as-is)",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   57.3,
+   17.4,
+   16.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 7.0
+ },
+ {
+  "part": "little_middle",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   40.9,
+   16.5,
+   15.7
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 3.5
+ },
+ {
+  "part": "little_distal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down; FSR pocket ceiling bridges",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   34.0,
+   15.7,
+   14.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 4.1
+ },
+ {
+  "part": "little_yoke",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "under the spread lever (paint-on)",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   32.8,
+   20.7,
+   21.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 4.7
+ },
+ {
+  "part": "little_tip_pad",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "open side up",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   20.3,
+   18.9,
+   9.1
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.7
+ },
+ {
+  "part": "little_pad_proximal",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   15.7,
+   15.4,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.3
+ },
+ {
+  "part": "little_pad_middle",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "glue with CA gel",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   0.9,
+   14.5,
+   2.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.0
+ },
+ {
+  "part": "idler_r9.0",
+  "qty": 5,
+  "material": "PETG",
+  "orientation": "MCP x4 + thumb MCP",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   20.5,
+   20.5,
+   6.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.7
+ },
+ {
+  "part": "idler_r6.5",
+  "qty": 5,
+  "material": "PETG",
+  "orientation": "PIP x4 + thumb IP",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   15.4,
+   15.4,
+   6.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.9
+ },
+ {
+  "part": "idler_r4.5",
+  "qty": 4,
+  "material": "PETG",
+  "orientation": "DIP x4",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   11.4,
+   11.4,
+   6.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.5
+ },
+ {
+  "part": "thumb_proximal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   58.9,
+   21.6,
+   20.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 10.7
+ },
+ {
+  "part": "thumb_distal",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   47.0,
+   20.5,
+   19.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 9.9
+ },
+ {
+  "part": "thumb_tip_pad",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "open side up",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   26.1,
+   23.7,
+   11.4
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.3
+ },
+ {
+  "part": "thumb_carrier",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "spigot end down",
+  "supports": "tree supports under the arm and the spigot shoulder",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   29.2,
+   51.6,
+   59.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 18.6
+ },
+ {
+  "part": "palm_frame",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "palmar face down",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   88.1,
+   106.6,
+   26.7
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 91.8
+ },
+ {
+  "part": "palm_cover",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "dorsal face down",
+  "supports": "organic, under the ledge over the bar channel",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   88.0,
+   100.0,
+   16.2
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 39.6
+ },
+ {
+  "part": "spread_bar",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "flat",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   47.0,
+   94.0,
+   2.4
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 7.9
+ },
+ {
+  "part": "wrist_plate",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "ferrule face down (pockets open to the bed side are bridged by 4.5 mm)",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   34.2,
+   100.0,
+   22.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 49.0
+ },
+ {
+  "part": "palm_pad",
+  "qty": 1,
+  "material": "TPU 95A",
+  "orientation": "flat",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 3,
+  "infill": "15% gyroid",
+  "top_bottom": "4/4",
+  "bbox": [
+   72.0,
+   88.0,
+   3.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 13.7
+ },
+ {
+  "part": "forearm_front",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "servo recess face down, redirect blocks up",
+  "supports": "paint-on (or tree) supports under all 13 seat bosses / nut collars (no print chins); keep supports out of the tendon slots and bearing pockets",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   236.0,
+   74.0,
+   37.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 100.5
+ },
+ {
+  "part": "forearm_rear",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "flat face down, columns up",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   236.0,
+   74.0,
+   36.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 58.5
+ },
+ {
+  "part": "forearm_cap",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "top face down, gussets up",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   90.5,
+   104.0,
+   46.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 41.7
+ },
+ {
+  "part": "housing_comb",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "flat",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   38.0,
+   95.2,
+   6.1
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 11.3
+ },
+ {
+  "part": "spool_finger_R9",
+  "qty": 4,
+  "material": "PETG",
+  "orientation": "horn face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   25.0,
+   25.0,
+   8.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 2.7
+ },
+ {
+  "part": "spool_thumb_R7",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "horn face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   21.0,
+   21.0,
+   8.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.7
+ },
+ {
+  "part": "spool_abd_R6",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "horn face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   19.0,
+   19.0,
+   8.9
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.3
+ },
+ {
+  "part": "spool_spread_R5.5",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "single groove",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   18.0,
+   18.0,
+   4.7
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.6
+ },
+ {
+  "part": "spool_adaptor_R9",
+  "qty": 4,
+  "material": "PETG",
+  "orientation": "horn face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   25.0,
+   25.0,
+   5.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.1
+ },
+ {
+  "part": "spool_adaptor_R7",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "horn face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   21.0,
+   21.0,
+   5.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.8
+ },
+ {
+  "part": "spool_adaptor_R6",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "horn face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   19.0,
+   19.0,
+   5.8
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.6
+ },
+ {
+  "part": "spool_adaptor_R5.5",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "horn face down",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   18.0,
+   18.0,
+   4.3
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.6
+ },
+ {
+  "part": "extensor_spring_sleeve",
+  "qty": 6,
+  "material": "PETG",
+  "orientation": "upright, knurl cup down (lip bridges the cup)",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   11.0,
+   11.0,
+   28.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.4
+ },
+ {
+  "part": "tension_tool",
+  "qty": 4,
+  "material": "PETG",
+  "orientation": "upright, top end down; 3 stay parked (spread, little_flex, thumb_flex) + 1 loose",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   12.4,
+   11.0,
+   18.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.9
+ },
+ {
+  "part": "tension_tool_sleeve",
+  "qty": 2,
+  "material": "PETG",
+  "orientation": "upright, top end down; 1 stays parked (little_ext) + 1 loose",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   14.8,
+   14.0,
+   18.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 1.3
+ },
+ {
+  "part": "stand_tray",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "floor down; 3 walls OK",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   205.0,
+   240.0,
+   46.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 187.8
+ },
+ {
+  "part": "stand_lid",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "flat",
+  "supports": "none",
+  "layer": 0.2,
+  "walls": 4,
+  "infill": "25% gyroid",
+  "top_bottom": "5/5",
+  "bbox": [
+   205.0,
+   240.0,
+   10.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 134.4
+ }
+]
