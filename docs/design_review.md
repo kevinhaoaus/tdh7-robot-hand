@@ -36,20 +36,26 @@ Supporting choices that keep it exact: tendons cross every abduction axis on the
 
 **Passive shaping springs (added; not in the spec).** A closed antagonistic loop on three underactuated joints has no defined free-space posture: the motor fixes Σ r_iθ_i only. Small extension springs on dorsal leash drums at PIP and DIP fix the curl shape (rates in `params.JOINT_SPRING_K`). MCP has no spring, so it leads the closing motion and PIP/DIP follow — a good enveloping sequence.
 
-## 5. Force and speed budget (hold cap 35% of stall, peak cap 55% for ≤ 10 s)
+## 5. Force and speed budget (revised 25% nominal hold)
 
-| Quantity | Value |
+See `analysis/force_budget_results.md` for the regenerated calculation. At 7.4 V,
+25% of 19.5 kg·cm stall is 4.875 kg·cm (0.478 N·m), below the published 5 kg·cm
+rated load. The previous 35% setting exceeded that rating. Register percentage is
+not a calibrated torque measurement; verify temperature and force on the actual servo.
+
+| Quantity | Model estimate |
 |---|---|
-| Finger close time, free space | **0.89 s** (spool 200° of the 360° single-turn range) |
-| Thumb close time | 0.75 s |
-| Flexor tension hold / peak | 74 N / 117 N; tendon SF 2.9 / 1.8 (servo torque limit written at every boot) |
-| Two-finger pad pinch | 6.5 N tip → **1.59× continuous, 2.66× peak** vs 500 g (μ = 0.6) |
-| Tripod pinch | **3.2×** continuous |
-| Power / cylindrical grasp | **17×** (middle phalanx unloads — normal for underactuated wraps; carried by proximal + distal contacts) |
-| Thumb tip force | 11.3 N (> index 6.5 N, thumb is not the limit) |
-| Current | 1.06 A/servo at hold, 5.3 A for five digits, 10 A fuse |
+| Finger free close | 0.87 s, 31.4 mm pull, 200° spool rotation |
+| Thumb free close | 0.74 s, 20.6 mm pull, 169° spool rotation |
+| Finger tension, nominal hold / peak | 53 / 117 N |
+| Index pad force, nominal hold / peak | 5.1 / 11.7 N |
+| Two-pad tangential grip, μ=0.6 | 6.2 N nominal hold; insufficient evidence for a particular RJ45 connector |
+| Thumb tip force, nominal hold | 8.7 N |
+| Five servos holding, approximate | 4.1 A |
 
-The pinch model is deliberately conservative (only MCP torque reacts the tip load).
+The firmware's 55% peak setting and 10-second timeout are not a validated thermal duty
+cycle. Neither theoretical slip loads nor the arm's 2 kg payload establishes structural
+capacity or Ethernet-removal capability.
 
 ## 6. Cost
 
@@ -57,7 +63,7 @@ The pinch model is deliberately conservative (only MCP torque reacts the tip loa
 
 ## 7. Spec items flagged / changed
 
-1. **Two-finger pinch meets 2× only for short holds** (≤ 10 s at the peak cap); continuously 1.59×. Tripod and power meet 2× continuously. Upgrade path: STS3215 12 V (30 kg·cm, same price) + 3S battery → ≈2.6× continuous.
+1. **Two-finger pinch has little modeled margin:** about 1.26× against the old 500 g target at nominal hold. Do not substitute a 12 V servo/battery without rechecking torque, power, tendon loads and firmware limits.
 2. **Backdrivability**: a 1:345 gearbox is not backdrivable. Delivered instead: extensor series spring (flexion direction), servo torque limit plus firmware yield-on-load (extension direction), thermal and current derating.
 3. **Shaping springs at PIP/DIP added** (Section 4).
 4. **Lined housings across the wrist** instead of bare PTFE (Section 3).
@@ -124,3 +130,181 @@ All of these are fixed. `python cad/check_interference.py` re-verifies the hand 
 **Tower.** The redirect blocks route every housing clear of the spools and blocks above it, with bend radius ≥ 25 mm; bearings ride on M3×12 axle screws thread-formed into the block, and each adjuster turns through a captive M5 nut; see `cad/forearm_stand.py`, `cad/housing_routes.py` and the cut-length table in the assembly guide.
 
 **Contact, not interference.** Fingertips closing onto the palm in a fist, and digits meeting in opposition, are grasp contacts: the underactuated fingers stop on contact. Spreading curled fingers is a real collision, because past ~60 % curl the distal links sit behind the abduction axis. The firmware therefore caps spread (full up to 600 curl, zero by 750) and holds finger curl at 600 until the spread has retracted.
+
+## 10. Arm mounting, Fusion exchange, and UMI review (2026-11-30)
+
+The requested direction remains a five-finger tendon hand. Seven independent actuators
+are the current cost/complexity baseline; the many passive finger joints are not
+independently controlled DOFs. This review adds mounting interfaces and corrects
+exchange/audit issues; it does not certify a working Ethernet-unplugging hand.
+
+### What was verified and corrected
+
+- The original STEP reviewed before the Kit A changes had 152 components. Its forearm front, rear and cap have no
+  intersections above 0.05 mm³ with any other component in the exported pose.
+  This does not verify screw insertion/tool access, clearances under load, or all motion.
+  The two supplied screenshots cannot be conclusively matched to named component pairs.
+- Thirteen bearing/axle pairs each falsely overlapped by about 18.096 mm³ because the
+  bearing models were solid discs. Added the 3 mm bores to the 12 × 4 mm bearing models
+  and refreshed those components in the assembly. No printable hand geometry was removed.
+- Small overlaps at housing/adjuster and housing/tool transitions also occur in the
+  simplified hardware envelopes; they remain review items, not proof of a printable-part
+  collision. `audit_step.py` reports overlaps without silently accepting them.
+- The original hand checker samples eight poses (three with `--quick`), excludes the
+  tower hardware, and treats some penetrations as grasp contact. It is not a continuous
+  collision or physical tendon simulation. Earlier “full range” claims are too strong.
+- Full builds now export STEP independently of rendering. Previously `--no-render`
+  could leave an old STEP next to newly generated STLs.
+
+### Mounts and Fusion workflow
+
+`cad/mounts.py` defines two optional parts, with dimensions in `cad/params.py`:
+
+- **GoPro connector:** a three-prong fork with a 5.3 mm M5 clearance bore, nominal
+  3.0 mm tabs and 3.2 mm gaps. These are editable prototype fit assumptions, not a
+  measured guarantee for the user's Frame. Use a loose M5 nut and appropriate
+  thumbscrew. Check mating clearance, clamping and camera angular stability with the
+  actual hardware before recording. The bridge uses the existing rear cover screws
+  at palm (10, −45) and (10, +45) mm. Its 5 mm thickness requires screws 5 mm longer
+  than the existing selection, while retaining the original insert engagement and
+  avoiding bottoming. Other cover screw positions remain accessible in plan view.
+- **Arm base plate:** 90 × 110 × 8 mm, with the four existing tower mounting holes,
+  underside head counterbores and a 24 × 32 mm cable opening. The robot bolt pattern
+  is deliberately blank for editing in Fusion. Choose screw lengths from the actual
+  stack/insert engagement; the old stand screw length is not automatically correct.
+  The plate has not undergone structural or fatigue validation.
+
+The HERO5 Black uses its existing Frame to connect to this fork; no camera case is
+included. See the [official HERO5 mounting instructions](https://gopro.com/content/dam/help/hero5-black/manuals/HERO5Black_UM_ENG_REVB_Web.pdf).
+The camera itself, its sweep envelope, connector cables and optical field of view are
+not modeled or clearance-validated.
+
+`cad_out/parts/` holds newly built parts in their source coordinates; `cad_out/fusion/`
+holds the split robot assembly in assembled coordinates. Import the latter at the
+origin to preserve placement. In Fusion, add sketches/hole features or use direct
+solid editing; create joints explicitly. Neither STEP form contains an F3D timeline.
+`robot_assembly.step` removes the battery stand, so electronics and power must be
+relocated on the robot. The user's 2 kg payload is a design constraint, not a measured
+mass or load rating: weigh the full tool including camera, servos, wiring and adapters,
+then check the selected arm's wrist moment and inertia limits as well as mass.
+
+### Thumb and Ethernet task
+
+The thumb carrier rotates about its base axis over 0–60°; thumb flexion has a separate
+actuator. There is no independent axial twist joint, and its flexion-plane tilt is fixed
+at 35°. CAD applies the rotation directly; it does not demonstrate tendon transmission,
+return motion, friction, backlash or stiffness. Validate the carrier and its two drum
+tendons as an isolated mechanism before claiming opposition works on hardware.
+
+Ethernet removal requires latch depression, a stable pinch on the plug, a controlled
+pull and release detection. A small latch-contact feature and measured fingertip
+position/force performance need a fixture trial. Servo/spool position alone does not
+measure the pose of an underactuated tendon finger under contact. Current FSR estimates
+and seven normalized actuator commands do not establish this precision. More DOFs alone
+would not establish it either. No Ethernet-unplugging capability is claimed here.
+
+### UMI compatibility boundary
+
+The [UMI paper](https://umi-gripper.github.io/umi.pdf) uses matching handheld and robot
+parallel-jaw fingers/camera placement, continuous gripper width, wrist images, visual-inertial
+pose tracking, and latency alignment. It includes fisheye optics and side mirrors.
+Its actions are end-effector pose plus opening width; they do not label five independent
+finger motions. A five-finger implementation therefore needs a measured grasp mapping
+and new demonstrations or suitable additional hand-state supervision. This is an
+adaptation, not an exact reproduction or a claim that existing policies transfer.
+
+The [reference implementation](https://github.com/real-stanford/universal_manipulation_interface)
+provides SLAM processing, replay-buffer generation, policy training and robot deployment.
+The HERO5 connector is mechanical only: HERO5 recording/IMU extraction, live video,
+lens calibration and compatibility with that software have not been tested. The paper's
+robot camera setup uses HERO9; substituting HERO5 needs validation before data collection.
+
+## 11. Actuation, controller and the supplied CREEYA Kit A
+
+**Servo baseline:** seven STS3215-C001 7.4 V TTL bus servos. Keep one per finger
+flexion (four), one thumb flexion, one thumb base swing and one spread actuator.
+Each body is 45.2 × 24.7 × 35 mm and about 55 g (385 g for seven, excluding wiring
+and horns). Manufacturer rated torque is 5 kg·cm versus 19.5 kg·cm stall at 7.4 V.
+The 12-bit encoder measures the servo shaft; it does not measure fingertip position.
+See the [manufacturer's specification](https://files.seeedstudio.com/products/Feetech/108090023_STS3215-C001_Datasheet.pdf).
+No servo purchase or motor substitution was made.
+
+**Spools:** retain radii 9 mm for the four fingers, 7 mm for thumb flexion, 6 mm for
+thumb base motion and 5.5 mm for spread. Finger travel is 31.4 mm (200° at 9 mm),
+so a typical 180° hobby servo is not a direct substitute. Smaller spools increase
+line force but need more rotation and do not remove tendon hysteresis. At the revised
+nominal hold torque the ideal finger tension is 53 N; the force model estimates
+4.3 N at the index pad after its assumed routing losses and return preload.
+Measure actual latch depression and unplug force on the specific cable/switch before
+sizing for that task; the friction and contact geometry are not established by CAD.
+
+**Controller:** retain the ESP32 bus controller and existing firmware for the simplest
+path. Arduino IDE can program that ESP32. An Uno/Mega would need a firmware port
+and a compatible half-duplex TTL bus interface; the servo signal is not hobby PWM.
+A Raspberry Pi can run the host/ROS layer over USB serial to the ESP32. Do not assume
+the Pi can run the reference UMI policy at the required inference rate; measure it or
+use a separate GPU host. Keep the servo power supply separate from the Pi/Arduino
+logic supply and share the required reference ground through the controller interface.
+
+For a bench/arm build, use regulated 7.4 V within the selected servo's specification.
+Seven servos at published 2.5 A stall total 17.5 A; a current-limited supply with around
+20 A capacity is a planning allowance, not permission to pass that current through a
+single servo cable or controller connector. Size fused power branches/distribution for
+their actual ratings. A fully charged 2S pack is 8.4 V, above the cited rated input
+range; the old direct-battery setup must not be assumed valid for this exact variant.
+The existing firmware/BOM battery circuit has not been converted to a regulated system.
+
+**Fishing line:** use low-stretch braided UHMWPE, nominal 0.6 mm / approximately
+100 lb class as the existing model assumes. Verify the actual diameter, knot strength,
+creep and abrasion at guides; fishing-line labels alone do not establish those values.
+The existing 1.0 mm liner ID constrains line choice. Nylon monofilament's stretch would
+need a different compliance/calibration budget. Pre-stretch and test the chosen knots.
+
+**Kit A revision:** the initial fit objections below have been resolved for the
+spread and series-return applications. See section 12 and the generated spring report.
+The rest of section 11's controller and tendon recommendations remain applicable.
+
+## 12. Kit A calculation and redesigned seats
+
+The supplied dimensions support an engineering force estimate; active-coil count is
+still an explicit assumption. `cad/spring_specs.py` uses the standard equation
+k = G d⁴ / [8 (OD−d)³ Na], with G = 69,000 N/mm² for stainless spring wire.
+[MISUMI spring design reference](https://in.misumi-ec.com/pdf/tech/mech/p2813.pdf).
+The full 15-size table is in `analysis/kit_a_spring_results.md` and JSON alongside it.
+Metric sizes in the user's image take precedence over the coarsely rounded inch listing.
+
+For a 0.5 × 6 × 20 mm spring, 10–14 active coils give k = 0.231–0.324 N/mm:
+1.85–2.59 N at 8 mm compression. The nominal 12-coil assumption gives 2.16 N.
+This can provide a light tendon return; it cannot be called the old 8 N preload.
+The model and firmware fallback preload now use the revised estimate. Positive
+calculated remaining preload is not a guarantee against friction, hysteresis or derailment.
+
+The physical changes are:
+
+- **Spread:** two 0.3 × 4 × 15 mm springs. The existing outer palm thickness is
+  preserved. Local reliefs in the frame and cover surround the larger springs and
+  integral 4.8 mm slider seats. Fixed-to-moving seat spacing is 11 mm at rest and
+  7.8 mm at full spread. With 9 assumed active coils, force is 0.61–1.10 N per spring.
+  Estimated solid height is 3.3 mm, leaving 4.5 mm geometric margin at full stroke.
+  The cover still opens to install the spring and slider together. Check return force
+  against printed-guide friction; this is weaker than the former 3 N-per-spring assumption.
+- **Series return:** six 0.5 × 6 × 20 mm springs inside the existing 6.4 mm sleeve bore.
+  Each new sliding seat is 6.1 mm OD with a 4.6 mm spring pilot and a shallow 5.1 mm
+  ferrule pocket. It bridges the 5 mm spring bore so the 4.9 mm ferrule cannot fall through.
+  A 2.2 mm central hole passes the tendon. Start with a 12 mm installed spring length;
+  at 4.1 mm modeled take-up the spring length becomes 16.1 mm and predicted force is
+  about 1.05 N. Recheck housing insertion/cut lengths for the added seat thickness.
+- **Assembly representation:** the six sleeves now use their actual hollow printed
+  geometry instead of solid-cylinder envelopes, and the six new seats are included.
+  Spring rates and physical strength remain estimates, not certified supplier ratings.
+
+Both selected spring types are available in the user's kit (15 of each size; eight
+springs total used). No changes to overall finger widths are required for these two
+applications. The nine finger-joint shaping springs remain extension springs: a
+compression-only finger mechanism has not been substituted or claimed in this revision.
+
+Tests sweep the spread slider and spring envelopes over five positions and the series
+seat over three take-up positions. Tests check solid validity, separation, coil-bind
+margin, known analytical rates and agreement between the firmware and model preload.
+The complete exported assembly is also re-audited separately. No physical force,
+wear, buckling or cycle-life test has been performed.

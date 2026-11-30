@@ -1,0 +1,137 @@
+[
+  {
+    "wire_mm": 0.3,
+    "od_mm": 4,
+    "free_length_mm": 10,
+    "assumed_active_coils": 6,
+    "estimated_rate_n_mm": 0.22987286044261937,
+    "force_at_5mm_n": 1.1493643022130968,
+    "estimated_solid_height_mm": 2.4
+  },
+  {
+    "wire_mm": 0.3,
+    "od_mm": 4,
+    "free_length_mm": 15,
+    "assumed_active_coils": 9,
+    "estimated_rate_n_mm": 0.1532485736284129,
+    "force_at_5mm_n": 0.7662428681420645,
+    "estimated_solid_height_mm": 3.3
+  },
+  {
+    "wire_mm": 0.3,
+    "od_mm": 4,
+    "free_length_mm": 20,
+    "assumed_active_coils": 12,
+    "estimated_rate_n_mm": 0.11493643022130969,
+    "force_at_5mm_n": 0.5746821511065484,
+    "estimated_solid_height_mm": 4.2
+  },
+  {
+    "wire_mm": 0.3,
+    "od_mm": 4,
+    "free_length_mm": 25,
+    "assumed_active_coils": 15,
+    "estimated_rate_n_mm": 0.09194914417704775,
+    "force_at_5mm_n": 0.45974572088523874,
+    "estimated_solid_height_mm": 5.1
+  },
+  {
+    "wire_mm": 0.3,
+    "od_mm": 4,
+    "free_length_mm": 30,
+    "assumed_active_coils": 18,
+    "estimated_rate_n_mm": 0.07662428681420645,
+    "force_at_5mm_n": 0.3831214340710323,
+    "estimated_solid_height_mm": 6.0
+  },
+  {
+    "wire_mm": 0.4,
+    "od_mm": 5,
+    "free_length_mm": 10,
+    "assumed_active_coils": 6,
+    "estimated_rate_n_mm": 0.37807183364839336,
+    "force_at_5mm_n": 1.8903591682419667,
+    "estimated_solid_height_mm": 3.2
+  },
+  {
+    "wire_mm": 0.4,
+    "od_mm": 5,
+    "free_length_mm": 15,
+    "assumed_active_coils": 9,
+    "estimated_rate_n_mm": 0.2520478890989289,
+    "force_at_5mm_n": 1.2602394454946444,
+    "estimated_solid_height_mm": 4.4
+  },
+  {
+    "wire_mm": 0.4,
+    "od_mm": 5,
+    "free_length_mm": 20,
+    "assumed_active_coils": 12,
+    "estimated_rate_n_mm": 0.18903591682419668,
+    "force_at_5mm_n": 0.9451795841209834,
+    "estimated_solid_height_mm": 5.6000000000000005
+  },
+  {
+    "wire_mm": 0.4,
+    "od_mm": 5,
+    "free_length_mm": 25,
+    "assumed_active_coils": 15,
+    "estimated_rate_n_mm": 0.15122873345935733,
+    "force_at_5mm_n": 0.7561436672967867,
+    "estimated_solid_height_mm": 6.800000000000001
+  },
+  {
+    "wire_mm": 0.4,
+    "od_mm": 5,
+    "free_length_mm": 30,
+    "assumed_active_coils": 18,
+    "estimated_rate_n_mm": 0.12602394454946445,
+    "force_at_5mm_n": 0.6301197227473222,
+    "estimated_solid_height_mm": 8.0
+  },
+  {
+    "wire_mm": 0.5,
+    "od_mm": 6,
+    "free_length_mm": 10,
+    "assumed_active_coils": 6,
+    "estimated_rate_n_mm": 0.540007513148009,
+    "force_at_5mm_n": 2.700037565740045,
+    "estimated_solid_height_mm": 4.0
+  },
+  {
+    "wire_mm": 0.5,
+    "od_mm": 6,
+    "free_length_mm": 15,
+    "assumed_active_coils": 9,
+    "estimated_rate_n_mm": 0.36000500876533936,
+    "force_at_5mm_n": 1.8000250438266967,
+    "estimated_solid_height_mm": 5.5
+  },
+  {
+    "wire_mm": 0.5,
+    "od_mm": 6,
+    "free_length_mm": 20,
+    "assumed_active_coils": 12,
+    "estimated_rate_n_mm": 0.2700037565740045,
+    "force_at_5mm_n": 1.3500187828700225,
+    "estimated_solid_height_mm": 7.0
+  },
+  {
+    "wire_mm": 0.5,
+    "od_mm": 6,
+    "free_length_mm": 25,
+    "assumed_active_coils": 15,
+    "estimated_rate_n_mm": 0.2160030052592036,
+    "force_at_5mm_n": 1.080015026296018,
+    "estimated_solid_height_mm": 8.5
+  },
+  {
+    "wire_mm": 0.5,
+    "od_mm": 6,
+    "free_length_mm": 30,
+    "assumed_active_coils": 18,
+    "estimated_rate_n_mm": 0.18000250438266968,
+    "force_at_5mm_n": 0.9000125219133484,
+    "estimated_solid_height_mm": 10.0
+  }
+]

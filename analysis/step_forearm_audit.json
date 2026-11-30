@@ -1,0 +1,7 @@
+{
+  "source": "/Users/ethan.k/Desktop/CodingNStuff/python/tdh7-robot-hand/cad_out/assembly.step",
+  "scope_prefix": "forearm",
+  "note": "Single exported pose; all overlaps require review, including hardware envelopes.",
+  "invalid": [],
+  "overlaps": []
+}

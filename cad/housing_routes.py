@@ -380,9 +380,17 @@ def axle_screw_solids(routes=None):
 
 
 def pulleys(routes=None):
-    """623VV bearings as plain 12 x 4 discs."""
-    return [(f"bearing_{r['entry']}", _cyl(_add(r["C"], r["axis"], -PULLEY_W / 2), r["axis"], PULLEY_W, PULLEY_OD))
-            for r in layout(routes)]
+    """623VV bearings: 12 mm OD, 4 mm wide, 3 mm axle bore.
+
+    A solid disc falsely overlaps its own screw in section/interference views.
+    """
+    out = []
+    for r in layout(routes):
+        start = _add(r["C"], r["axis"], -PULLEY_W / 2)
+        outer = _cyl(start, r["axis"], PULLEY_W, PULLEY_OD)
+        bore = _cyl(_add(start, r["axis"], -0.1), r["axis"], PULLEY_W + 0.2, 3.0)
+        out.append((f"bearing_{r['entry']}", outer.cut(bore)))
+    return out
 
 
 def adjusters(routes=None):
@@ -391,8 +399,23 @@ def adjusters(routes=None):
         out.append((f"nut5_{r['entry']}", nut_hex(r, NUT5_AF, NUT5_T)))
         out.append((f"adjuster_{r['entry']}", _cyl(r["nut_end"], r["d"], ADJ_L, ADJ_D)))
         if r["sleeved"]:
-            out.append((f"sleeve_{r['entry']}", _cyl(r["sleeve0"], r["d"], SLEEVE_L, SLEEVE_D)))
+            out.append((f"sleeve_{r['entry']}", along_axis(FS.extensor_spring_sleeve().val(), r["sleeve0"], r["d"])))
+            # Installed 20 mm spring at 8 mm compression; sleeve floor is cup + 1.6.
+            seat_z = SLEEVE_CUP + 1.6 + P.KIT_SERIES.free_length - P.EXT_SPRING_PRECOMP
+            out.append((f"spring_seat_{r['entry']}", along_axis(FS.spring_ferrule_seat().val(),
+                        _add(r["sleeve0"], r["d"], seat_z), r["d"])))
     return out
+
+
+def along_axis(shape, origin, direction):
+    """Place local +Z along direction using the same rotation as the parked tools."""
+    z, d = cq.Vector(0, 0, 1), cq.Vector(*direction).normalized()
+    axis = z.cross(d)
+    if axis.Length > 1e-9:
+        shape = shape.rotate(cq.Vector(0, 0, 0), axis, math.degrees(math.acos(max(-1, min(1, z.dot(d))))))
+    elif z.dot(d) < 0:
+        shape = shape.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 180)
+    return shape.translate(cq.Vector(*origin))
 
 
 def tool_corridor(r):

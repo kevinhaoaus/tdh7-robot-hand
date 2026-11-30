@@ -11,13 +11,15 @@ import params as P
 import finger as F
 import hand_parts as HP
 import forearm_stand as FS
+import mounts as M
 import lib
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 STL = os.path.join(ROOT, "stl")
 DOCS = os.path.join(ROOT, "docs")
 IMG = os.path.join(DOCS, "img")
-for d in (STL, DOCS, IMG, os.path.join(ROOT, "cad_out")):
+STEP_PARTS = os.path.join(ROOT, "cad_out", "parts")
+for d in (STL, DOCS, IMG, STEP_PARTS):
     os.makedirs(d, exist_ok=True)
 
 BED = (250.0, 220.0, 270.0)   # Prusa Core One
@@ -80,10 +82,13 @@ CATALOG["spool_adaptor_R7"] = (lambda: FS.spool_adaptor(P.SPOOL_R_THUMB, 2), 1, 
 CATALOG["spool_adaptor_R6"] = (lambda: FS.spool_adaptor(P.SPOOL_R_ABD, 2), 1, "flat", "none", PETG_STRONG, "horn face down")
 CATALOG["spool_adaptor_R5.5"] = (lambda: FS.spool_adaptor(P.SPOOL_R_SPREAD, 1), 1, "flat", "none", PETG_STRONG, "horn face down")
 CATALOG["extensor_spring_sleeve"] = (FS.extensor_spring_sleeve, 6, "flat", "none", PETG_STRONG, "upright, knurl cup down (lip bridges the cup)")
+CATALOG["spring_ferrule_seat"] = (FS.spring_ferrule_seat, 6, "flip", "none", PETG_STRONG, "ferrule face down; 6 mm Kit A spring pilot up")
 CATALOG["tension_tool"] = (FS.tension_tool, 4, "flip", "none", PETG_STRONG, "upright, top end down; 3 stay parked (spread, little_flex, thumb_flex) + 1 loose")
 CATALOG["tension_tool_sleeve"] = (FS.tension_tool_sleeve, 2, "flip", "none", PETG_STRONG, "upright, top end down; 1 stays parked (little_ext) + 1 loose")
 CATALOG["stand_tray"] = (FS.stand_tray, 1, "flat", "none", PETG, "floor down; 3 walls OK")
 CATALOG["stand_lid"] = (FS.stand_lid, 1, "flat", "none", PETG, "flat")
+CATALOG["gopro_connector"] = (M.gopro_connector, 1, "flat", "bridge the M5 bore", PETG_STRONG, "base down; prototype fit to HERO5 Frame")
+CATALOG["arm_base_plate"] = (M.arm_base_plate, 1, "flip", "none", PETG_STRONG, "counterbores up; add robot bolt pattern in Fusion")
 
 DENS = {"PETG": 1.27, "TPU 95A": 1.21}
 
@@ -110,6 +115,8 @@ def build(names=None):
             raise lib.GeometryError(f"{name}: {e}") from None
         shp = fix(sol.val())
         built[name] = shp
+        # Preserve analytic faces and original design coordinates for Fusion editing.
+        cq.exporters.export(shp, os.path.join(STEP_PARTS, f"{name}.step"))
         o = orient(shp, how)
         path = os.path.join(STL, f"{name}.stl")
         cq.exporters.export(cq.Workplane().add(o), path, tolerance=0.02, angularTolerance=0.15)
@@ -246,7 +253,7 @@ def tower_hardware(built=None):
     return items
 
 
-def full_assembly(built, pose=(30, 35, 25), **kw):
+def full_assembly(built, pose=(30, 35, 25), robot_mount=False, **kw):
     items = [(n, palm_to_tower(s)) for n, s in hand_assembly(built, pose, **kw)]
     for n in ("forearm_front", "forearm_rear", "forearm_cap"):
         items.append((n, built[n]))
@@ -263,6 +270,10 @@ def full_assembly(built, pose=(30, 35, 25), **kw):
         servo = cq.Workplane("XY").box(P.SERVO["body_h"], P.SERVO["body_w"], P.SERVO["body_l"]).translate(
             (FS.X_SERVO_TOP - P.SERVO["body_h"] / 2, y, zc)).val()
         items.append((f"servo_{name}", servo))
+    if robot_mount:
+        items += [("arm_base_plate", built["arm_base_plate"]),
+                  ("gopro_connector", palm_to_tower(built["gopro_connector"]))]
+        return items
     dz = FS.BZ + 4.0
     tray = built["stand_tray"].translate(cq.Vector(-FS.TOWER_OFFSET_X, 0, -dz))
     lid = built["stand_lid"].translate(cq.Vector(-FS.TOWER_OFFSET_X, 0, -4.0))
@@ -318,23 +329,24 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--parts", default="")
     ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--robot-mount", action="store_true", help="Use blank arm plate and GoPro connector instead of battery stand")
     a = ap.parse_args()
     names = [n for n in a.parts.split(",") if n] or None
     meta, built = build(names)
     if not names:
         write_print_table(meta)
+        items = full_assembly(built, robot_mount=a.robot_mount)
+        asm = cq.Assembly()
+        for nm, s in items:
+            asm.add(cq.Workplane().add(s), name=nm)
+        asm.save(os.path.join(ROOT, "cad_out", "robot_assembly.step" if a.robot_mount else "assembly.step"))
+        print("assembly.step written")
     if not a.no_render and not names:
-        items = full_assembly(built)
         render(items, os.path.join(IMG, "assembly_iso.png"), elev=15, azim=-35, title="TDH-7 assembly (pose 30/35/25°)")
         render([it for it in items if not it[0].startswith(("stand", "forearm", "spool", "servo", "bearing_", "screw_", "nut5_", "adjuster_", "sleeve_", "housing_"))],
                os.path.join(IMG, "hand_iso.png"), elev=20, azim=-30, title="Hand", tol=0.3)
         for q, tag in (((0, 0, 0), "open"), ((60, 70, 50), "curled")):
             render(finger_assembly("index", q, built), os.path.join(IMG, f"index_{tag}.png"), elev=0, azim=-90,
                    title=f"Index finger, side view, q={q}", tol=0.15, size=(8, 6))
-        # STEP of the assembly
-        asm = cq.Assembly()
-        for nm, s in items:
-            asm.add(cq.Workplane().add(s), name=nm)
-        asm.save(os.path.join(ROOT, "cad_out", "assembly.step"))
-        print("renders + assembly.step written")
+        print("renders written")
     print("booleans that needed the fuzzy retry:", len(lib.REPAIRED))

@@ -1,0 +1,178 @@
+{
+  "source": "cad_out/robot_assembly.step",
+  "scope_prefix": "",
+  "note": "Single exported pose; all overlaps require review, including hardware envelopes.",
+  "invalid": [],
+  "overlaps": [
+    {
+      "a": "adjuster_index_flex",
+      "b": "housing_index_flex",
+      "volume_mm3": 0.05218800627947984,
+      "center_mm": [
+        28.33065949516516,
+        25.93760554319886,
+        67.80839468380171
+      ]
+    },
+    {
+      "a": "adjuster_index_ext",
+      "b": "sleeve_index_ext",
+      "volume_mm3": 5.024116151555623,
+      "center_mm": [
+        39.24091832020382,
+        21.84043634956431,
+        56.27907377892451
+      ]
+    },
+    {
+      "a": "adjuster_middle_flex",
+      "b": "housing_middle_flex",
+      "volume_mm3": 0.131467491677011,
+      "center_mm": [
+        27.95180387156972,
+        -29.030510783368133,
+        143.06540377270687
+      ]
+    },
+    {
+      "a": "adjuster_middle_ext",
+      "b": "sleeve_middle_ext",
+      "volume_mm3": 5.024116151588557,
+      "center_mm": [
+        29.288993818840055,
+        -9.081120372616935,
+        140.5574689295959
+      ]
+    },
+    {
+      "a": "adjuster_ring_flex",
+      "b": "housing_ring_flex",
+      "volume_mm3": 0.2565219336615688,
+      "center_mm": [
+        29.041037606567937,
+        -32.53290130717746,
+        94.81070909607052
+      ]
+    },
+    {
+      "a": "adjuster_ring_ext",
+      "b": "sleeve_ring_ext",
+      "volume_mm3": 5.024116151578151,
+      "center_mm": [
+        34.66183361170164,
+        -7.182377933307838,
+        87.14856022187593
+      ]
+    },
+    {
+      "a": "adjuster_little_flex",
+      "b": "housing_little_flex",
+      "volume_mm3": 0.05208682813191769,
+      "center_mm": [
+        16.700851424637357,
+        -8.66027765429947,
+        196.51426341265568
+      ]
+    },
+    {
+      "a": "adjuster_little_flex",
+      "b": "tool_little_flex",
+      "volume_mm3": 6.782325075983952,
+      "center_mm": [
+        13.732223880712036,
+        -8.839712218688993,
+        190.57066179699368
+      ]
+    },
+    {
+      "a": "adjuster_little_ext",
+      "b": "sleeve_little_ext",
+      "volume_mm3": 5.024116151474711,
+      "center_mm": [
+        23.882169113191868,
+        -18.483953083532676,
+        193.67678597772152
+      ]
+    },
+    {
+      "a": "sleeve_little_ext",
+      "b": "tool_little_ext",
+      "volume_mm3": 18.157097645146152,
+      "center_mm": [
+        32.393943576867024,
+        -21.096779084337182,
+        211.2193092173212
+      ]
+    },
+    {
+      "a": "adjuster_thumb_flex",
+      "b": "housing_thumb_flex",
+      "volume_mm3": 0.1375530126920875,
+      "center_mm": [
+        22.361596918416158,
+        18.10846959474961,
+        170.3043552612614
+      ]
+    },
+    {
+      "a": "adjuster_thumb_flex",
+      "b": "tool_thumb_flex",
+      "volume_mm3": 6.782325075314189,
+      "center_mm": [
+        20.149208185316787,
+        14.292478247840585,
+        165.10839165980002
+      ]
+    },
+    {
+      "a": "adjuster_thumb_ext",
+      "b": "sleeve_thumb_ext",
+      "volume_mm3": 5.02411615158121,
+      "center_mm": [
+        14.679003921988832,
+        32.045860168302475,
+        167.56899221533243
+      ]
+    },
+    {
+      "a": "adjuster_thumb_adduct",
+      "b": "sleeve_thumb_adduct",
+      "volume_mm3": 5.024116151634467,
+      "center_mm": [
+        27.351938747388783,
+        8.985287211663985,
+        113.2136582527928
+      ]
+    },
+    {
+      "a": "adjuster_thumb_abduct",
+      "b": "housing_thumb_abduct",
+      "volume_mm3": 0.1334695199393015,
+      "center_mm": [
+        12.53954086283161,
+        40.40798410382415,
+        117.71947442029811
+      ]
+    },
+    {
+      "a": "adjuster_spread",
+      "b": "tool_spread",
+      "volume_mm3": 6.7823250756380045,
+      "center_mm": [
+        12.423692210307907,
+        5.292796363170157,
+        210.95445725900873
+      ]
+    },
+    {
+      "a": "housing_little_ext",
+      "b": "tool_little_ext",
+      "volume_mm3": 0.12680890247500246,
+      "center_mm": [
+        35.19968174049031,
+        -13.70493168265467,
+        221.93848526576326
+      ]
+    }
+  ]
+}

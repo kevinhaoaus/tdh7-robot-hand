@@ -31,7 +31,8 @@ static const uint8_t SERVO_ID[N_ACT] = {1, 2, 3, 4, 5, 6, 7};
 static const char* ACT_NAME[N_ACT] = {"thumb_flex", "index", "middle", "ring", "little", "spread", "thumb_abd"};
 static const float SPOOL_R_MM[N_ACT] = {7.0, 9.0, 9.0, 9.0, 9.0, 5.5, 6.0};
 static const float STALL_NM = 1.91f;                 // STS3215-C001 @ 7.4 V
-static const uint16_t TORQUE_HOLD_PERMIL = 350;      // 35 % of max torque: continuous grasp cap
+static const uint16_t TORQUE_HOLD_PERMIL = 250;      // nominal 4.875 kg.cm, below 5 kg.cm rated at 7.4 V; bench-validate
+static const float EXT_RETURN_PRELOAD_N = 2.16f;    // Kit A 0.5x6x20, 12 assumed active coils, 8 mm compression
 static const uint16_t TORQUE_PEAK_PERMIL = 550;      // 55 %: short peaks only (also the EEPROM max torque)
 static const uint16_t TORQUE_MOVE_PERMIL = 450;      // free motion
 static const uint16_t TORQUE_DERATE_PERMIL = 250;    // thermal / overcurrent derate
@@ -423,7 +424,7 @@ void graspStep(int i) {
   float fN = (f >= 0) ? fsr_N[f] : 0;
   int dir = closeDir(i);
   // target tension equivalent of the fingertip force (pad pinch lever ~66 mm, MCP arm 9 mm, eta 0.78)
-  float t_target = a.force_target * 66.0f / (9.0f * 0.78f) + 8.0f;
+  float t_target = a.force_target * 66.0f / (9.0f * 0.78f) + EXT_RETURN_PRELOAD_N;
   switch (a.mode) {
     case M_GRASP_CLOSE:
       if (fN > 0.3f || abs(a.load) > CONTACT_LOAD_PERMIL) {

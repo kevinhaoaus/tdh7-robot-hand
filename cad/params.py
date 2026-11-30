@@ -106,12 +106,16 @@ THUMB_ENABLE_ABDUCTION = True       # False -> fixed thumb at THUMB_FIXED_ABD_DE
 THUMB_FIXED_ABD_DEG = 45
 
 # ---------------------------------------------------------------- spread (abduction of fingers)
+from spring_specs import SPREAD as KIT_SPREAD, SERIES as KIT_SERIES
 SPREAD_STROKE = 3.2                 # +- slider stroke from neutral
 SPREAD_LEVER = {"index": 12.0, "ring": 14.5, "little": 9.5}   # lever lengths -> ~15/13/20 deg
 SPREAD_LEVER_SIGN = {"index": 1, "ring": -1, "little": -1}  # proximal bar pull = spread
-SPREAD_RETURN_SPRING_N = 3.0        # each of 2 return springs at the adducted rest
+SPREAD_SPRING_PRECOMP = 4.0         # Kit A 0.3 x 4 x 15, installed seat spacing 11 mm
+SPREAD_RETURN_SPRING_N = KIT_SPREAD.force(SPREAD_SPRING_PRECOMP)  # estimate, 9 active coils
 SPREAD_SPRING_Y = 20.0              # return springs at y = +-this
-SPREAD_SPRING_OD = 2.5              # compression springs lie in the bar plane (bar layer is 2.7 mm tall)
+SPREAD_SPRING_OD = KIT_SPREAD.od
+SPREAD_SPRING_FREE_L = KIT_SPREAD.free_length
+SPREAD_SPRING_SEAT_D = SPREAD_SPRING_OD + 0.8
 ROOF_BOSS_D = 6.4                   # cover bosses through the bar layer around each top abduction pin
 SCREW_COLUMN_D = 7.0                # cover columns through the bar layer at screws that pass the bar
 MIDDLE_FINGER_FIXED = True
@@ -142,9 +146,9 @@ SPOOL_R_ABD = 6.0
 SPOOL_R_SPREAD = 5.5
 SPOOL_GROOVE_W = 2.2
 SPOOL_FLANGE = 3.5
-SERVO_HOLD_TORQUE_FRAC = 0.35       # continuous grasp cap (fraction of stall)
+SERVO_HOLD_TORQUE_FRAC = 0.25       # nominal 4.875 kg.cm, below the 5 kg.cm rated torque at 7.4 V
 SERVO_PEAK_TORQUE_FRAC = 0.55       # short peak cap, <= 10 s
-EXT_SPRING_K = 1.0                  # extensor series spring (compression), N/mm
+EXT_SPRING_K = KIT_SERIES.rate       # estimated 0.270 N/mm, Kit A 0.5 x 6 x 20, 12 active coils
 EXT_SPRING_PRECOMP = 8.0            # mm at installation -> preload
 EXT_PRETENSION_N = EXT_SPRING_K * EXT_SPRING_PRECOMP
 SERVO_IDS = {"thumb_flex": 1, "index": 2, "middle": 3, "ring": 4, "little": 5,
@@ -172,6 +176,14 @@ HAND_HEIGHT = 446.0                 # v2: +26 mm taller tower
 MAIN_FUSE_A = 10
 BATTERY_DIMS = (138.0, 47.0, 25.0)   # 2S 5000 mAh hard/soft pack envelope (+ margin)
 CONTROLLER_DIMS = (65.0, 30.0)       # Waveshare Servo Driver with ESP32, holes 58 x 23, M2.5
+
+# Modular mounts. GoPro interface is a prototype fit; check against the actual HERO5 Frame.
+GOPRO_TAB_T = 3.0
+GOPRO_TAB_GAP = 3.2
+GOPRO_BOLT_D = 5.3
+GOPRO_TAB_R = 7.5
+GOPRO_BRIDGE_T = 5.0
+ARM_PLATE_SIZE = (90.0, 110.0, 8.0)  # blank robot-side face; no assumed robot bolt pattern
 
 
 def scaled(v):

@@ -8,7 +8,10 @@ Parametric CadQuery design, STLs, routing and wiring diagrams, costed BOM, ESP32
 |---|---|
 | Design review, decisions, flagged spec items (v2 changes: section 9) | `docs/design_review.md` |
 | 1. Parametric CAD (all key dimensions in one file; tower routing in `cad/housing_routes.py`) | `cad/params.py` → `python cad/build_all.py` |
-| Interference / validity audit over the full range of motion | `python cad/check_interference.py` (exit code 1 on any must-fix overlap) |
+| Sampled hand pose audit (excludes tower and fasteners) | `python cad/check_interference.py` (exit code 1 on any must-fix overlap) |
+| Exported assembly audit, including tower hardware | `python cad/audit_step.py cad_out/robot_assembly.step --json analysis/robot_step_audit.json` (single pose; overlaps require review) |
+| Fusion-editable individual STEP solids | `cad_out/fusion/`; new source builds also write `cad_out/parts/` |
+| GoPro connector + blank arm adapter | `cad_out/parts/gopro_connector.step`, `cad_out/parts/arm_base_plate.step`; assembled in `cad_out/robot_assembly.step` |
 | 2. STLs (already in print orientation) + print settings | `stl/`, `docs/print_settings.md` |
 | Assembly STEP for inspection | `cad_out/assembly.step` |
 | 3. BOM with part numbers, links, unit/total costs | `bom/TDH7_BOM.xlsx` (formulas), `bom/TDH7_BOM.csv` |
@@ -19,7 +22,7 @@ Parametric CadQuery design, STLs, routing and wiring diagrams, costed BOM, ESP32
 | 8. Wiring diagram | `diagrams/wiring_diagram.png/.svg` |
 | Force / speed / tendon budget | `analysis/force_budget_results.md` |
 
-Key numbers: finger close 0.89 s · grip margin vs 500 g: power 17×, tripod 3.2×, two-finger pinch 1.59× continuous / 2.66× peak · tendon safety factor 2.9 at hold · spread 0–3.2 mm one-sided stroke (0–15/13/20°) · palm 100 mm wide · forearm tower 236 mm, 13 lined housings (≈ 1.6 m, bend radius ≥ 26 mm) · **BOM $462.19, $37.81 under the $500 cap** (battery and charger user-supplied; v1: $491.21)
+Model estimates at the revised 25% hold setting: finger close 0.87 s · index pad normal force 5.1 N · two-pad friction capacity about 6.2 N at μ=0.6 · palm 100 mm wide · forearm tower 236 mm. These are not measured task or structural ratings. The historical BOM estimate was $462.19, excluding user-supplied battery/charger; new mounts, power arrangements and current prices require re-costing.
 
 **What changed in version 2** (details and the v1 → v2 interference table: `docs/design_review.md` section 9):
 - CAD robustness: failed booleans now raise instead of being skipped silently, every STL is one valid solid, and `cad/check_interference.py` sweeps the full range of motion.
@@ -35,3 +38,20 @@ python cad/check_interference.py     # full sweep ~10 min; --quick = 3 poses ~3 
 python diagrams/make_diagrams.py
 python bom/make_bom.py
 ```
+
+For an arm-mounted build use `python cad/build_all.py --robot-mount --no-render`.
+This exports `cad_out/robot_assembly.step`, replacing the battery stand with a blank
+robot adapter plate and adding a three-prong GoPro connector. It does not overwrite
+the stand assembly. Full builds export STEP even with `--no-render`.
+Use `python cad/export_fusion.py --input cad_out/robot_assembly.step` to split the
+assembly into named STEP files at their assembled positions. Import as solids in
+Fusion; STEP does not include native sketches, joints, or a Fusion feature timeline.
+See `docs/design_review.md` section 10 for fit assumptions and unresolved limits.
+
+Kit A spring revision: the spread frame/cover/bar now accept two 0.3 × 4 × 15 mm
+compression springs. Six 0.5 × 6 × 20 mm series springs use new sliding ferrule seats.
+See [calculated rates and assumptions](analysis/kit_a_spring_results.md). The nine
+finger shaping springs remain extension springs. Reprint the revised palm frame,
+cover, spread bar, six spring seats and six corrected spring sleeves together.
+The old spring lines in the historical BOM are superseded by one supplied Kit A;
+its screenshot price is $11.91, not a fresh supplier quotation.

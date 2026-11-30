@@ -5,8 +5,8 @@ Firmware commands are in `HELP`; all values here are also in `cad/params.py` / f
 ## 1. Pretension (per pair, torque OFF unless stated)
 | Item | Value | How to check |
 |---|---|---|
-| Extensor series spring pre-compression | **8 mm** (= 8 N at 1 N/mm), tolerance 7–9 mm | read the spring length through the sleeve window (2 mm graduations) |
-| Flexor | balanced against the extensor: finger rests straight, no visible slack anywhere, ~8 N | turn the flexor barrel out until the finger is just held straight and the extensor spring sits at 8 mm |
+| Extensor series spring pre-compression | **8 mm** (12 mm installed length; ≈2.16 N using estimated 0.270 N/mm Kit A rate), starting range 7–9 mm | read the spring length through the sleeve window (2 mm graduations) |
+| Flexor | balanced against the extensor: finger rests straight, no visible slack anywhere, ~2.16 N (estimated) | turn the flexor barrel out until the finger is just held straight and the extensor spring sits at 8 mm |
 | Thumb abduction | adduct side has the spring sleeve, 8 mm | thumb rests against the adduction stop |
 | Spread | tendon just taut with the bar against the return springs (bar at its distal stop) | fingers adducted, no slack |
 | Joint shaping springs | 1–2 mm stretch at full extension | finger springs back straight with tendons slack |
@@ -27,9 +27,9 @@ Barrel adjusters are M5×0.8: one full turn = 0.8 mm of tendon. Lock the nuts af
 ## 3. Force thresholds
 1. No contact: `FSR TARE`.
 2. Scale each pad (`FSR SCALE <0-4> <N>`, 0 = thumb … 4 = little): rest a known weight centred on the pad (e.g. 200 g = 1.96 N, hand turned so the pad faces up), run the command while loaded, `CAL SAVE`. Expect ±25% after scaling; FSRs are a threshold signal, not a load cell.
-3. Grasp force: `GRASP power 4`, `GRASP pinch 3`, `GRASP tripod 4` (N per pad, 0.5–12). Start low. Contact is detected by FSR > 0.3 N or servo load > 18%; the finger then squeezes slowly until the pad force or the tension-equivalent target is reached and holds at the 35% torque cap. Over-squeeze (pad > 1.6× target) backs off automatically.
+3. Grasp force: `GRASP power 4`, `GRASP pinch 3`, `GRASP tripod 4` (N per pad, 0.5–12). Start low. Contact is detected by FSR > 0.3 N or servo load > 18%; the finger then squeezes slowly until the pad force or the tension-equivalent target is reached and holds at the 25% torque cap. Over-squeeze (pad > 1.6× target) backs off automatically.
 4. Built-in protections (firmware constants):
-   - **Torque caps**: 35% continuous, 55% peak for ≤ 10 s. The servo EEPROM max torque is also set to 55%, so a servo that power-cycles comes back capped.
+   - **Torque caps**: 25% continuous, 55% peak for ≤ 10 s. The servo EEPROM max torque is also set to 55%, so a servo that power-cycles comes back capped.
    - **Thermal**: torque derated to 25% at 60 °C until the servo is below 55 °C. At 68 °C torque goes off and the fault is latched: once the servo is below 60 °C, send `CLEAR FAULT`, then `TORQUE ON`.
    - **Current**: derated to 25% after > 1.8 A for 1 s; restored after 5 s below 1.8 A.
    - **Battery**: warning at 7.0 V, grasp released at 6.8 V, hardware latch off below 6.4 V. There is no re-arm: press START after charging.

@@ -44,3 +44,12 @@ Topics: `~/joint_states` (closure 0–1 per actuator, effort = tendon tension N)
 - **`~/joint_command`** moves only the joints it names: each one becomes `POS <joint> <closure>`. The other joints, and any grasp they are holding, are left as they are.
 - **`~/calibrate`** sends `TORQUE ON`, then `CAL AUTO all`, and waits for the firmware's `OK|ERR CAL AUTO n/m` summary line. It runs `CAL SAVE` only if every actuator calibrated. The service message lists the line for each actuator.
 - **Serial link**: the node reconnects by itself after a USB unplug or an ESP32 reset. It sends `STREAM` again after every reconnect, after a firmware reboot banner, and whenever no state line has arrived for 2 s. After a reconnect the firmware's torque is OFF (only the first connection applies `torque_on_start`). Call `~/torque_enable` to turn it back on.
+
+## Arm-build controller selection
+
+The supplied firmware targets ESP32. Programming it with Arduino IDE does not make
+it compatible with an Uno/Mega without porting. Recommended topology is Raspberry Pi
+(or PC) → USB serial → ESP32 bus controller → TTL serial servos, with a separately
+rated servo power distribution system. See design review section 11 for voltage,
+current and spring assumptions. The nominal hold setting is now 25% of stall;
+this remains a modeled limit requiring force and thermal calibration.

@@ -138,9 +138,24 @@ _SCREWS = None
 
 
 def spring_z():
-    """axis height of the spread return springs = the bar's guide pins, flush with the bar's underside
-    so the bar prints without supports."""
+    """Spring axis; larger Kit A coils occupy local reliefs above/below the thin bar."""
     return BAR_Z0 + (P.SPREAD_SPRING_OD - 0.9) / 2
+
+
+def spring_clearance():
+    """Continuous loading pocket + swept seat clearance, with fixed proximal spring seat."""
+    start = plateau_x0()
+    end = bar_channel()[0] + 0.3 + P.SPREAD_STROKE + 1.2
+    out = None
+    for y in (-P.SPREAD_SPRING_Y, P.SPREAD_SPRING_Y):
+        tool = cyl(P.SPREAD_SPRING_SEAT_D + 0.4, end - start,
+                   "X", ((end + start) / 2, y, spring_z()))
+        # Open downward to the split face so the spring/slider can be installed.
+        tool = tool.union(cq.Workplane().box(end-start, P.SPREAD_SPRING_SEAT_D+0.4,
+                          spring_z()-Z_SPLIT, centered=(False, True, False))
+                          .translate((start, y, Z_SPLIT)))
+        out = tool if out is None else out.union(tool)
+    return out
 
 
 def bar_clamp_x():
@@ -326,8 +341,11 @@ def palm_frame():
                                   centered=(False, True, False)).translate((xp0, 0, Z_SPLIT - 0.01))
     plat = plat.cut(cq.Workplane("XY").box(x_tr - xp0 + 2, 6.0, 2.4, centered=(False, True, False))
                     .translate((xp0 - 1, FSR_Y, Z_SPLIT - 0.02)))
-    for y in (-P.SPREAD_SPRING_Y, P.SPREAD_SPRING_Y):      # lower half of each return-spring groove
-        plat = plat.cut(cyl(P.SPREAD_SPRING_OD + 0.4, bx0 - xp0 + 0.02, "X", ((bx0 + xp0) / 2, y, spring_z())))
+    # Only cylindrical relief in the floor; preserve support beneath the spring.
+    for y in (-P.SPREAD_SPRING_Y, P.SPREAD_SPRING_Y):
+        end = bx0 + 0.3 + P.SPREAD_STROKE + 1.2
+        plat = plat.cut(cyl(P.SPREAD_SPRING_SEAT_D + 0.4, end - xp0, "X",
+                            ((end + xp0) / 2, y, spring_z())))
     body = body.union(plat)
     for (x, y) in cover_screws():
         if bx0 < x < x_tr:
@@ -342,7 +360,8 @@ def plateau_top():
 def plateau_x0():
     """start of the frame plateau / cover opening: far enough back to hold the return springs, which
     drop in with the bar (closed spring tunnels made the bar impossible to install)."""
-    return bar_channel()[0] - 15.0
+    rest_x = bar_channel()[0] + 0.3 + P.SPREAD_STROKE
+    return rest_x - (P.SPREAD_SPRING_FREE_L - P.SPREAD_SPRING_PRECOMP)
 
 
 # ----------------------------------------------------------------------------- palm cover
@@ -364,13 +383,7 @@ def palm_cover():
     # return springs could push the bar - and the fingers - past neutral into each other)
     body = body.cut(cq.Workplane("XY").box(bx1 - bx0, W - 2 * P.PALM_WALL, BAR_Z1 - BAR_Z0 + 0.3, centered=(False, True, False))
                     .translate((bx0, 0, BAR_Z0 - 0.01)))
-    zb = spring_z()
-    # return springs lie IN the bar plane (v2.0 bores were 5.6 mm, the channel is 3 mm tall: the
-    # springs could never reach the bar). Bores run 14 mm back from the channel end.
-    for y in (-P.SPREAD_SPRING_Y, P.SPREAD_SPRING_Y):
-        body = body.cut(cyl(P.SPREAD_SPRING_OD + 0.4, bx0 - plateau_x0() + 0.02, "X", ((bx0 + plateau_x0()) / 2, y, zb)))
-        body = body.cut(cq.Workplane("XY").box(bx0 - plateau_x0() + 0.02, P.SPREAD_SPRING_OD + 0.4, zb - BAR_Z0 + 0.02,
-                                               centered=(False, True, False)).translate((plateau_x0() - 0.01, y, BAR_Z0 - 0.01)))
+    body = body.cut(spring_clearance())
     # bosses through the bar layer: each top abduction pin is pressed 5+ mm into the cover and is
     # supported down to 0.3 mm above its lever / yoke boss (v2.0: 2.7 mm press, 3.3 mm free span),
     # and the boss underside captures the yoke axially. The bar has matching slots.
@@ -433,6 +446,8 @@ def spread_bar():
                       .translate((xa + P.SPREAD_STROKE / 2 - 0.15, yc, zc)).edges("|Z").fillet(rb - 0.01))
     # spring guide pins (in the bar plane) and tendon anchor (M2 screw clamp) at the proximal edge
     for y in (-P.SPREAD_SPRING_Y, P.SPREAD_SPRING_Y):
+        # Full annular seat carries the coil above/below the thin slider layer.
+        bar = bar.union(cyl(P.SPREAD_SPRING_SEAT_D, 0.8, "X", (x0 + 0.4, y, spring_z())))
         bar = bar.union(cyl(P.SPREAD_SPRING_OD - 0.9, P.SPREAD_STROKE, "X", (x0 - P.SPREAD_STROKE / 2 + 0.25, y, spring_z())))
     # tendon runs along a 1.6 mm cross-hole; an M2x3 set screw from the top (blind hole, so the
     # screw tip cannot poke out of the bar's underside and drag on the cover) pinches it

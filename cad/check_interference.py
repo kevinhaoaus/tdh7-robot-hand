@@ -91,7 +91,7 @@ def main():
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args()
     t = time.time()
-    names = [n for n in B.CATALOG if not n.startswith(("forearm", "stand", "spool", "housing", "extensor"))]
+    names = [n for n in B.CATALOG if not n.startswith(("forearm", "stand", "spool", "housing", "extensor", "gopro", "arm_base", "spring_ferrule"))]
     built, bad = {}, []
     for n in names:
         try:

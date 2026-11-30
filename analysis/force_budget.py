@@ -23,6 +23,7 @@ current = lambda t: NOLOAD_A + t / kt
 speed   = lambda t: w0 * max(0.0, 1 - t / STALL_NM)
 T_HOLD_NM = P.SERVO_HOLD_TORQUE_FRAC * STALL_NM
 T_PEAK_NM = P.SERVO_PEAK_TORQUE_FRAC * STALL_NM
+assert T_HOLD_NM <= RATED_NM, "Nominal hold torque exceeds the servo's rated load"
 
 # ---- friction model ----
 MU_LINER, MU_IDLER = 0.07, 0.03
@@ -42,6 +43,10 @@ say(f"Scale {P.SCALE:.2f}x human. Servo STS3215-C001 @ 7.4 V: stall {STALL_NM:.2
     f"no-load {NOLOAD_RPM:.0f} rpm, kt ≈ {kt:.2f} N·m/A.")
 say(f"Firmware torque caps: hold {P.SERVO_HOLD_TORQUE_FRAC*100:.0f}% stall = {T_HOLD_NM:.2f} N·m, "
     f"peak {P.SERVO_PEAK_TORQUE_FRAC*100:.0f}% = {T_PEAK_NM:.2f} N·m (≤ 10 s).")
+say()
+say("These are model estimates, not measured force or thermal ratings. Torque-limit register percentages "
+    "need bench calibration. The 45 rpm / 2.7 A model uses conservative speed/current assumptions; "
+    "the manufacturer specifies 52 rpm / 2.5 A stall at 7.4 V. Peak duration is a firmware limit, not a validated duty cycle.")
 say()
 
 say("## 1. Tendon excursion, spool rotation, closing time")
@@ -162,8 +167,9 @@ need = st + P.HOUSING_COMPRESSION + P.ROUTING_TOL
 Tmin = P.EXT_SPRING_K * (P.EXT_SPRING_PRECOMP - need)
 say(f"Residual (non-geometric) take-up on the extensor side: flexor stretch at hold {st:.1f} mm + housing compression "
     f"{P.HOUSING_COMPRESSION:.1f} mm + tolerance {P.ROUTING_TOL:.1f} mm = {need:.1f} mm.")
-say(f"Extensor series spring k = {P.EXT_SPRING_K} N/mm, pre-compressed {P.EXT_SPRING_PRECOMP} mm (= {P.EXT_PRETENSION_N:.0f} N): "
-    f"after worst-case take-up the extensor still carries ≥ {Tmin:.1f} N → no slack, no derailment.")
+say(f"Kit A extensor series spring estimated k = {P.EXT_SPRING_K:.3f} N/mm (12 assumed active coils), "
+    f"pre-compressed {P.EXT_SPRING_PRECOMP} mm (= {P.EXT_PRETENSION_N:.2f} N): "
+    f"after modeled take-up the return tension is {Tmin:.2f} N. Confirm actual rate, friction and slack on hardware.")
 say()
 
 say("## 6. Spread and thumb abduction")

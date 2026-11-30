@@ -527,6 +527,18 @@ def stand_lid():
     return body
 
 
+def spring_ferrule_seat():
+    """Sliding seat for Kit A 6 mm OD / 5 mm ID spring, local spring contact at z=0.
+
+    A 4.6 mm pilot guides the spring. The 6.1 mm flange supports a 4.9 mm
+    ferrule, which otherwise falls through the spring. Bare tendon passes centrally.
+    """
+    body = cyl(6.1, 2.0, "Z", (0, 0, 1.0))
+    body = body.union(cyl(4.6, 1.6, "Z", (0, 0, -0.7)))
+    body = body.cut(cyl(5.1, 0.8, "Z", (0, 0, 1.7)))
+    return body.cut(cyl(2.2, 5.0, "Z"))
+
+
 def extensor_spring_sleeve():
     """Sits on the barrel adjuster of every extensor (and thumb-adduct) tendon. v2.2: its bottom cup (ID 8.3,
     6 ribs to 7.7) is pressed over the top 6 mm of the knurled barrel, so turning the sleeve (tension_tool tab in
@@ -541,7 +553,7 @@ def extensor_spring_sleeve():
         a = 60.0 * k
         rib = cq.Workplane("XY").box(1.0, 0.35, cup, centered=(True, False, False)).translate((0, 3.85, 0))
         body = body.union(rib.rotate((0, 0, 0), (0, 0, 1), a))
-    body = body.cut(cyl(idd, L - cup - lip, "Z", (0, 0, cup + lip + (L - cup - lip) / 2 + 0.01)))
+    body = body.cut(cyl(idd, L - cup - lip + 0.02, "Z", (0, 0, cup + lip + (L - cup - lip) / 2 + 0.01)))
     body = body.cut(cyl(2.2, lip + 0.2, "Z", (0, 0, cup + lip / 2)))      # tendon passes the lip
     zw = cup + lip + 2.0
     # v2.3: window runs open through the top end so the tension_tool_sleeve tab slides into it from above
