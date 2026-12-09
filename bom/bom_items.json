@@ -1,0 +1,432 @@
+[
+  [
+    "Actuation",
+    "Serial bus servo",
+    "Feetech STS3215-C001, 7.4 V TTL half-duplex serial bus, 45.2 x 24.7 x 35 mm envelope. 19.5 kg cm stall; 5 kg cm rated. 4 fingers + thumb flexion + thumb abduction + spread. Confirm the 7.4 V variant.",
+    7,
+    21.99,
+    "Waveshare",
+    "https://www.waveshare.com/st3215-servo.htm",
+    "Conservative allowance: supplier page lists $16.99\u2013$21.99 across variants (checked 3 Dec 2026). Order 7.4 V / 19.5 kg.cm, C001 geometry; confirm variant price."
+  ],
+  [
+    "Electronics",
+    "Controller",
+    "Waveshare Servo Driver with ESP32 (ESP32-WROOM-32, 6\u201312 V). Runs repository ESP32 Arduino firmware; optional RPi host connects over USB. Standard Uno is not a drop-in replacement.",
+    1,
+    15.99,
+    "Waveshare",
+    "https://www.waveshare.com/servo-driver-with-esp32.htm",
+    "Historical estimate; verify before purchase. listed $14.97\u201315.99"
+  ],
+  [
+    "Electronics",
+    "Fingertip force sensor",
+    "5 compatible resistive force sensors, nominal 12.7 mm sensing area; verify exact model and pad-pocket fit. Original Alpha MF01A / Adafruit / Interlink cross-reference was inconsistent. Each sensor also needs one 10 kOhm divider resistor and one 100 nF filter capacitor (5 of each), included in the unquoted sensor assembly cost.",
+    5,
+    null,
+    "Select supplier",
+    "",
+    "Required sensor model, fit and quote pending; do not treat the old $4.50 line as a verified equivalent."
+  ],
+  [
+    "Electronics",
+    "16-bit ADC breakout",
+    "ADS1115 module, I\u00b2C (0x48 / 0x49 / 0x4A)",
+    3,
+    3.5,
+    "generic",
+    "https://www.amazon.com/s?k=ADS1115+module",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Optional stand",
+    "Battery (user-supplied)",
+    "Optional 2S battery ONLY through a regulated 7.4 V rail; 8.4 V fully charged must not be fed directly to the specified servo. Bay 138 x 47 x 25 mm.",
+    0,
+    0.0,
+    "user-supplied",
+    "https://www.ovonicshop.com/products/ovonic-7-4v-5000mah-2s1p-50c-lipo-battery-with-xt60-trx-plug",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. user-supplied (reference pack \u2248$27.99)"
+  ],
+  [
+    "Optional stand",
+    "Balance charger (user-supplied)",
+    "LiPo balance charger with 2S support (reference: SkyRC e430 class)",
+    0,
+    0.0,
+    "user-supplied",
+    "https://www.amazon.com/s?k=SkyRC+e430",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. user-supplied (reference \u2248$29.99)"
+  ],
+  [
+    "Optional stand",
+    "LiPo safety bag",
+    "fire-resistant charge/storage bag",
+    0,
+    7.99,
+    "generic",
+    "https://www.amazon.com/s?k=lipo+safe+bag",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Power",
+    "Regulated servo supply",
+    "Adjustable bench DC supply set to 7.4 V, about 20 A output capacity (148 W); current limit during commissioning. Seven datasheet stall currents sum to 17.5 A. Exact supply and distribution design pending.",
+    1,
+    null,
+    "Select supplier",
+    "",
+    "Required; model and quote pending. Replaces old 7.5 V / 6.67 A supply line."
+  ],
+  [
+    "Optional stand",
+    "Main switch / source select",
+    "SPDT ON-OFF-ON rocker \u226515 A (BAT | OFF | DC), 30\u00d722 mm cut-out",
+    0,
+    3.5,
+    "generic",
+    "https://www.amazon.com/s?k=ON-OFF-ON+rocker+switch+20A",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Power",
+    "Fuse",
+    "DC-rated fused distribution and disconnect sized to the chosen supply, wiring and per-branch loads. Do not route the entire 17.5 A stall load through an unverified driver-board power path.",
+    1,
+    null,
+    "generic",
+    "https://www.amazon.com/s?k=inline+ATC+fuse+holder+14awg",
+    "Required; ratings and quote pending power design."
+  ],
+  [
+    "Power",
+    "Connectors",
+    "XT60 male/female pairs (5-pack)",
+    1,
+    5.99,
+    "generic",
+    "https://www.amazon.com/s?k=XT60+connector+pairs",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Optional stand",
+    "Wall-power inlet",
+    "5.5\u00d72.5 mm panel jack \u22657 A + 5.5\u00d72.1 mm pigtail for the driver board",
+    0,
+    4.0,
+    "generic",
+    "https://www.amazon.com/s?k=5.5x2.5+panel+mount+dc+jack",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Optional stand",
+    "START button",
+    "12 mm momentary push button (normally open)",
+    0,
+    1.5,
+    "generic",
+    "https://www.amazon.com/s?k=12mm+momentary+push+button",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Optional stand",
+    "Low-voltage latch parts",
+    "IRF4905 P-MOSFET, 2N3904, 10 k \u00d73, 1 k, 100 k, 22 k, 1 \u00b5F, 100 nF \u00d75, 10 k \u00d75 (FSR)",
+    0,
+    3.0,
+    "generic",
+    "https://www.amazon.com/s?k=IRF4905",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Electronics",
+    "Servo hub / perfboard",
+    "50\u00d770 perfboard, Molex 5264 3-pin headers \u00d78, pin headers",
+    1,
+    6.0,
+    "generic",
+    "https://www.amazon.com/s?k=5264+3pin+connector+kit",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Electronics",
+    "Wire",
+    "silicone 16 AWG red/black 2 m; 28 AWG 4-colour 5 m (FSR pairs)",
+    1,
+    9.0,
+    "generic",
+    "https://www.amazon.com/s?k=16awg+silicone+wire",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Excluded filament",
+    "PETG filament",
+    "1.75 mm, 1 kg spools (\u22481.3 kg used incl. waste)",
+    2,
+    19.99,
+    "generic",
+    "https://www.amazon.com/s?k=PETG+filament+1kg",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Excluded filament",
+    "TPU filament",
+    "95A, 1.75 mm, 0.5 kg (\u224860 g used)",
+    1,
+    17.99,
+    "generic",
+    "https://www.amazon.com/s?k=TPU+95A+500g",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Tendon",
+    "8-strand UHMWPE braid 0.55\u20130.6 mm, 100 lb, \u2265100 m",
+    1,
+    17.99,
+    "generic",
+    "https://www.amazon.com/s?k=100lb+braided+fishing+line+8+strand",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "PTFE liner",
+    "PTFE tube 1 mm ID \u00d7 2 mm OD, 5 m",
+    1,
+    7.99,
+    "generic",
+    "https://www.amazon.com/s?k=PTFE+tube+1mm+ID+2mm+OD",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Cable housing",
+    "lined 4 mm shift housing, 3 m (\u22481.6 m used: 13 runs of 40\u2013205 mm, cut table in assembly guide \u00a75)",
+    1,
+    15.99,
+    "generic",
+    "https://www.amazon.com/s?k=4mm+shift+cable+housing+3m",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Housing ferrules",
+    "4 mm end caps, 30-pack (26 used: 13 housings \u00d7 2)",
+    1,
+    5.99,
+    "generic",
+    "https://www.amazon.com/s?k=4mm+housing+ferrule+end+cap",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Tensioning screws",
+    "M5\u00d70.8 hollow barrel adjusters with lock ring (10-pack); 13 used, turned by hand through a captive M5 nut in each redirect block",
+    2,
+    8.99,
+    "generic",
+    "https://www.amazon.com/s?k=M5+barrel+adjuster",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "M5 nuts",
+    "M5 hex nuts DIN 934, 8 AF \u00d7 4 mm, 20-pack (13 captive in the redirect-block hex pockets)",
+    1,
+    3.0,
+    "generic",
+    "https://www.amazon.com/s?k=M5+hex+nut",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Redirect bearings",
+    "623VV V-groove ball bearing 3\u00d712\u00d74 mm (10-pack); 13 used, one per tendon in the tower redirect blocks",
+    2,
+    8.99,
+    "generic",
+    "https://www.amazon.com/s?k=623VV+V+groove+bearing+3x12x4",
+    "Historical estimate; verify before purchase. est. typical street price (new in v2)"
+  ],
+  [
+    "Mechanical",
+    "Pivot pins",
+    "3 mm hardened dowel assortment, needs 3\u00d720 \u00d75, 3\u00d718 \u00d74, 3\u00d716 \u00d76, 3\u00d713 \u00d74 (top abduction; grind a 3\u00d714 if 3\u00d713 is not in the set), 3\u00d712 \u00d71, 3\u00d78 \u00d75, 3\u00d75 \u00d71 (26 pins; incl. middle lock pin and the 3\u00d75 / 3\u00d78 thumb redirect pins)",
+    1,
+    9.99,
+    "generic",
+    "https://www.amazon.com/s?k=3mm+dowel+pin+assortment",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Small pins",
+    "2\u00d75 mm dowels \u00d73 (spread levers) and 1.5\u00d78 mm \u00d79 (shaping-spring anchors, file flush: 5.5\u20138 mm needed)",
+    1,
+    5.99,
+    "generic",
+    "https://www.amazon.com/s?k=2mm+dowel+pins",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Screws",
+    "M2/M2.5/M3 socket screw, nut and washer packs: M3x8 x20; M3x10 x6; M3x12 x14 (12 bearing axles, two remaining cover screws); spool centres M3x18 x6 (4.15 mm nominal shaft engagement) and M3x16 x1 (4.65 mm), verify shaft depth; M3x12 countersunk x1 index_ext axle; optional 0.5 mm bearing shims x26; M2x3 set screw x1; M2.5x6 x4. Camera/base additional hardware listed separately. Horn bolts and PA2 case screws are separate lines.",
+    1,
+    12.99,
+    "generic",
+    "https://www.amazon.com/s?k=M2+M3+socket+screw+assortment",
+    "Historical estimate; verify before purchase. est. Assortment must contain the stated counts; buy supplementary packs if short."
+  ],
+  [
+    "Mechanical",
+    "Servo mounting screw packs",
+    "28 PA2 x 5 panhead case-mount screws (2 mm thread, 3 mm nominal engagement). 28 M3 x 8 countersunk horn-adaptor screws (length includes head, 2.1 mm horn engagement). Obtain supplier-compatible PA2 screws and check pilot depth; these are not case-closing screws.",
+    1,
+    15,
+    "Servo / fastener supplier",
+    "",
+    "Planning allowance, not a vendor quote; includes pack rounding."
+  ],
+  [
+    "Mechanical",
+    "Long M3 screws",
+    "M3\u00d730 socket head, 304 SS, \u00d76 (cap \u2192 wrist plate \u2192 palm inserts)",
+    1,
+    4.99,
+    "generic",
+    "https://www.amazon.com/s?k=M3x30+socket+head+screw",
+    "Historical estimate; verify before purchase. est. typical street price (new in v2)"
+  ],
+  [
+    "Mechanical",
+    "Heat-set inserts",
+    "M3 x 5 mm, OD approx 4.6 mm, 100-pack. 26 used for arm build; 30 with optional stand. Factory servo mounts use no inserts. Calibrate 4 mm CAD pilot to insert supplier.",
+    1,
+    7.99,
+    "generic",
+    "https://www.amazon.com/s?k=M3+heat+set+insert",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Extension springs",
+    "3 mm OD, \u22481 N/mm, body \u2264 8 mm (DIP) / \u2264 14 mm (PIP) assortment; 9 used: PIP + DIP \u00d74 fingers, thumb IP shaping springs",
+    1,
+    8.99,
+    "generic",
+    "https://www.amazon.com/s?k=small+extension+spring+assortment",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Kit A compression springs",
+    "CREEYA B08KD5Q2P7, 225 pcs. Use 2 of 0.3 wire x 4 OD x 15 mm for spread; 6 of 0.5 x 6 x 20 mm for series returns. Six printed ferrule seats required. Rates are calculated estimates; coil counts need measurement.",
+    1,
+    11.91,
+    "Amazon / supplied kit",
+    "https://www.amazon.com/dp/B08KD5Q2P7",
+    "User-supplied screenshot price $11.91. Set unit price 0 if already owned. Replaces BOTH old compression-spring lines."
+  ],
+  [
+    "Optional stand",
+    "Feet",
+    "12 mm self-adhesive rubber feet",
+    0,
+    3.99,
+    "generic",
+    "https://www.amazon.com/s?k=12mm+rubber+feet",
+    "Optional battery stand; excluded from arm build. Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Consumables",
+    "CA gel, thin CA, zip ties",
+    1,
+    5.99,
+    "generic",
+    "https://www.amazon.com/s?k=CA+glue+gel",
+    "Historical estimate; verify before purchase. est."
+  ],
+  [
+    "Mechanical",
+    "Servo bus leads",
+    "7 compatible Molex 5264 / 2.54 mm 3-pin leads for the TTL bus. Check pin order and branch wire current capacity; confirm which cables ship with servos.",
+    1,
+    null,
+    "Servo supplier",
+    "",
+    "Quote pending; set 0 only if supplied in servo package."
+  ],
+  [
+    "Camera mount",
+    "GoPro HERO5 Frame",
+    "Existing compatible HERO5 Frame or housing with standard mounting fingers; printed part is the mating connector, not a camera enclosure.",
+    1,
+    null,
+    "User / accessory supplier",
+    "",
+    "Required interface; set price 0 if already owned."
+  ],
+  [
+    "Camera mount",
+    "GoPro pivot fastener",
+    "M5 x 25 socket-head screw plus M5 hex nut and washer; check full finger-stack clamping and camera tilt on actual Frame.",
+    1,
+    null,
+    "Generic",
+    "",
+    "Required; quote and physical fit pending."
+  ],
+  [
+    "Camera mount",
+    "Longer cover screws",
+    "2 M3 x 18 screws with 1 mm head washers, replacing two M3 x 12 cover screws to compensate for the 5 mm GoPro bridge; confirm insert engagement.",
+    1,
+    null,
+    "Generic",
+    "",
+    "Required pair; quote pending."
+  ],
+  [
+    "Robot mount",
+    "Tower-to-base screws",
+    "4 M3 x 10 socket-head screws for 8 mm adapter plate with 3 mm head counterbores; 5 mm nominal insert engagement.",
+    1,
+    null,
+    "Generic",
+    "",
+    "Required four-piece set; quote pending."
+  ],
+  [
+    "Robot mount",
+    "Arm flange fasteners / adapter",
+    "User-defined robot bolt pattern and fasteners. Blank base plate provided; arm model is undecided.",
+    1,
+    null,
+    "Match selected robot",
+    "",
+    "Required interface; geometry, quantity and quote pending robot selection."
+  ],
+  [
+    "Optional host",
+    "Raspberry Pi and USB lead",
+    "Optional USB host for ESP32. RPi model, host power and USB cable selected by user; no RPi is required for stand-alone ESP32 control.",
+    0,
+    null,
+    "User",
+    "",
+    "Excluded; optional host."
+  ],
+  [
+    "Optional camera",
+    "GoPro HERO5 camera / storage",
+    "Camera, battery and microSD are outside connector-only CAD scope. Confirm recording and calibration workflow separately for adapted UMI.",
+    0,
+    null,
+    "User",
+    "",
+    "Excluded; camera assumed separately supplied."
+  ]
+]
