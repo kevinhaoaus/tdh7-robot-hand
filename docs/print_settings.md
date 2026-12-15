@@ -4,6 +4,7 @@ Printer: Prusa Core One, 0.4 mm nozzle. PETG 240/80 °C, TPU 95A 230/50 °C at 2
 
 | Part | Qty | Material | Layer | Walls | Infill | Supports | Orientation | Bounding box (mm) | ≈g each |
 |---|---|---|---|---|---|---|---|---|---|
+| horn_spacer | 7 | PETG | 0.15 | 5 | 40% gyroid | none | 3.4 mm spacer behind spool adaptor; four M3 clearance holes | 19.2×19.2×3.4 | 0.7 |
 | index_proximal | 1 | PETG | 0.15 | 5 | 40% gyroid | none | palmar face down; pivot bores horizontal (3 mm, print as-is) | 69.2×19.8×18.8 | 12.3 |
 | index_middle | 1 | PETG | 0.15 | 5 | 40% gyroid | none | palmar face down | 47.9×18.8×17.9 | 6.0 |
 | index_distal | 1 | PETG | 0.15 | 5 | 40% gyroid | none | palmar face down; FSR pocket ceiling bridges | 37.9×17.8×17.0 | 5.9 |
@@ -34,32 +35,38 @@ Printer: Prusa Core One, 0.4 mm nozzle. PETG 240/80 °C, TPU 95A 230/50 °C at 2
 | little_pad_middle | 1 | TPU 95A | 0.2 | 3 | 15% gyroid | none | glue with CA gel | 0.9×14.5×2.0 | 0.0 |
 | idler_r9.0 | 5 | PETG | 0.15 | 5 | 40% gyroid | none | MCP x4 + thumb MCP | 20.5×20.5×6.8 | 1.7 |
 | idler_r6.5 | 5 | PETG | 0.15 | 5 | 40% gyroid | none | PIP x4 + thumb IP | 15.4×15.4×6.8 | 0.9 |
-| idler_r4.5 | 4 | PETG | 0.15 | 5 | 40% gyroid | none | DIP x4 | 11.4×11.4×6.8 | 0.5 |
+| idler_r4.5 | 4 | PETG | 0.15 | 5 | 40% gyroid | none | DIP x4 | 11.5×11.5×6.8 | 0.5 |
 | thumb_proximal | 1 | PETG | 0.15 | 5 | 40% gyroid | none | palmar face down | 58.9×21.6×20.5 | 10.7 |
 | thumb_distal | 1 | PETG | 0.15 | 5 | 40% gyroid | none | palmar face down | 47.0×20.5×19.5 | 9.9 |
 | thumb_tip_pad | 1 | TPU 95A | 0.2 | 3 | 15% gyroid | none | open side up | 26.1×23.7×11.4 | 1.3 |
 | thumb_carrier | 1 | PETG | 0.15 | 5 | 40% gyroid | tree supports under the arm and the spigot shoulder | spigot end down | 29.2×51.6×59.9 | 18.6 |
-| palm_frame | 1 | PETG | 0.2 | 4 | 25% gyroid | none | palmar face down | 88.1×106.6×26.7 | 91.8 |
-| palm_cover | 1 | PETG | 0.2 | 4 | 25% gyroid | organic, under the ledge over the bar channel | dorsal face down | 88.0×100.0×16.2 | 39.6 |
-| spread_bar | 1 | PETG | 0.15 | 5 | 40% gyroid | none | flat | 47.0×94.0×2.4 | 7.9 |
+| palm_frame | 1 | PETG | 0.2 | 4 | 25% gyroid | none | palmar face down | 88.1×106.6×26.7 | 90.3 |
+| palm_cover | 1 | PETG | 0.2 | 4 | 25% gyroid | organic, under the ledge over the bar channel | dorsal face down | 88.0×100.0×16.2 | 41.2 |
+| spread_bar | 1 | PETG | 0.15 | 5 | 40% gyroid | none | flat | 47.0×94.0×4.8 | 8.0 |
 | wrist_plate | 1 | PETG | 0.2 | 4 | 25% gyroid | none | ferrule face down (pockets open to the bed side are bridged by 4.5 mm) | 34.2×100.0×22.0 | 49.0 |
-| palm_pad | 1 | TPU 95A | 0.2 | 3 | 15% gyroid | none | flat | 72.0×88.0×3.0 | 13.7 |
-| forearm_front | 1 | PETG | 0.2 | 4 | 25% gyroid | paint-on (or tree) supports under all 13 seat bosses / nut collars (no print chins); keep supports out of the tendon slots and bearing pockets | servo recess face down, redirect blocks up | 236.0×74.0×37.0 | 100.5 |
-| forearm_rear | 1 | PETG | 0.2 | 4 | 25% gyroid | none | flat face down, columns up | 236.0×74.0×36.5 | 58.5 |
+| palm_pad | 1 | TPU 95A | 0.2 | 3 | 15% gyroid | none | bonding face down, grooves up | 56.0×70.0×3.0 | 8.1 |
+| forearm_front | 1 | PETG | 0.2 | 4 | 25% gyroid | paint-on (or tree) supports under all 13 seat bosses / nut collars (no print chins); keep supports out of the tendon slots and bearing pockets | servo recess face down, redirect blocks up | 236.0×74.0×37.0 | 100.4 |
+| forearm_rear | 1 | PETG | 0.2 | 4 | 25% gyroid | none | flat face down, columns up | 236.0×74.0×36.5 | 56.6 |
 | forearm_cap | 1 | PETG | 0.2 | 4 | 25% gyroid | none | top face down, gussets up | 90.5×104.0×46.0 | 41.7 |
-| housing_comb | 1 | PETG | 0.2 | 4 | 25% gyroid | none | flat | 38.0×95.2×6.1 | 11.3 |
+| housing_comb | 1 | PETG | 0.2 | 4 | 25% gyroid | none | flat | 38.0×95.2×6.2 | 11.3 |
 | spool_finger_R9 | 4 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 25.0×25.0×8.9 | 2.7 |
 | spool_thumb_R7 | 1 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 21.0×21.0×8.9 | 1.7 |
 | spool_abd_R6 | 1 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 19.0×19.0×8.9 | 1.3 |
 | spool_spread_R5.5 | 1 | PETG | 0.15 | 5 | 40% gyroid | none | single groove | 18.0×18.0×4.7 | 0.6 |
-| spool_adaptor_R9 | 4 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 25.0×25.0×5.8 | 1.1 |
-| spool_adaptor_R7 | 1 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 21.0×21.0×5.8 | 0.8 |
+| spool_adaptor_R9 | 4 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 25.0×25.0×5.8 | 1.0 |
+| spool_adaptor_R7 | 1 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 21.0×21.0×5.8 | 0.7 |
 | spool_adaptor_R6 | 1 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 19.0×19.0×5.8 | 0.6 |
 | spool_adaptor_R5.5 | 1 | PETG | 0.15 | 5 | 40% gyroid | none | horn face down | 18.0×18.0×4.3 | 0.6 |
 | extensor_spring_sleeve | 6 | PETG | 0.15 | 5 | 40% gyroid | none | upright, knurl cup down (lip bridges the cup) | 11.0×11.0×28.0 | 1.4 |
-| tension_tool | 4 | PETG | 0.15 | 5 | 40% gyroid | none | upright, top end down; 3 stay parked (spread, little_flex, thumb_flex) + 1 loose | 12.4×11.0×18.0 | 0.9 |
-| tension_tool_sleeve | 2 | PETG | 0.15 | 5 | 40% gyroid | none | upright, top end down; 1 stays parked (little_ext) + 1 loose | 14.8×14.0×18.0 | 1.3 |
+| spring_ferrule_seat | 6 | PETG | 0.15 | 5 | 40% gyroid | none | ferrule face down; 6 mm Kit A spring pilot up | 6.1×6.1×3.5 | 0.1 |
+| tension_tool | 4 | PETG | 0.15 | 5 | 40% gyroid | none | upright, top end down; 3 stay parked (spread, little_flex, thumb_flex) + 1 loose | 12.4×11.0×18.0 | 0.8 |
+| tension_tool_sleeve | 2 | PETG | 0.15 | 5 | 40% gyroid | none | upright, top end down; 1 stays parked (little_ext) + 1 loose | 14.8×14.0×18.0 | 1.2 |
 | stand_tray | 1 | PETG | 0.2 | 4 | 25% gyroid | none | floor down; 3 walls OK | 205.0×240.0×46.0 | 187.8 |
 | stand_lid | 1 | PETG | 0.2 | 4 | 25% gyroid | none | flat | 205.0×240.0×10.0 | 134.4 |
+| gopro_connector | 1 | PETG | 0.15 | 5 | 40% gyroid | bridge the M5 bore | base down; prototype fit to HERO5 Frame | 17.0×99.0×24.5 | 6.2 |
+| arm_base_plate | 1 | PETG | 0.15 | 5 | 40% gyroid | none | counterbores up; add robot bolt pattern in Fusion | 90.0×110.0×8.0 | 64.3 |
 
-Estimated filament: PETG ≈ 928 g, TPU 95A ≈ 21 g (plus ~15% for purge, skirts and failed prints).
+Choose one mount. Both schedules include the loose tension tools. Allow about 15% extra for waste and confirm the total with your slicer.
+
+- Arm and camera connector (96 pieces) uses approximately 679 g PETG and 16 g TPU 95A.
+- Battery stand (96 pieces) uses approximately 931 g PETG and 16 g TPU 95A.

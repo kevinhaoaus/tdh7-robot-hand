@@ -4,6 +4,7 @@ Usage:  python cad/build_all.py [--parts name1,name2] [--no-render]
 Outputs: stl/*.stl, docs/print_settings.md, docs/parts.json, docs/img/*.png, cad_out/assembly.step
 """
 import os, sys, json, math, time, argparse
+import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cadquery as cq
@@ -12,6 +13,7 @@ import finger as F
 import hand_parts as HP
 import forearm_stand as FS
 import mounts as M
+import servo_mount as SM
 import lib
 
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -46,6 +48,7 @@ TPU = dict(mat="TPU 95A", layer=0.2, walls=3, infill="15% gyroid", top_bottom="4
 
 # name: (builder, qty, orientation, supports, settings, note)
 CATALOG = {}
+CATALOG["horn_spacer"] = (FS.horn_spacer, 7, "flat", "none", PETG_STRONG, "3.4 mm spacer behind spool adaptor; four M3 clearance holes")
 for f in HP.ORDER:
     # phalanges print palmar face down: lugs, slots and cheeks become vertical walls (printed 'on
     # the side' they had 400-1300 mm^2 of unsupported lug/cheek undersides)
@@ -67,7 +70,7 @@ CATALOG["palm_frame"] = (HP.palm_frame, 1, "flat", "none", PETG, "palmar face do
 CATALOG["palm_cover"] = (HP.palm_cover, 1, "flip", "organic, under the ledge over the bar channel", PETG, "dorsal face down")
 CATALOG["spread_bar"] = (HP.spread_bar, 1, "flat", "none", PETG_STRONG, "flat")
 CATALOG["wrist_plate"] = (HP.wrist_plate, 1, "x_down", "none", PETG, "ferrule face down (pockets open to the bed side are bridged by 4.5 mm)")
-CATALOG["palm_pad"] = (HP.palm_pad, 1, "flat", "none", TPU, "flat")
+CATALOG["palm_pad"] = (HP.palm_pad, 1, "flat", "none", TPU, "bonding face down, grooves up")
 CATALOG["forearm_front"] = (FS.forearm_front, 1, "x_down", "paint-on (or tree) supports under all 13 seat bosses / nut collars (no print chins); keep supports out of the tendon slots and bearing pockets", PETG, "servo recess face down, redirect blocks up")
 CATALOG["forearm_rear"] = (FS.forearm_rear, 1, "x_down", "none", PETG, "flat face down, columns up")
 CATALOG["forearm_cap"] = (FS.forearm_cap, 1, "flip", "none", PETG, "top face down, gussets up")
@@ -76,7 +79,7 @@ CATALOG["spool_finger_R9"] = (lambda: FS.spool(P.SPOOL_R_FINGER, 2), 4, "flat", 
 CATALOG["spool_thumb_R7"] = (lambda: FS.spool(P.SPOOL_R_THUMB, 2), 1, "flat", "none", PETG_STRONG, "horn face down")
 CATALOG["spool_abd_R6"] = (lambda: FS.spool(P.SPOOL_R_ABD, 2), 1, "flat", "none", PETG_STRONG, "horn face down")
 CATALOG["spool_spread_R5.5"] = (lambda: FS.spool(P.SPOOL_R_SPREAD, 1), 1, "flat", "none", PETG_STRONG, "single groove")
-# v2.3: back flange = adaptor disc screwed to the horn (4x M2x5 countersunk), spool body keyed on its hex boss
+# v2.3: back flange = adaptor disc screwed to the horn (4x M3x8 countersunk through 3.4 mm spacer), spool body keyed on its hex boss
 CATALOG["spool_adaptor_R9"] = (lambda: FS.spool_adaptor(P.SPOOL_R_FINGER, 2), 4, "flat", "none", PETG_STRONG, "horn face down")
 CATALOG["spool_adaptor_R7"] = (lambda: FS.spool_adaptor(P.SPOOL_R_THUMB, 2), 1, "flat", "none", PETG_STRONG, "horn face down")
 CATALOG["spool_adaptor_R6"] = (lambda: FS.spool_adaptor(P.SPOOL_R_ABD, 2), 1, "flat", "none", PETG_STRONG, "horn face down")
@@ -102,7 +105,27 @@ def fix(shape):
     return shape
 
 
+def export_print_mesh(shape, path):
+    """Check the actual binary STL. Narrow channel seams may need a finer mesh."""
+    import trimesh
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(path)) as folder:
+        candidate = os.path.join(folder, 'part.stl')
+        for relative, tol, angle in [(True, 0.02, 0.15), (False, 0.02, 0.15), (False, 0.01, 0.1),
+                                     (False, 0.005, 0.07), (False, 0.002, 0.05)]:
+            # Restart with a fresh copy for absolute meshing, then refine it.
+            if not relative and tol == 0.02:
+                shape = shape.copy()
+            shape.exportStl(candidate, tolerance=tol, angularTolerance=angle, relative=relative)
+            mesh = trimesh.load_mesh(candidate)
+            if mesh.is_volume and mesh.body_count == 1:
+                os.replace(candidate, path)
+                return
+    raise lib.GeometryError(f"{path}: failed to tessellate as one watertight volume")
+
+
 def build(names=None):
+    if names and (unknown := set(names) - CATALOG.keys()):
+        raise ValueError(f"Unknown parts: {sorted(unknown)}")
     meta = []
     built = {}
     for name, (fn, qty, how, sup, st, note) in CATALOG.items():
@@ -114,12 +137,14 @@ def build(names=None):
         except lib.GeometryError as e:
             raise lib.GeometryError(f"{name}: {e}") from None
         shp = fix(sol.val())
+        if not shp.isValid() or len(shp.Solids()) != 1:
+            raise lib.GeometryError(f"{name}: expected one valid printable solid")
         built[name] = shp
         # Preserve analytic faces and original design coordinates for Fusion editing.
         cq.exporters.export(shp, os.path.join(STEP_PARTS, f"{name}.step"))
         o = orient(shp, how)
         path = os.path.join(STL, f"{name}.stl")
-        cq.exporters.export(cq.Workplane().add(o), path, tolerance=0.02, angularTolerance=0.15)
+        export_print_mesh(o, path)
         bb = o.BoundingBox()
         dims = (bb.xlen, bb.ylen, bb.zlen)
         # either footprint orientation must fit the bed (v1 compared the sorted lists
@@ -137,9 +162,6 @@ def build(names=None):
 
 
 def write_print_table(meta):
-    tot = {}
-    for m in meta:
-        tot[m["material"]] = tot.get(m["material"], 0) + m["grams_each"] * m["qty"]
     lines = ["# Print settings and orientation (generated by cad/build_all.py)", "",
              "Printer: Prusa Core One, 0.4 mm nozzle. PETG 240/80 °C, TPU 95A 230/50 °C at 25 mm/s. "
              "Every STL is already exported in its print orientation. Pivot bores are modelled at "
@@ -151,8 +173,15 @@ def write_print_table(meta):
         lines.append(f"| {m['part']} | {m['qty']} | {m['material']} | {m['layer']} | {m['walls']} | {m['infill']} | "
                      f"{m['supports']} | {m['orientation']} | {m['bbox'][0]}×{m['bbox'][1]}×{m['bbox'][2]}"
                      f"{'' if m['fits_core_one'] else ' **(rotate on bed)**'} | {m['grams_each']} |")
-    lines += ["", "Estimated filament: " + ", ".join(f"{k} ≈ {v:.0f} g" for k, v in tot.items()) +
-              " (plus ~15% for purge, skirts and failed prints)."]
+    lines += ["", "Choose one mount. Both schedules include the loose tension tools. "
+              "Allow about 15% extra for waste and confirm the total with your slicer.", ""]
+    for label, omitted in [("Arm and camera connector", {"stand_tray", "stand_lid"}),
+                           ("Battery stand", {"arm_base_plate", "gopro_connector"})]:
+        selected = [m for m in meta if m["part"] not in omitted]
+        grams = {mat: sum(m["grams_each"] * m["qty"] for m in selected if m["material"] == mat)
+                 for mat in DENS}
+        lines.append(f"- {label} ({sum(m['qty'] for m in selected)} pieces) uses approximately " +
+                     " and ".join(f"{g:.0f} g {mat}" for mat, g in grams.items()) + ".")
     open(os.path.join(DOCS, "print_settings.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     json.dump(meta, open(os.path.join(DOCS, "parts.json"), "w", encoding="utf-8"), indent=1)
 
@@ -223,6 +252,8 @@ def hand_assembly(built, pose=(30, 35, 25), spread=0.0, thumb_abd=40.0, thumb_q=
     """every hand part in palm coordinates."""
     get = lambda n, fn: (built[n] if built and n in built else fix(fn().val()))
     items = [(n, get(n, getattr(HP, n))) for n in ("palm_frame", "palm_cover", "wrist_plate")]
+    if pads:
+        items.append(("palm_pad", HP.place_palm_pad(get("palm_pad", HP.palm_pad))))
     items.append(("spread_bar", get("spread_bar", HP.spread_bar).translate(cq.Vector(-spread * P.SPREAD_STROKE, 0, 0))))
     for f, (yc, xa) in HP.LAYOUT.items():
         phi = spread_angle(f, spread)
@@ -267,9 +298,16 @@ def full_assembly(built, pose=(30, 35, 25), robot_mount=False, **kw):
         ad = built[akey] if akey in built else fix(FS.spool_adaptor(R, 1 if name == "spread" else 2).val())
         items.append((f"spool_adaptor_{name}", ad.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), 90)
                       .translate(cq.Vector(FS.SPOOL_X0, y, FS.horn_z(zc)))))
-        servo = cq.Workplane("XY").box(P.SERVO["body_h"], P.SERVO["body_w"], P.SERVO["body_l"]).translate(
-            (FS.X_SERVO_TOP - P.SERVO["body_h"] / 2, y, zc)).val()
-        items.append((f"servo_{name}", servo))
+        hz = FS.horn_z(zc)
+        items.append((f"servo_{name}", SM.place(SM.case_shape(), y, hz)))
+        items.append((f"servo_horn_{name}", SM.place(SM.drive_horn(), y, hz)))
+        items.append((f"servo_output_shaft_{name}", SM.place(SM.output_shaft(), y, hz)))
+        spacer = built.get('horn_spacer')
+        if spacer is None:
+            spacer = FS.horn_spacer().val()
+        items.append((f"horn_spacer_{name}", spacer.rotate((0,0,0),(0,1,0),90)
+                      .translate((SM.HORN_FACE_X,y,hz))))
+        items.extend((f'{nm}_{name}', sh) for nm, sh in SM.screws(y, hz))
     if robot_mount:
         items += [("arm_base_plate", built["arm_base_plate"]),
                   ("gopro_connector", palm_to_tower(built["gopro_connector"]))]
@@ -329,22 +367,26 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--parts", default="")
     ap.add_argument("--no-render", action="store_true")
-    ap.add_argument("--robot-mount", action="store_true", help="Use blank arm plate and GoPro connector instead of battery stand")
+    mounts = ap.add_mutually_exclusive_group()
+    mounts.add_argument("--robot-mount", action="store_true", help="Use blank arm plate and GoPro connector instead of battery stand")
+    mounts.add_argument("--both", action="store_true", help="Build stand and arm assemblies from the same printed parts")
     a = ap.parse_args()
     names = [n for n in a.parts.split(",") if n] or None
     meta, built = build(names)
     if not names:
         write_print_table(meta)
-        items = full_assembly(built, robot_mount=a.robot_mount)
-        asm = cq.Assembly()
-        for nm, s in items:
-            asm.add(cq.Workplane().add(s), name=nm)
-        asm.save(os.path.join(ROOT, "cad_out", "robot_assembly.step" if a.robot_mount else "assembly.step"))
-        print("assembly.step written")
+        from export_fusion import make_assembly, export_package
+        from pathlib import Path
+        for robot_mount in ([False, True] if a.both else [a.robot_mount]):
+            items = full_assembly(built, robot_mount=robot_mount)
+            path = Path(ROOT)/"cad_out"/("robot_assembly.step" if robot_mount else "assembly.step")
+            make_assembly(items).save(str(path))
+            print(f"{path.name} written", flush=True)
+            if robot_mount:
+                export_package(path, path.parent/'FusionFactoryMount')
     if not a.no_render and not names:
-        render(items, os.path.join(IMG, "assembly_iso.png"), elev=15, azim=-35, title="TDH-7 assembly (pose 30/35/25°)")
-        render([it for it in items if not it[0].startswith(("stand", "forearm", "spool", "servo", "bearing_", "screw_", "nut5_", "adjuster_", "sleeve_", "housing_"))],
-               os.path.join(IMG, "hand_iso.png"), elev=20, azim=-30, title="Hand", tol=0.3)
+        from render_assembly import render_views
+        render_views(items)
         for q, tag in (((0, 0, 0), "open"), ((60, 70, 50), "curled")):
             render(finger_assembly("index", q, built), os.path.join(IMG, f"index_{tag}.png"), elev=0, azim=-90,
                    title=f"Index finger, side view, q={q}", tol=0.15, size=(8, 6))

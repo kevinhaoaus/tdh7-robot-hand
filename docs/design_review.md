@@ -59,7 +59,7 @@ capacity or Ethernet-removal capability.
 
 ## 6. Cost
 
-`bom/TDH7_BOM.xlsx`: **$462.19, $37.81 under the $500 cap**, with the 2S LiPo battery and balance charger user-supplied (spec in the BOM: 2S only, ≥ 2200 mAh, ≥ 20C, XT60, fits the 138×47×25 mm bay). Buying the reference pack and charger would add ≈$58 (≈$520). The v2 tower added 13 redirect bearings, axle screws and micro springs; v1 was $491.21 but its tower routing could not be built. Excluding shipping and tax.
+The [arm BOM](../bom/TDH7_BOM.xlsx) separates priced estimates, remaining allowances and the shipping reserve. The planned total is $573.17 against a $600 cap. See the README for exclusions and outstanding quotes.
 
 ## 7. Spec items flagged / changed
 
@@ -69,17 +69,17 @@ capacity or Ethernet-removal capability.
 4. **Lined housings across the wrist** instead of bare PTFE (Section 3).
 5. **Spread uses one tendon + two return springs** (the spec's "linkage" option): proximal pull = spread, springs = adduct (rest state). A two-tendon version needed a redirect in the palm that collided with the bar.
 6. **Third ADS1115** added: the low-voltage comparator must convert the battery channel continuously, so it cannot share a chip with an FSR.
-7. **Overvoltage register**: some STS3215 lots ship with an 8.0 V input limit; firmware writes 8.5 V at boot (full 2S = 8.4 V). Verify on your units.
-8. **Hardware low-voltage cutoff**: P-MOSFET latch dropped by ADS1115 #3's comparator below 6.4 V (≈ zero drain afterwards); START button to power up; `POWEROFF` command uses the same path.
-9. **Fingertip FSRs** are the Alpha MF01A (FSR 402 form factor) to stay under budget; treat FSR force as a threshold/relative signal (±25% after `FSR SCALE`).
+7. **Overvoltage register**: Firmware leaves this setting untouched. Check devices previously configured by older firmware, which wrote 8.5 V.
+8. **Legacy stand circuit only**: P-MOSFET latch dropped by ADS1115 #3's comparator below 6.4 V (≈ zero drain afterwards); START button to power up; `POWEROFF` command uses the same path.
+9. **Fingertip sensors** still need model selection, pocket checks and calibration. The BOM includes an allowance per sensor.
 10. **Horn bolt pattern** (`SERVO["horn_bolt_circle"]`) is unverified — measure your horn and rebuild the spools.
-11. **Budget: $462.19** with a user-supplied 2S LiPo and charger (see section 6).
+11. See section 6 for the current budget.
 
 ## 8. Verification done in this package / not done
 
 Done: every part builds and exports; parts fit the Core One bed in their print orientation; liner channels checked with boolean wall tests (≥ 0.6 mm to every other channel, insert, pin and screw in the palm; 0.85 mm between the converging thumb pair; ≥ 0.87 mm to the lug slots); hand interference audit over 8 range-of-motion poses: 0 must-fix overlaps (`cad/check_interference.py`); firmware passes a strict C++ syntax check against stub headers; the ROS 2 node compiles and its state-line parser round-trips firmware output; BOM formulas recalculated with zero errors.
 
-Not done (needs hardware): print-fit of pins and pockets, knot/clamp holding, real friction coefficients, FSR curves, servo register behaviour on your firmware version, and the low-voltage latch on the bench. v2: the firmware spread interlock was reviewed by hand but not compiled (no toolchain on the revision machine) — compile it in PlatformIO before flashing.
+Not done (needs hardware): print-fit of pins and pockets, knot/clamp holding, real friction coefficients, FSR curves, servo register behaviour on your firmware version, and the low-voltage latch on the bench. The latest firmware passed host syntax checking with SCServo 1.0.1 headers and Arduino API stubs. The ESP32 cross-compiler download failed during verification. Compile in PlatformIO before flashing.
 
 ## 9. v2 CAD revision (geometry robustness, interference, buildability)
 
@@ -90,7 +90,7 @@ Not done (needs hardware): print-fit of pins and pockets, knot/clamp holding, re
 - An independent review then found 8 defects no interference check can see: the hand could not be threaded or assembled as modelled.
 - The tower's housings ran straight into the spools above them.
 
-All of these are fixed. `python cad/check_interference.py` re-verifies the hand and exits with code 1 on any must-fix overlap. The tower has its own boolean clearance check: 0 interferences at 0.5 mm clearance.
+All of these are fixed. `python cad/check_interference.py` re-verifies the hand and exits with code 1 on any must-fix overlap. The [current STEP audits](fusion_assembly.md#verification) report 16 mating overlaps per build.
 
 **Robustness**
 - `lib.py`: a failed boolean retries once with a fuzzy tolerance, then raises `GeometryError` naming the part. Channels are a single swept solid, with their ends extended past the faces they open into.
@@ -179,7 +179,7 @@ included. See the [official HERO5 mounting instructions](https://gopro.com/conte
 The camera itself, its sweep envelope, connector cables and optical field of view are
 not modeled or clearance-validated.
 
-`cad_out/parts/` holds newly built parts in their source coordinates; `cad_out/fusion/`
+`cad_out/parts/` holds newly built parts in their source coordinates; `cad_out/FusionFactoryMount/`
 holds the split robot assembly in assembled coordinates. Import the latter at the
 origin to preserve placement. In Fusion, add sketches/hole features or use direct
 solid editing; create joints explicitly. Neither STEP form contains an F3D timeline.

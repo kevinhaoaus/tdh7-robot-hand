@@ -1,19 +1,12 @@
 {
   "source": "cad_out/robot_assembly.step",
+  "sha256": "f7724757f2b1e7749bdbe6d630f7a01b7a42405477f20e3967ae646697590ac1",
+  "components": 240,
+  "tolerance_mm3": 0.05,
   "scope_prefix": "",
   "note": "Single exported pose; all overlaps require review, including hardware envelopes.",
   "invalid": [],
   "overlaps": [
-    {
-      "a": "adjuster_index_flex",
-      "b": "housing_index_flex",
-      "volume_mm3": 0.05218800627947984,
-      "center_mm": [
-        28.33065949516516,
-        25.93760554319886,
-        67.80839468380171
-      ]
-    },
     {
       "a": "adjuster_index_ext",
       "b": "sleeve_index_ext",
@@ -25,16 +18,6 @@
       ]
     },
     {
-      "a": "adjuster_middle_flex",
-      "b": "housing_middle_flex",
-      "volume_mm3": 0.131467491677011,
-      "center_mm": [
-        27.95180387156972,
-        -29.030510783368133,
-        143.06540377270687
-      ]
-    },
-    {
       "a": "adjuster_middle_ext",
       "b": "sleeve_middle_ext",
       "volume_mm3": 5.024116151588557,
@@ -42,16 +25,6 @@
         29.288993818840055,
         -9.081120372616935,
         140.5574689295959
-      ]
-    },
-    {
-      "a": "adjuster_ring_flex",
-      "b": "housing_ring_flex",
-      "volume_mm3": 0.2565219336615688,
-      "center_mm": [
-        29.041037606567937,
-        -32.53290130717746,
-        94.81070909607052
       ]
     },
     {
@@ -66,22 +39,12 @@
     },
     {
       "a": "adjuster_little_flex",
-      "b": "housing_little_flex",
-      "volume_mm3": 0.05208682813191769,
-      "center_mm": [
-        16.700851424637357,
-        -8.66027765429947,
-        196.51426341265568
-      ]
-    },
-    {
-      "a": "adjuster_little_flex",
       "b": "tool_little_flex",
-      "volume_mm3": 6.782325075983952,
+      "volume_mm3": 6.7823250759854155,
       "center_mm": [
-        13.732223880712036,
-        -8.839712218688993,
-        190.57066179699368
+        13.732223880711167,
+        -8.839712218690249,
+        190.5706617969937
       ]
     },
     {
@@ -95,33 +58,13 @@
       ]
     },
     {
-      "a": "sleeve_little_ext",
-      "b": "tool_little_ext",
-      "volume_mm3": 18.157097645146152,
-      "center_mm": [
-        32.393943576867024,
-        -21.096779084337182,
-        211.2193092173212
-      ]
-    },
-    {
-      "a": "adjuster_thumb_flex",
-      "b": "housing_thumb_flex",
-      "volume_mm3": 0.1375530126920875,
-      "center_mm": [
-        22.361596918416158,
-        18.10846959474961,
-        170.3043552612614
-      ]
-    },
-    {
       "a": "adjuster_thumb_flex",
       "b": "tool_thumb_flex",
-      "volume_mm3": 6.782325075314189,
+      "volume_mm3": 6.782325075314494,
       "center_mm": [
-        20.149208185316787,
-        14.292478247840585,
-        165.10839165980002
+        20.1492081853145,
+        14.2924782478398,
+        165.10839165980178
       ]
     },
     {
@@ -145,33 +88,83 @@
       ]
     },
     {
-      "a": "adjuster_thumb_abduct",
-      "b": "housing_thumb_abduct",
-      "volume_mm3": 0.1334695199393015,
-      "center_mm": [
-        12.53954086283161,
-        40.40798410382415,
-        117.71947442029811
-      ]
-    },
-    {
       "a": "adjuster_spread",
       "b": "tool_spread",
-      "volume_mm3": 6.7823250756380045,
+      "volume_mm3": 6.782325075689043,
       "center_mm": [
-        12.423692210307907,
-        5.292796363170157,
-        210.95445725900873
+        12.423692210312907,
+        5.292796363179783,
+        210.954457259001
       ]
     },
     {
-      "a": "housing_little_ext",
-      "b": "tool_little_ext",
-      "volume_mm3": 0.12680890247500246,
+      "a": "servo_horn_index",
+      "b": "servo_output_shaft_index",
+      "volume_mm3": 1.8427179147637773,
       "center_mm": [
-        35.19968174049031,
-        -13.70493168265467,
-        221.93848526576326
+        -4.64378459534567,
+        13.600000702919871,
+        18.900000496694044
+      ]
+    },
+    {
+      "a": "servo_horn_ring",
+      "b": "servo_output_shaft_ring",
+      "volume_mm3": 1.842717384028736,
+      "center_mm": [
+        -4.643784719496297,
+        -13.599998822974458,
+        43.90000058272708
+      ]
+    },
+    {
+      "a": "servo_horn_thumb_abd",
+      "b": "servo_output_shaft_thumb_abd",
+      "volume_mm3": 1.8427178488174982,
+      "center_mm": [
+        -4.643784613816739,
+        13.600000762527143,
+        68.90000049167881
+      ]
+    },
+    {
+      "a": "servo_horn_middle",
+      "b": "servo_output_shaft_middle",
+      "volume_mm3": 1.8417745974305944,
+      "center_mm": [
+        -4.643827370559732,
+        -13.601340097480767,
+        93.9000085938487
+      ]
+    },
+    {
+      "a": "servo_horn_thumb_flex",
+      "b": "servo_output_shaft_thumb_flex",
+      "volume_mm3": 1.838947026221137,
+      "center_mm": [
+        -4.64395576737811,
+        13.602266997139376,
+        118.90100607874558
+      ]
+    },
+    {
+      "a": "servo_horn_little",
+      "b": "servo_output_shaft_little",
+      "volume_mm3": 1.838947409448137,
+      "center_mm": [
+        -4.643955703699878,
+        -13.597283883472095,
+        143.89955920028595
+      ]
+    },
+    {
+      "a": "servo_horn_spread",
+      "b": "servo_output_shaft_spread",
+      "volume_mm3": 1.8389470960270167,
+      "center_mm": [
+        -4.643955644363331,
+        13.597320764036608,
+        168.9006211089272
       ]
     }
   ]

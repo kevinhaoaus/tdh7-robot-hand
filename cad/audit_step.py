@@ -5,6 +5,7 @@ Hardware envelopes and intentional grasp contacts remain reported for review.
 Exit 1 means overlaps or invalid solids were found; 0 means none were found.
 """
 import argparse
+import hashlib
 import itertools
 import json
 from pathlib import Path
@@ -14,14 +15,17 @@ import cadquery as cq
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_parts(path):
-    assembly = cq.Assembly.load(str(path))
+def assembly_parts(assembly):
     parts = [(name.split('/')[-1], shape.moved(loc))
              for shape, name, loc, color in assembly]
     names = [n for n, _ in parts]
     if not names or len(set(names)) != len(names):
         raise ValueError('Expected a nonempty assembly with unique component names')
     return parts
+
+
+def load_parts(path):
+    return assembly_parts(cq.Assembly.load(str(path)))
 
 
 def intersections(parts, prefix='', tolerance=0.05):
@@ -32,6 +36,14 @@ def intersections(parts, prefix='', tolerance=0.05):
         if (a.xmax < b.xmin or b.xmax < a.xmin or
                 a.ymax < b.ymin or b.ymax < a.ymin or
                 a.zmax < b.zmin or b.zmax < a.zmin):
+            continue
+        # Exact contact between large plates can make a costly OCCT common.
+        # The common volume cannot exceed the overlap of their bounding boxes.
+        # Skip only pairs that cannot meet the requested reporting threshold.
+        overlap_bound = ((min(a.xmax, b.xmax)-max(a.xmin, b.xmin)) *
+                         (min(a.ymax, b.ymax)-max(a.ymin, b.ymin)) *
+                         (min(a.zmax, b.zmax)-max(a.zmin, b.zmin)))
+        if overlap_bound <= tolerance:
             continue
         common = sa.intersect(sb)
         volume = common.Volume()
@@ -53,7 +65,8 @@ def main():
     for hit in intersections(parts, args.prefix):
         hits.append(hit)
         print(f"REVIEW {hit['volume_mm3']:.3f} mm3: {hit['a']} x {hit['b']}", flush=True)
-    report = dict(source=str(args.step), scope_prefix=args.prefix,
+    report = dict(source=str(args.step), sha256=hashlib.sha256(args.step.read_bytes()).hexdigest(),
+                  components=len(parts), tolerance_mm3=0.05, scope_prefix=args.prefix,
                   note='Single exported pose; all overlaps require review, including hardware envelopes.',
                   invalid=invalid, overlaps=hits)
     if args.json:

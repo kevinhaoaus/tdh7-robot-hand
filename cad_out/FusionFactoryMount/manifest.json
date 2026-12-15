@@ -1,0 +1,2365 @@
+{
+  "schema_version": 1,
+  "source": "robot_assembly.step",
+  "source_sha256": "f7724757f2b1e7749bdbe6d630f7a01b7a42405477f20e3967ae646697590ac1",
+  "entry_sha256": "f7724757f2b1e7749bdbe6d630f7a01b7a42405477f20e3967ae646697590ac1",
+  "units": "mm",
+  "coordinates": "All parts retain source assembly coordinates",
+  "native_timeline": false,
+  "motion_joints": false,
+  "components": [
+    {
+      "name": "palm_frame",
+      "groups": [
+        "01_Hand",
+        "01_Palm"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/01_Palm/parts/palm_frame.step"
+    },
+    {
+      "name": "palm_cover",
+      "groups": [
+        "01_Hand",
+        "01_Palm"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/01_Palm/parts/palm_cover.step"
+    },
+    {
+      "name": "wrist_plate",
+      "groups": [
+        "01_Hand",
+        "01_Palm"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/01_Palm/parts/wrist_plate.step"
+    },
+    {
+      "name": "palm_pad",
+      "groups": [
+        "01_Hand",
+        "01_Palm"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/01_Palm/parts/palm_pad.step"
+    },
+    {
+      "name": "spread_bar",
+      "groups": [
+        "01_Hand",
+        "01_Palm"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/01_Palm/parts/spread_bar.step"
+    },
+    {
+      "name": "index_yoke",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/02_Index/parts/index_yoke.step"
+    },
+    {
+      "name": "index_proximal",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/02_Index/parts/index_proximal.step"
+    },
+    {
+      "name": "index_idler0",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/02_Index/parts/index_idler0.step"
+    },
+    {
+      "name": "index_pad_proximal",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/02_Index/parts/index_pad_proximal.step"
+    },
+    {
+      "name": "index_middle",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/02_Index/parts/index_middle.step"
+    },
+    {
+      "name": "index_idler1",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/02_Index/parts/index_idler1.step"
+    },
+    {
+      "name": "index_pad_middle",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/02_Index/parts/index_pad_middle.step"
+    },
+    {
+      "name": "index_distal",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/02_Index/parts/index_distal.step"
+    },
+    {
+      "name": "index_idler2",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/02_Index/parts/index_idler2.step"
+    },
+    {
+      "name": "index_tip_pad",
+      "groups": [
+        "01_Hand",
+        "02_Index"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/02_Index/parts/index_tip_pad.step"
+    },
+    {
+      "name": "middle_yoke",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/03_Middle/parts/middle_yoke.step"
+    },
+    {
+      "name": "middle_proximal",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/03_Middle/parts/middle_proximal.step"
+    },
+    {
+      "name": "middle_idler0",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/03_Middle/parts/middle_idler0.step"
+    },
+    {
+      "name": "middle_pad_proximal",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/03_Middle/parts/middle_pad_proximal.step"
+    },
+    {
+      "name": "middle_middle",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/03_Middle/parts/middle_middle.step"
+    },
+    {
+      "name": "middle_idler1",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/03_Middle/parts/middle_idler1.step"
+    },
+    {
+      "name": "middle_pad_middle",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/03_Middle/parts/middle_pad_middle.step"
+    },
+    {
+      "name": "middle_distal",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/03_Middle/parts/middle_distal.step"
+    },
+    {
+      "name": "middle_idler2",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/03_Middle/parts/middle_idler2.step"
+    },
+    {
+      "name": "middle_tip_pad",
+      "groups": [
+        "01_Hand",
+        "03_Middle"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/03_Middle/parts/middle_tip_pad.step"
+    },
+    {
+      "name": "ring_yoke",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/04_Ring/parts/ring_yoke.step"
+    },
+    {
+      "name": "ring_proximal",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/04_Ring/parts/ring_proximal.step"
+    },
+    {
+      "name": "ring_idler0",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/04_Ring/parts/ring_idler0.step"
+    },
+    {
+      "name": "ring_pad_proximal",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/04_Ring/parts/ring_pad_proximal.step"
+    },
+    {
+      "name": "ring_middle",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/04_Ring/parts/ring_middle.step"
+    },
+    {
+      "name": "ring_idler1",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/04_Ring/parts/ring_idler1.step"
+    },
+    {
+      "name": "ring_pad_middle",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/04_Ring/parts/ring_pad_middle.step"
+    },
+    {
+      "name": "ring_distal",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/04_Ring/parts/ring_distal.step"
+    },
+    {
+      "name": "ring_idler2",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/04_Ring/parts/ring_idler2.step"
+    },
+    {
+      "name": "ring_tip_pad",
+      "groups": [
+        "01_Hand",
+        "04_Ring"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/04_Ring/parts/ring_tip_pad.step"
+    },
+    {
+      "name": "little_yoke",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/05_Little/parts/little_yoke.step"
+    },
+    {
+      "name": "little_proximal",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/05_Little/parts/little_proximal.step"
+    },
+    {
+      "name": "little_idler0",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/05_Little/parts/little_idler0.step"
+    },
+    {
+      "name": "little_pad_proximal",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/05_Little/parts/little_pad_proximal.step"
+    },
+    {
+      "name": "little_middle",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/05_Little/parts/little_middle.step"
+    },
+    {
+      "name": "little_idler1",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/05_Little/parts/little_idler1.step"
+    },
+    {
+      "name": "little_pad_middle",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/05_Little/parts/little_pad_middle.step"
+    },
+    {
+      "name": "little_distal",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/05_Little/parts/little_distal.step"
+    },
+    {
+      "name": "little_idler2",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/05_Little/parts/little_idler2.step"
+    },
+    {
+      "name": "little_tip_pad",
+      "groups": [
+        "01_Hand",
+        "05_Little"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/05_Little/parts/little_tip_pad.step"
+    },
+    {
+      "name": "thumb_carrier",
+      "groups": [
+        "01_Hand",
+        "06_Thumb"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/06_Thumb/parts/thumb_carrier.step"
+    },
+    {
+      "name": "thumb_proximal",
+      "groups": [
+        "01_Hand",
+        "06_Thumb"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/06_Thumb/parts/thumb_proximal.step"
+    },
+    {
+      "name": "thumb_distal",
+      "groups": [
+        "01_Hand",
+        "06_Thumb"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/06_Thumb/parts/thumb_distal.step"
+    },
+    {
+      "name": "thumb_idler0",
+      "groups": [
+        "01_Hand",
+        "06_Thumb"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/06_Thumb/parts/thumb_idler0.step"
+    },
+    {
+      "name": "thumb_idler1",
+      "groups": [
+        "01_Hand",
+        "06_Thumb"
+      ],
+      "kind": "printed_PETG",
+      "step": "01_Hand/06_Thumb/parts/thumb_idler1.step"
+    },
+    {
+      "name": "thumb_tip_pad",
+      "groups": [
+        "01_Hand",
+        "06_Thumb"
+      ],
+      "kind": "printed_TPU",
+      "step": "01_Hand/06_Thumb/parts/thumb_tip_pad.step"
+    },
+    {
+      "name": "forearm_front",
+      "groups": [
+        "02_Forearm",
+        "01_Frame"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/01_Frame/parts/forearm_front.step"
+    },
+    {
+      "name": "forearm_rear",
+      "groups": [
+        "02_Forearm",
+        "01_Frame"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/01_Frame/parts/forearm_rear.step"
+    },
+    {
+      "name": "forearm_cap",
+      "groups": [
+        "02_Forearm",
+        "01_Frame"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/01_Frame/parts/forearm_cap.step"
+    },
+    {
+      "name": "housing_comb",
+      "groups": [
+        "02_Forearm",
+        "01_Frame"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/01_Frame/parts/housing_comb.step"
+    },
+    {
+      "name": "bearing_index_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_flex/parts/bearing_index_flex.step"
+    },
+    {
+      "name": "screw_index_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_flex/parts/screw_index_flex.step"
+    },
+    {
+      "name": "nut5_index_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_flex/parts/nut5_index_flex.step"
+    },
+    {
+      "name": "adjuster_index_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_flex/parts/adjuster_index_flex.step"
+    },
+    {
+      "name": "lower_ferrule_index_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_flex/parts/lower_ferrule_index_flex.step"
+    },
+    {
+      "name": "wrist_ferrule_index_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_flex/parts/wrist_ferrule_index_flex.step"
+    },
+    {
+      "name": "housing_index_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_flex/parts/housing_index_flex.step"
+    },
+    {
+      "name": "bearing_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/bearing_index_ext.step"
+    },
+    {
+      "name": "screw_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/screw_index_ext.step"
+    },
+    {
+      "name": "nut5_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/nut5_index_ext.step"
+    },
+    {
+      "name": "adjuster_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/adjuster_index_ext.step"
+    },
+    {
+      "name": "lower_ferrule_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/lower_ferrule_index_ext.step"
+    },
+    {
+      "name": "wrist_ferrule_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/wrist_ferrule_index_ext.step"
+    },
+    {
+      "name": "sleeve_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/sleeve_index_ext.step"
+    },
+    {
+      "name": "series_spring_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/series_spring_index_ext.step"
+    },
+    {
+      "name": "spring_seat_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/spring_seat_index_ext.step"
+    },
+    {
+      "name": "housing_index_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "index_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/index_ext/parts/housing_index_ext.step"
+    },
+    {
+      "name": "bearing_middle_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_flex/parts/bearing_middle_flex.step"
+    },
+    {
+      "name": "screw_middle_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_flex/parts/screw_middle_flex.step"
+    },
+    {
+      "name": "nut5_middle_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_flex/parts/nut5_middle_flex.step"
+    },
+    {
+      "name": "adjuster_middle_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_flex/parts/adjuster_middle_flex.step"
+    },
+    {
+      "name": "lower_ferrule_middle_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_flex/parts/lower_ferrule_middle_flex.step"
+    },
+    {
+      "name": "wrist_ferrule_middle_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_flex/parts/wrist_ferrule_middle_flex.step"
+    },
+    {
+      "name": "housing_middle_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_flex/parts/housing_middle_flex.step"
+    },
+    {
+      "name": "bearing_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/bearing_middle_ext.step"
+    },
+    {
+      "name": "screw_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/screw_middle_ext.step"
+    },
+    {
+      "name": "nut5_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/nut5_middle_ext.step"
+    },
+    {
+      "name": "adjuster_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/adjuster_middle_ext.step"
+    },
+    {
+      "name": "lower_ferrule_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/lower_ferrule_middle_ext.step"
+    },
+    {
+      "name": "wrist_ferrule_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/wrist_ferrule_middle_ext.step"
+    },
+    {
+      "name": "sleeve_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/sleeve_middle_ext.step"
+    },
+    {
+      "name": "series_spring_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/series_spring_middle_ext.step"
+    },
+    {
+      "name": "spring_seat_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/spring_seat_middle_ext.step"
+    },
+    {
+      "name": "housing_middle_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "middle_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/middle_ext/parts/housing_middle_ext.step"
+    },
+    {
+      "name": "bearing_ring_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_flex/parts/bearing_ring_flex.step"
+    },
+    {
+      "name": "screw_ring_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_flex/parts/screw_ring_flex.step"
+    },
+    {
+      "name": "nut5_ring_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_flex/parts/nut5_ring_flex.step"
+    },
+    {
+      "name": "adjuster_ring_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_flex/parts/adjuster_ring_flex.step"
+    },
+    {
+      "name": "lower_ferrule_ring_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_flex/parts/lower_ferrule_ring_flex.step"
+    },
+    {
+      "name": "wrist_ferrule_ring_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_flex/parts/wrist_ferrule_ring_flex.step"
+    },
+    {
+      "name": "housing_ring_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_flex/parts/housing_ring_flex.step"
+    },
+    {
+      "name": "bearing_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/bearing_ring_ext.step"
+    },
+    {
+      "name": "screw_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/screw_ring_ext.step"
+    },
+    {
+      "name": "nut5_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/nut5_ring_ext.step"
+    },
+    {
+      "name": "adjuster_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/adjuster_ring_ext.step"
+    },
+    {
+      "name": "lower_ferrule_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/lower_ferrule_ring_ext.step"
+    },
+    {
+      "name": "wrist_ferrule_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/wrist_ferrule_ring_ext.step"
+    },
+    {
+      "name": "sleeve_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/sleeve_ring_ext.step"
+    },
+    {
+      "name": "series_spring_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/series_spring_ring_ext.step"
+    },
+    {
+      "name": "spring_seat_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/spring_seat_ring_ext.step"
+    },
+    {
+      "name": "housing_ring_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "ring_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/ring_ext/parts/housing_ring_ext.step"
+    },
+    {
+      "name": "bearing_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/bearing_little_flex.step"
+    },
+    {
+      "name": "screw_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/screw_little_flex.step"
+    },
+    {
+      "name": "nut5_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/nut5_little_flex.step"
+    },
+    {
+      "name": "adjuster_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/adjuster_little_flex.step"
+    },
+    {
+      "name": "lower_ferrule_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/lower_ferrule_little_flex.step"
+    },
+    {
+      "name": "wrist_ferrule_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/wrist_ferrule_little_flex.step"
+    },
+    {
+      "name": "housing_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/housing_little_flex.step"
+    },
+    {
+      "name": "tool_little_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_flex"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/little_flex/parts/tool_little_flex.step"
+    },
+    {
+      "name": "bearing_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/bearing_little_ext.step"
+    },
+    {
+      "name": "screw_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/screw_little_ext.step"
+    },
+    {
+      "name": "nut5_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/nut5_little_ext.step"
+    },
+    {
+      "name": "adjuster_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/adjuster_little_ext.step"
+    },
+    {
+      "name": "lower_ferrule_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/lower_ferrule_little_ext.step"
+    },
+    {
+      "name": "wrist_ferrule_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/wrist_ferrule_little_ext.step"
+    },
+    {
+      "name": "sleeve_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/sleeve_little_ext.step"
+    },
+    {
+      "name": "series_spring_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/series_spring_little_ext.step"
+    },
+    {
+      "name": "spring_seat_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/spring_seat_little_ext.step"
+    },
+    {
+      "name": "housing_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/housing_little_ext.step"
+    },
+    {
+      "name": "tool_little_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "little_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/little_ext/parts/tool_little_ext.step"
+    },
+    {
+      "name": "bearing_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/bearing_thumb_flex.step"
+    },
+    {
+      "name": "screw_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/screw_thumb_flex.step"
+    },
+    {
+      "name": "nut5_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/nut5_thumb_flex.step"
+    },
+    {
+      "name": "adjuster_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/adjuster_thumb_flex.step"
+    },
+    {
+      "name": "lower_ferrule_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/lower_ferrule_thumb_flex.step"
+    },
+    {
+      "name": "wrist_ferrule_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/wrist_ferrule_thumb_flex.step"
+    },
+    {
+      "name": "housing_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/housing_thumb_flex.step"
+    },
+    {
+      "name": "tool_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_flex"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/thumb_flex/parts/tool_thumb_flex.step"
+    },
+    {
+      "name": "bearing_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/bearing_thumb_ext.step"
+    },
+    {
+      "name": "screw_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/screw_thumb_ext.step"
+    },
+    {
+      "name": "nut5_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/nut5_thumb_ext.step"
+    },
+    {
+      "name": "adjuster_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/adjuster_thumb_ext.step"
+    },
+    {
+      "name": "lower_ferrule_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/lower_ferrule_thumb_ext.step"
+    },
+    {
+      "name": "wrist_ferrule_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/wrist_ferrule_thumb_ext.step"
+    },
+    {
+      "name": "sleeve_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/sleeve_thumb_ext.step"
+    },
+    {
+      "name": "series_spring_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/series_spring_thumb_ext.step"
+    },
+    {
+      "name": "spring_seat_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/spring_seat_thumb_ext.step"
+    },
+    {
+      "name": "housing_thumb_ext",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_ext"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_ext/parts/housing_thumb_ext.step"
+    },
+    {
+      "name": "bearing_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/bearing_thumb_adduct.step"
+    },
+    {
+      "name": "screw_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/screw_thumb_adduct.step"
+    },
+    {
+      "name": "nut5_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/nut5_thumb_adduct.step"
+    },
+    {
+      "name": "adjuster_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/adjuster_thumb_adduct.step"
+    },
+    {
+      "name": "lower_ferrule_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/lower_ferrule_thumb_adduct.step"
+    },
+    {
+      "name": "wrist_ferrule_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/wrist_ferrule_thumb_adduct.step"
+    },
+    {
+      "name": "sleeve_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/sleeve_thumb_adduct.step"
+    },
+    {
+      "name": "series_spring_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/series_spring_thumb_adduct.step"
+    },
+    {
+      "name": "spring_seat_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/spring_seat_thumb_adduct.step"
+    },
+    {
+      "name": "housing_thumb_adduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_adduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_adduct/parts/housing_thumb_adduct.step"
+    },
+    {
+      "name": "bearing_thumb_abduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_abduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_abduct/parts/bearing_thumb_abduct.step"
+    },
+    {
+      "name": "screw_thumb_abduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_abduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_abduct/parts/screw_thumb_abduct.step"
+    },
+    {
+      "name": "nut5_thumb_abduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_abduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_abduct/parts/nut5_thumb_abduct.step"
+    },
+    {
+      "name": "adjuster_thumb_abduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_abduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_abduct/parts/adjuster_thumb_abduct.step"
+    },
+    {
+      "name": "lower_ferrule_thumb_abduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_abduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_abduct/parts/lower_ferrule_thumb_abduct.step"
+    },
+    {
+      "name": "wrist_ferrule_thumb_abduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_abduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_abduct/parts/wrist_ferrule_thumb_abduct.step"
+    },
+    {
+      "name": "housing_thumb_abduct",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "thumb_abduct"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/thumb_abduct/parts/housing_thumb_abduct.step"
+    },
+    {
+      "name": "bearing_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/bearing_spread.step"
+    },
+    {
+      "name": "screw_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/screw_spread.step"
+    },
+    {
+      "name": "nut5_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/nut5_spread.step"
+    },
+    {
+      "name": "adjuster_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/adjuster_spread.step"
+    },
+    {
+      "name": "lower_ferrule_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/lower_ferrule_spread.step"
+    },
+    {
+      "name": "wrist_ferrule_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/wrist_ferrule_spread.step"
+    },
+    {
+      "name": "housing_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/housing_spread.step"
+    },
+    {
+      "name": "tool_spread",
+      "groups": [
+        "02_Forearm",
+        "03_Tendon_routes",
+        "spread"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/03_Tendon_routes/spread/parts/tool_spread.step"
+    },
+    {
+      "name": "spool_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/index/parts/spool_index.step"
+    },
+    {
+      "name": "spool_adaptor_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/index/parts/spool_adaptor_index.step"
+    },
+    {
+      "name": "servo_horn_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/index/parts/servo_horn_index.step"
+    },
+    {
+      "name": "servo_output_shaft_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/index/parts/servo_output_shaft_index.step"
+    },
+    {
+      "name": "horn_spacer_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/index/parts/horn_spacer_index.step"
+    },
+    {
+      "name": "case_screw_0_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/index/parts/case_screw_0_index.step"
+    },
+    {
+      "name": "case_screw_1_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/index/parts/case_screw_1_index.step"
+    },
+    {
+      "name": "case_screw_2_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/index/parts/case_screw_2_index.step"
+    },
+    {
+      "name": "case_screw_3_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/index/parts/case_screw_3_index.step"
+    },
+    {
+      "name": "servo_index",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "index",
+        "Reference_only"
+      ],
+      "kind": "supplier_case_reference",
+      "step": "02_Forearm/02_Actuators/index/Reference_only/parts/servo_index.step"
+    },
+    {
+      "name": "spool_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/ring/parts/spool_ring.step"
+    },
+    {
+      "name": "spool_adaptor_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/ring/parts/spool_adaptor_ring.step"
+    },
+    {
+      "name": "servo_horn_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/ring/parts/servo_horn_ring.step"
+    },
+    {
+      "name": "servo_output_shaft_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/ring/parts/servo_output_shaft_ring.step"
+    },
+    {
+      "name": "horn_spacer_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/ring/parts/horn_spacer_ring.step"
+    },
+    {
+      "name": "case_screw_0_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/ring/parts/case_screw_0_ring.step"
+    },
+    {
+      "name": "case_screw_1_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/ring/parts/case_screw_1_ring.step"
+    },
+    {
+      "name": "case_screw_2_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/ring/parts/case_screw_2_ring.step"
+    },
+    {
+      "name": "case_screw_3_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/ring/parts/case_screw_3_ring.step"
+    },
+    {
+      "name": "servo_ring",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "ring",
+        "Reference_only"
+      ],
+      "kind": "supplier_case_reference",
+      "step": "02_Forearm/02_Actuators/ring/Reference_only/parts/servo_ring.step"
+    },
+    {
+      "name": "spool_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/spool_thumb_abd.step"
+    },
+    {
+      "name": "spool_adaptor_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/spool_adaptor_thumb_abd.step"
+    },
+    {
+      "name": "servo_horn_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/servo_horn_thumb_abd.step"
+    },
+    {
+      "name": "servo_output_shaft_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/servo_output_shaft_thumb_abd.step"
+    },
+    {
+      "name": "horn_spacer_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/horn_spacer_thumb_abd.step"
+    },
+    {
+      "name": "case_screw_0_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/case_screw_0_thumb_abd.step"
+    },
+    {
+      "name": "case_screw_1_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/case_screw_1_thumb_abd.step"
+    },
+    {
+      "name": "case_screw_2_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/case_screw_2_thumb_abd.step"
+    },
+    {
+      "name": "case_screw_3_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_abd/parts/case_screw_3_thumb_abd.step"
+    },
+    {
+      "name": "servo_thumb_abd",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_abd",
+        "Reference_only"
+      ],
+      "kind": "supplier_case_reference",
+      "step": "02_Forearm/02_Actuators/thumb_abd/Reference_only/parts/servo_thumb_abd.step"
+    },
+    {
+      "name": "spool_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/middle/parts/spool_middle.step"
+    },
+    {
+      "name": "spool_adaptor_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/middle/parts/spool_adaptor_middle.step"
+    },
+    {
+      "name": "servo_horn_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/middle/parts/servo_horn_middle.step"
+    },
+    {
+      "name": "servo_output_shaft_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/middle/parts/servo_output_shaft_middle.step"
+    },
+    {
+      "name": "horn_spacer_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/middle/parts/horn_spacer_middle.step"
+    },
+    {
+      "name": "case_screw_0_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/middle/parts/case_screw_0_middle.step"
+    },
+    {
+      "name": "case_screw_1_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/middle/parts/case_screw_1_middle.step"
+    },
+    {
+      "name": "case_screw_2_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/middle/parts/case_screw_2_middle.step"
+    },
+    {
+      "name": "case_screw_3_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/middle/parts/case_screw_3_middle.step"
+    },
+    {
+      "name": "servo_middle",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "middle",
+        "Reference_only"
+      ],
+      "kind": "supplier_case_reference",
+      "step": "02_Forearm/02_Actuators/middle/Reference_only/parts/servo_middle.step"
+    },
+    {
+      "name": "spool_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/spool_thumb_flex.step"
+    },
+    {
+      "name": "spool_adaptor_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/spool_adaptor_thumb_flex.step"
+    },
+    {
+      "name": "servo_horn_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/servo_horn_thumb_flex.step"
+    },
+    {
+      "name": "servo_output_shaft_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/servo_output_shaft_thumb_flex.step"
+    },
+    {
+      "name": "horn_spacer_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/horn_spacer_thumb_flex.step"
+    },
+    {
+      "name": "case_screw_0_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/case_screw_0_thumb_flex.step"
+    },
+    {
+      "name": "case_screw_1_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/case_screw_1_thumb_flex.step"
+    },
+    {
+      "name": "case_screw_2_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/case_screw_2_thumb_flex.step"
+    },
+    {
+      "name": "case_screw_3_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/thumb_flex/parts/case_screw_3_thumb_flex.step"
+    },
+    {
+      "name": "servo_thumb_flex",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "thumb_flex",
+        "Reference_only"
+      ],
+      "kind": "supplier_case_reference",
+      "step": "02_Forearm/02_Actuators/thumb_flex/Reference_only/parts/servo_thumb_flex.step"
+    },
+    {
+      "name": "spool_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/little/parts/spool_little.step"
+    },
+    {
+      "name": "spool_adaptor_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/little/parts/spool_adaptor_little.step"
+    },
+    {
+      "name": "servo_horn_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/little/parts/servo_horn_little.step"
+    },
+    {
+      "name": "servo_output_shaft_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/little/parts/servo_output_shaft_little.step"
+    },
+    {
+      "name": "horn_spacer_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/little/parts/horn_spacer_little.step"
+    },
+    {
+      "name": "case_screw_0_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/little/parts/case_screw_0_little.step"
+    },
+    {
+      "name": "case_screw_1_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/little/parts/case_screw_1_little.step"
+    },
+    {
+      "name": "case_screw_2_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/little/parts/case_screw_2_little.step"
+    },
+    {
+      "name": "case_screw_3_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/little/parts/case_screw_3_little.step"
+    },
+    {
+      "name": "servo_little",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "little",
+        "Reference_only"
+      ],
+      "kind": "supplier_case_reference",
+      "step": "02_Forearm/02_Actuators/little/Reference_only/parts/servo_little.step"
+    },
+    {
+      "name": "spool_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/spread/parts/spool_spread.step"
+    },
+    {
+      "name": "spool_adaptor_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/spread/parts/spool_adaptor_spread.step"
+    },
+    {
+      "name": "servo_horn_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/spread/parts/servo_horn_spread.step"
+    },
+    {
+      "name": "servo_output_shaft_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/spread/parts/servo_output_shaft_spread.step"
+    },
+    {
+      "name": "horn_spacer_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "printed_PETG",
+      "step": "02_Forearm/02_Actuators/spread/parts/horn_spacer_spread.step"
+    },
+    {
+      "name": "case_screw_0_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/spread/parts/case_screw_0_spread.step"
+    },
+    {
+      "name": "case_screw_1_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/spread/parts/case_screw_1_spread.step"
+    },
+    {
+      "name": "case_screw_2_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/spread/parts/case_screw_2_spread.step"
+    },
+    {
+      "name": "case_screw_3_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread"
+      ],
+      "kind": "purchased_simplified",
+      "step": "02_Forearm/02_Actuators/spread/parts/case_screw_3_spread.step"
+    },
+    {
+      "name": "servo_spread",
+      "groups": [
+        "02_Forearm",
+        "02_Actuators",
+        "spread",
+        "Reference_only"
+      ],
+      "kind": "supplier_case_reference",
+      "step": "02_Forearm/02_Actuators/spread/Reference_only/parts/servo_spread.step"
+    },
+    {
+      "name": "arm_base_plate",
+      "groups": [
+        "03_Mounts"
+      ],
+      "kind": "printed_PETG",
+      "step": "03_Mounts/parts/arm_base_plate.step"
+    },
+    {
+      "name": "gopro_connector",
+      "groups": [
+        "03_Mounts"
+      ],
+      "kind": "printed_PETG",
+      "step": "03_Mounts/parts/gopro_connector.step"
+    }
+  ],
+  "limitations": [
+    "Servo cases, drive horns and exposed output shafts are supplier-derived; internal gears and unused rear idler horns omitted.",
+    "Purchased hardware is simplified; threads and electrical connectors are incomplete.",
+    "Contact, fastener access and motion are not certified by a nonintersecting pose."
+  ]
+}

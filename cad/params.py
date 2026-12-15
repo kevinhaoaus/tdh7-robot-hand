@@ -136,10 +136,10 @@ ABD_PIN_START = 4.8                 # abduction pin stubs occupy |z| >= this in 
 MCP_X = 91.0                        # index MCP pivot, palm coords (wrist face = 0)
 
 # ---------------------------------------------------------------- actuation
-SERVO = dict(body_l=45.2, body_w=24.7, body_h=35.0,   # STS3215: L x W x H (H along output axis)
-             horn_offset=11.5,      # output axis distance from the near end of the 45.2 side
+SERVO = dict(body_l=45.224, body_w=24.724, body_h=35.0,   # supplier STEP case envelope, nominal height
+             horn_offset=10.112,    # supplier drawing 10.11; gives 12.5 mm body-centre offset
              horn_d=20.0, horn_t=3.0,
-             horn_bolt_circle=14.0, horn_bolt_d=2.2, horn_bolt_n=4)   # VERIFY on your horn
+             horn_bolt_circle=14.0, horn_bolt_d=3.0, horn_bolt_n=4)   # M3 horn threads; verify supplied accessory
 SPOOL_R_FINGER = 9.0
 SPOOL_R_THUMB = 7.0
 SPOOL_R_ABD = 6.0

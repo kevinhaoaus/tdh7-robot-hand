@@ -131,7 +131,7 @@ def hermite(p0, t0, p1, t1, n=10, scale=None):
     return pts
 
 
-def tube(points, d, ext=(0.8, 0.8)):
+def tube(points, d, ext=(0.8, 0.8), *, start_tangent=None):
     """Liner channel: a circle swept along a smooth spline through `points` (x,y,z).
     One clean swept solid instead of v1's dozens of fused cylinders + spheres.
     `ext` extends both ends straight along their tangents, so the end caps never sit exactly
@@ -144,7 +144,7 @@ def tube(points, d, ext=(0.8, 0.8)):
         vs.append(vs[-1] + (vs[-1] - vs[-2]).normalized() * ext[1])
     if len(vs) == 2:
         return cq.Workplane().add(cq.Solid.makeCylinder(d / 2, (vs[1] - vs[0]).Length, vs[0], (vs[1] - vs[0]).normalized()))
-    t0 = (vs[1] - vs[0]).normalized()
+    t0 = (cq.Vector(*start_tangent) if start_tangent is not None else vs[1] - vs[0]).normalized()
     t1 = (vs[-1] - vs[-2]).normalized()
     path = cq.Wire.assembleEdges([cq.Edge.makeSpline(vs, tangents=[t0, t1])])
     prof = cq.Wire.makeCircle(d / 2, vs[0], t0)

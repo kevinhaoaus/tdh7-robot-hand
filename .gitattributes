@@ -1,0 +1,4 @@
+# Neutral CAD exchanges are generated. Keep text diff tools off multi-MB geometry.
+*.step -diff -text
+*.stl binary
+*.f3d binary

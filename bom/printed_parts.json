@@ -3,427 +3,488 @@
     "horn_spacer",
     7,
     "PETG",
-    0,
-    "stl/horn_spacer.stl"
+    7,
+    "stl/horn_spacer.stl",
+    0.7
   ],
   [
     "index_proximal",
     1,
     "PETG",
-    0,
-    "stl/index_proximal.stl"
+    1,
+    "stl/index_proximal.stl",
+    12.3
   ],
   [
     "index_middle",
     1,
     "PETG",
-    0,
-    "stl/index_middle.stl"
+    1,
+    "stl/index_middle.stl",
+    6.0
   ],
   [
     "index_distal",
     1,
     "PETG",
-    0,
-    "stl/index_distal.stl"
+    1,
+    "stl/index_distal.stl",
+    5.9
   ],
   [
     "index_yoke",
     1,
     "PETG",
-    0,
-    "stl/index_yoke.stl"
+    1,
+    "stl/index_yoke.stl",
+    6.5
   ],
   [
     "index_tip_pad",
     1,
     "TPU 95A",
-    0,
-    "stl/index_tip_pad.stl"
+    1,
+    "stl/index_tip_pad.stl",
+    0.9
   ],
   [
     "index_pad_proximal",
     1,
     "TPU 95A",
-    0,
-    "stl/index_pad_proximal.stl"
+    1,
+    "stl/index_pad_proximal.stl",
+    0.6
   ],
   [
     "index_pad_middle",
     1,
     "TPU 95A",
-    0,
-    "stl/index_pad_middle.stl"
+    1,
+    "stl/index_pad_middle.stl",
+    0.1
   ],
   [
     "middle_proximal",
     1,
     "PETG",
-    0,
-    "stl/middle_proximal.stl"
+    1,
+    "stl/middle_proximal.stl",
+    14.2
   ],
   [
     "middle_middle",
     1,
     "PETG",
-    0,
-    "stl/middle_middle.stl"
+    1,
+    "stl/middle_middle.stl",
+    7.3
   ],
   [
     "middle_distal",
     1,
     "PETG",
-    0,
-    "stl/middle_distal.stl"
+    1,
+    "stl/middle_distal.stl",
+    6.6
   ],
   [
     "middle_yoke",
     1,
     "PETG",
-    0,
-    "stl/middle_yoke.stl"
+    1,
+    "stl/middle_yoke.stl",
+    6.7
   ],
   [
     "middle_tip_pad",
     1,
     "TPU 95A",
-    0,
-    "stl/middle_tip_pad.stl"
+    1,
+    "stl/middle_tip_pad.stl",
+    1.0
   ],
   [
     "middle_pad_proximal",
     1,
     "TPU 95A",
-    0,
-    "stl/middle_pad_proximal.stl"
+    1,
+    "stl/middle_pad_proximal.stl",
+    0.7
   ],
   [
     "middle_pad_middle",
     1,
     "TPU 95A",
-    0,
-    "stl/middle_pad_middle.stl"
+    1,
+    "stl/middle_pad_middle.stl",
+    0.2
   ],
   [
     "ring_proximal",
     1,
     "PETG",
-    0,
-    "stl/ring_proximal.stl"
+    1,
+    "stl/ring_proximal.stl",
+    12.3
   ],
   [
     "ring_middle",
     1,
     "PETG",
-    0,
-    "stl/ring_middle.stl"
+    1,
+    "stl/ring_middle.stl",
+    6.5
   ],
   [
     "ring_distal",
     1,
     "PETG",
-    0,
-    "stl/ring_distal.stl"
+    1,
+    "stl/ring_distal.stl",
+    5.9
   ],
   [
     "ring_yoke",
     1,
     "PETG",
-    0,
-    "stl/ring_yoke.stl"
+    1,
+    "stl/ring_yoke.stl",
+    6.5
   ],
   [
     "ring_tip_pad",
     1,
     "TPU 95A",
-    0,
-    "stl/ring_tip_pad.stl"
+    1,
+    "stl/ring_tip_pad.stl",
+    0.9
   ],
   [
     "ring_pad_proximal",
     1,
     "TPU 95A",
-    0,
-    "stl/ring_pad_proximal.stl"
+    1,
+    "stl/ring_pad_proximal.stl",
+    0.6
   ],
   [
     "ring_pad_middle",
     1,
     "TPU 95A",
-    0,
-    "stl/ring_pad_middle.stl"
+    1,
+    "stl/ring_pad_middle.stl",
+    0.1
   ],
   [
     "little_proximal",
     1,
     "PETG",
-    0,
-    "stl/little_proximal.stl"
+    1,
+    "stl/little_proximal.stl",
+    7.0
   ],
   [
     "little_middle",
     1,
     "PETG",
-    0,
-    "stl/little_middle.stl"
+    1,
+    "stl/little_middle.stl",
+    3.5
   ],
   [
     "little_distal",
     1,
     "PETG",
-    0,
-    "stl/little_distal.stl"
+    1,
+    "stl/little_distal.stl",
+    4.1
   ],
   [
     "little_yoke",
     1,
     "PETG",
-    0,
-    "stl/little_yoke.stl"
+    1,
+    "stl/little_yoke.stl",
+    4.7
   ],
   [
     "little_tip_pad",
     1,
     "TPU 95A",
-    0,
-    "stl/little_tip_pad.stl"
+    1,
+    "stl/little_tip_pad.stl",
+    0.7
   ],
   [
     "little_pad_proximal",
     1,
     "TPU 95A",
-    0,
-    "stl/little_pad_proximal.stl"
+    1,
+    "stl/little_pad_proximal.stl",
+    0.3
   ],
   [
     "little_pad_middle",
     1,
     "TPU 95A",
-    0,
-    "stl/little_pad_middle.stl"
+    1,
+    "stl/little_pad_middle.stl",
+    0.0
   ],
   [
     "idler_r9.0",
     5,
     "PETG",
-    0,
-    "stl/idler_r9.0.stl"
+    5,
+    "stl/idler_r9.0.stl",
+    1.7
   ],
   [
     "idler_r6.5",
     5,
     "PETG",
-    0,
-    "stl/idler_r6.5.stl"
+    5,
+    "stl/idler_r6.5.stl",
+    0.9
   ],
   [
     "idler_r4.5",
     4,
     "PETG",
-    0,
-    "stl/idler_r4.5.stl"
+    4,
+    "stl/idler_r4.5.stl",
+    0.5
   ],
   [
     "thumb_proximal",
     1,
     "PETG",
-    0,
-    "stl/thumb_proximal.stl"
+    1,
+    "stl/thumb_proximal.stl",
+    10.7
   ],
   [
     "thumb_distal",
     1,
     "PETG",
-    0,
-    "stl/thumb_distal.stl"
+    1,
+    "stl/thumb_distal.stl",
+    9.9
   ],
   [
     "thumb_tip_pad",
     1,
     "TPU 95A",
-    0,
-    "stl/thumb_tip_pad.stl"
+    1,
+    "stl/thumb_tip_pad.stl",
+    1.3
   ],
   [
     "thumb_carrier",
     1,
     "PETG",
-    0,
-    "stl/thumb_carrier.stl"
+    1,
+    "stl/thumb_carrier.stl",
+    18.6
   ],
   [
     "palm_frame",
     1,
     "PETG",
-    0,
-    "stl/palm_frame.stl"
+    1,
+    "stl/palm_frame.stl",
+    90.3
   ],
   [
     "palm_cover",
     1,
     "PETG",
-    0,
-    "stl/palm_cover.stl"
+    1,
+    "stl/palm_cover.stl",
+    41.2
   ],
   [
     "spread_bar",
     1,
     "PETG",
-    0,
-    "stl/spread_bar.stl"
+    1,
+    "stl/spread_bar.stl",
+    8.0
   ],
   [
     "wrist_plate",
     1,
     "PETG",
-    0,
-    "stl/wrist_plate.stl"
+    1,
+    "stl/wrist_plate.stl",
+    49.0
   ],
   [
     "palm_pad",
     1,
     "TPU 95A",
-    0,
-    "stl/palm_pad.stl"
+    1,
+    "stl/palm_pad.stl",
+    8.1
   ],
   [
     "forearm_front",
     1,
     "PETG",
-    0,
-    "stl/forearm_front.stl"
+    1,
+    "stl/forearm_front.stl",
+    100.4
   ],
   [
     "forearm_rear",
     1,
     "PETG",
-    0,
-    "stl/forearm_rear.stl"
+    1,
+    "stl/forearm_rear.stl",
+    56.6
   ],
   [
     "forearm_cap",
     1,
     "PETG",
-    0,
-    "stl/forearm_cap.stl"
+    1,
+    "stl/forearm_cap.stl",
+    41.7
   ],
   [
     "housing_comb",
     1,
     "PETG",
-    0,
-    "stl/housing_comb.stl"
+    1,
+    "stl/housing_comb.stl",
+    11.3
   ],
   [
     "spool_finger_R9",
     4,
     "PETG",
-    0,
-    "stl/spool_finger_R9.stl"
+    4,
+    "stl/spool_finger_R9.stl",
+    2.7
   ],
   [
     "spool_thumb_R7",
     1,
     "PETG",
-    0,
-    "stl/spool_thumb_R7.stl"
+    1,
+    "stl/spool_thumb_R7.stl",
+    1.7
   ],
   [
     "spool_abd_R6",
     1,
     "PETG",
-    0,
-    "stl/spool_abd_R6.stl"
+    1,
+    "stl/spool_abd_R6.stl",
+    1.3
   ],
   [
     "spool_spread_R5.5",
     1,
     "PETG",
-    0,
-    "stl/spool_spread_R5.5.stl"
+    1,
+    "stl/spool_spread_R5.5.stl",
+    0.6
   ],
   [
     "spool_adaptor_R9",
     4,
     "PETG",
-    0,
-    "stl/spool_adaptor_R9.stl"
+    4,
+    "stl/spool_adaptor_R9.stl",
+    1.0
   ],
   [
     "spool_adaptor_R7",
     1,
     "PETG",
-    0,
-    "stl/spool_adaptor_R7.stl"
+    1,
+    "stl/spool_adaptor_R7.stl",
+    0.7
   ],
   [
     "spool_adaptor_R6",
     1,
     "PETG",
-    0,
-    "stl/spool_adaptor_R6.stl"
+    1,
+    "stl/spool_adaptor_R6.stl",
+    0.6
   ],
   [
     "spool_adaptor_R5.5",
     1,
     "PETG",
-    0,
-    "stl/spool_adaptor_R5.5.stl"
+    1,
+    "stl/spool_adaptor_R5.5.stl",
+    0.6
   ],
   [
     "extensor_spring_sleeve",
     6,
     "PETG",
-    0,
-    "stl/extensor_spring_sleeve.stl"
+    6,
+    "stl/extensor_spring_sleeve.stl",
+    1.4
   ],
   [
     "spring_ferrule_seat",
     6,
     "PETG",
-    0,
-    "stl/spring_ferrule_seat.stl"
+    6,
+    "stl/spring_ferrule_seat.stl",
+    0.1
   ],
   [
     "tension_tool",
     4,
     "PETG",
-    0,
-    "stl/tension_tool.stl"
+    4,
+    "stl/tension_tool.stl",
+    0.8
   ],
   [
     "tension_tool_sleeve",
     2,
     "PETG",
-    0,
-    "stl/tension_tool_sleeve.stl"
+    2,
+    "stl/tension_tool_sleeve.stl",
+    1.2
   ],
   [
     "stand_tray",
     0,
     "PETG",
     1,
-    "stl/stand_tray.stl"
+    "stl/stand_tray.stl",
+    187.8
   ],
   [
     "stand_lid",
     0,
     "PETG",
     1,
-    "stl/stand_lid.stl"
+    "stl/stand_lid.stl",
+    134.4
   ],
   [
     "gopro_connector",
     1,
     "PETG",
     0,
-    "stl/gopro_connector.stl"
+    "stl/gopro_connector.stl",
+    6.2
   ],
   [
     "arm_base_plate",
     1,
     "PETG",
     0,
-    "stl/arm_base_plate.stl"
+    "stl/arm_base_plate.stl",
+    64.3
   ]
 ]

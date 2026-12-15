@@ -1,7 +1,7 @@
 # Software setup
 
 ## Firmware (ESP32, Waveshare Servo Driver with ESP32)
-**PlatformIO** (recommended): `cd firmware && pio run -t upload && pio device monitor -b 115200`. `platformio.ini` pulls the SCServo library; if the registry package is unavailable, copy Waveshare's `SCServo` folder (from their ST3215 demo download) into `firmware/lib/SCServo`.
+**PlatformIO** — Run `pio run -d firmware` from the repository root for a compile-only check. The project pins Espressif32 6.12.0 and SCServo 1.0.1. After checking the hardware, run `cd firmware && pio run -t upload && pio device monitor -b 115200` to flash and monitor.
 
 **Arduino IDE**: install the ESP32 board package (core 2.x or 3.x), board "ESP32 Dev Module", copy the SCServo library into your `libraries` folder, open `firmware/tdh7_firmware/tdh7_firmware.ino`, upload. No other libraries are needed (the ADS1115s are driven with raw I²C).
 
@@ -16,11 +16,11 @@ ST t=123456 mode=idle,hold,hold,idle,idle,idle,idle pos=0,812,790,0,0,0,650 tens
 
 ### Behaviour notes
 - **Torque**: `TORQUE ON` first sets every servo's goal to its current position (no jump to an old goal), then enables it. Servos that are offline or faulted are skipped, with a `WARN` line for each. `TORQUE OFF` also cancels any grasp in progress.
-- **Servos powered after the ESP32** (for example, USB connected before the battery switch is turned on) are pinged again every 0.5 s. A servo that answers is set up (torque cap, over-voltage limit) and left with torque OFF. The firmware prints `WARN servo IDn (...) online`; send `TORQUE ON` to enable it. A servo that stops answering for about 250 ms is marked offline (`WARN ... lost`). At setup each servo's EEPROM max torque is set to 55 %, so a servo that power-cycles on its own also comes back capped.
+- **Servos powered after the ESP32** (for example, USB connected before the battery switch is turned on) are pinged again every 0.5 s. The firmware requests torque off before checking the EEPROM torque cap. It leaves the voltage limit unchanged. Verify that setting separately on servos used with older firmware, which wrote 8.5 V. The firmware prints `WARN servo IDn (...) online`; send `TORQUE ON` to enable it. A servo that stops answering for about 250 ms is marked offline (`WARN ... lost`). At setup each servo's EEPROM max torque is set to 55 %, so a servo that power-cycles on its own also comes back capped.
 - **Commands that need `TORQUE ON`**: `GRASP`, `JOG` and `CAL AUTO`. With torque off they reply `ERR ...`.
 - **Spread interlock**: spread is limited while index, ring or little is curled past 600. The limit runs from full spread at 600 curl down to no spread at 750 curl. A finger asked to curl past 600 while the spread is still out stops at 600 until the spread has pulled back, then carries on. A spread request is remembered: once the fingers open again, the spread goes back out to the requested value (for example `POSE fist` followed by `POSE count5`). A `JOG` that would break the interlock is refused with `ERR JOG ... blocked by spread interlock`.
 - **Faults**: a servo that reaches 68 °C gets torque off and a single `FAULT` line. The fault is *latched*: `TORQUE ON`, `POS`, `MOVE` and `POSE` leave that servo alone until `CLEAR FAULT` (accepted only once it is below 60 °C), then `TORQUE ON`. Thermal derating (60 °C) and current derating (> 1.8 A for 1 s) cap that servo's torque at 25 %. New commands do not lift the cap. It clears once the servo is below 55 °C, or after 5 s below 1.8 A.
-- **Battery**: below 6.4 V the hardware latch cuts power (ADS1115 #3 window comparator, ALERT active-low). There is no automatic restart: press START once the battery is charged or swapped. `POWEROFF` triggers the same latch on purpose.
+- **Optional stand latch** — The comparator and `POWEROFF` depend on an external latch. The regulated arm supply has no such latch in the signal map. Use a separate physical disconnect and validate the monitor circuit. A regulated rail reading does not measure battery state.
 
 ## ROS 2 node (Humble / Jazzy)
 ```

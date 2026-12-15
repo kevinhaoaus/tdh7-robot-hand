@@ -23,6 +23,8 @@ from lib import tube
 PULLEY_R = 5.0           # tendon centreline radius on a 623VV bearing (3 x 12 x 4, V-groove)
 PULLEY_OD, PULLEY_W = 12.0, 4.0
 ADJ_D, ADJ_L = 8.0, 20.0     # barrel of the M5 barrel adjuster
+BARREL_INSERT = 4.0
+WRIST_INSERT = 8.0           # nominal cut allowance, verify ferrules before crimping
 # v2.2 extensor spring sleeve: its bottom cup (ID 8.3, ribbed) grips the top SLEEVE_CUP mm of the knurled
 # barrel, so turning the sleeve turns the adjuster (tension_tool engages the sleeve window).
 SLEEVE_D, SLEEVE_CUP = 11.0, 6.0
@@ -348,7 +350,10 @@ def _cyl(p0, d, length, dia):
 
 
 def housings(routes=None):
-    return [(f"housing_{r['entry']}", tube(housing_points(r), P.HOUSING_OD, ext=(0, 0)).val())
+    # The first sampled chord is tilted from the ferrule axis. Use the analytic
+    # tangent so the swept end face sits squarely on its ferrule.
+    return [(f"housing_{r['entry']}", tube(housing_points(r), P.HOUSING_OD, ext=(0, 0),
+                                          start_tangent=r["d"]).val())
             for r in layout(routes)]
 
 
@@ -393,15 +398,43 @@ def pulleys(routes=None):
     return out
 
 
+def _annulus(origin, direction, length, od, bore):
+    return _cyl(origin, direction, length, od).cut(
+        _cyl(_add(origin, direction, -0.1), direction, length + 0.2, bore))
+
+
+def lower_insert(r):
+    """Housing allowance to the ferrule contact plane at nominal preload."""
+    if not r["sleeved"]:
+        return BARREL_INSERT
+    installed = P.KIT_SERIES.free_length - P.EXT_SPRING_PRECOMP
+    return SLEEVE_L - SLEEVE_CUP - FS.SLEEVE_LIP - installed - FS.SEAT_FLOOR
+
+
 def adjusters(routes=None):
+    """Purchased envelopes include only the seated portions of the ferrules."""
     out = []
     for r in layout(routes):
-        out.append((f"nut5_{r['entry']}", nut_hex(r, NUT5_AF, NUT5_T)))
-        out.append((f"adjuster_{r['entry']}", _cyl(r["nut_end"], r["d"], ADJ_L, ADJ_D)))
+        d = r["d"]
+        nut = nut_hex(r, NUT5_AF, NUT5_T).cut(_cyl(_add(r["seat"], d, -0.1), d, NUT5_T + 0.2, 5.0))
+        out.append((f"nut5_{r['entry']}", nut))
+        barrel = _annulus(r["nut_end"], d, ADJ_L, ADJ_D, 2.2)
+        barrel = barrel.cut(_cyl(_add(r["adj_end"], d, -BARREL_INSERT), d,
+                                 BARREL_INSERT + 0.1, P.HOUSING_FERRULE_OD + 0.2))
+        out.append((f"adjuster_{r['entry']}", barrel))
+        depth = lower_insert(r)
+        out.append((f"lower_ferrule_{r['entry']}", _annulus(_add(r["S"], d, -depth), d,
+                    depth, P.HOUSING_FERRULE_OD, 2.2)))
+        out.append((f"wrist_ferrule_{r['entry']}", _annulus(r["E"], (0, 0, 1),
+                    WRIST_INSERT, P.HOUSING_FERRULE_OD, 2.2)))
         if r["sleeved"]:
             out.append((f"sleeve_{r['entry']}", along_axis(FS.extensor_spring_sleeve().val(), r["sleeve0"], r["d"])))
-            # Installed 20 mm spring at 8 mm compression; sleeve floor is cup + 1.6.
-            seat_z = SLEEVE_CUP + 1.6 + P.KIT_SERIES.free_length - P.EXT_SPRING_PRECOMP
+            spring = P.KIT_SERIES
+            length = spring.free_length - P.EXT_SPRING_PRECOMP
+            floor = SLEEVE_CUP + FS.SLEEVE_LIP
+            seat_z = floor + length
+            out.append((f"series_spring_{r['entry']}", _annulus(_add(r["sleeve0"], d, floor),
+                        d, length, spring.od, spring.od - 2 * spring.wire)))
             out.append((f"spring_seat_{r['entry']}", along_axis(FS.spring_ferrule_seat().val(),
                         _add(r["sleeve0"], r["d"], seat_z), r["d"])))
     return out
@@ -484,14 +517,10 @@ def parked_tool_solids(travel=0.0):
         top = cq.Vector(*(r["S"] if kind == "sleeve" else r["adj_end"]))
         base = top - d * 12.0 + d * travel
         sol = (FS.tension_tool_sleeve() if kind == "sleeve" else FS.tension_tool()).val()
-        # local z -> d (rotation about the axis is free; slot orientation does not matter for the round envelope)
-        z = cq.Vector(0, 0, 1)
-        ax = z.cross(d)
-        if ax.Length > 1e-9:
-            import math as _m
-            ang = _m.degrees(_m.acos(max(-1.0, min(1.0, z.dot(d)))))
-            sol = sol.rotate(cq.Vector(0, 0, 0), ax, ang)
-        out.append((f"tool_{r['entry']}", sol.translate(base)))
+        if kind == "sleeve":
+            # Key is on local -Y, sleeve window is on +Y.
+            sol = sol.rotate((0, 0, 0), (0, 0, 1), 180)
+        out.append((f"tool_{r['entry']}", along_axis(sol, base.toTuple(), r["d"])))
     return out
 
 

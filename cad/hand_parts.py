@@ -576,10 +576,20 @@ def thumb_carrier():
 
 
 def palm_pad():
-    """TPU palm pad, glued to the palmar face of the frame. Print flat."""
-    pad = rbox(P.PALM_LEN - 16, P.PALM_W - 12, 3.0, 5.0, center=(False, True, False)).translate((6, 0, 0))
-    try:
-        pad = pad.faces(">Z").edges().fillet(1.2)
-    except Exception:
-        pass
+    """Flat bonding face at Z=0. Leave pivot pins and thumb redirects accessible."""
+    x0, x1 = 6.0, min(x for _, x in LAYOUT.values()) - 4.0
+    y0, y1 = -P.PALM_W / 2 + 6, TH_PIN_Y - 3.5
+    pad = rbox(x1 - x0, y1 - y0, 3.0, 5.0, center=(False, True, False))
+    pad = pad.translate((x0, (y0 + y1) / 2, 0)).faces(">Z").edges().fillet(1.2)
+    # Shallow transverse grooves leave a continuous 2.3 mm TPU backing.
+    x = x0 + 7
+    while x <= x1 - 5:
+        pad = pad.cut(cyl(2.4, y1 - y0 + 2, "Y", (x, (y0 + y1) / 2, 3.5)))
+        x += 7
     return pad
+
+
+def place_palm_pad(shape):
+    """Turn the grooved face outward while retaining the asymmetric thumb margin."""
+    bb = shape.BoundingBox()
+    return shape.rotate((0, 0, 0), (0, 1, 0), 180).translate((bb.xmin + bb.xmax, 0, Z_BOT))

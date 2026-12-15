@@ -1,5 +1,24 @@
 [
  {
+  "part": "horn_spacer",
+  "qty": 7,
+  "material": "PETG",
+  "orientation": "3.4 mm spacer behind spool adaptor; four M3 clearance holes",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   19.2,
+   19.2,
+   3.4
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.7
+ },
+ {
   "part": "index_proximal",
   "qty": 1,
   "material": "PETG",
@@ -580,8 +599,8 @@
   "infill": "40% gyroid",
   "top_bottom": "6/6",
   "bbox": [
-   11.4,
-   11.4,
+   11.5,
+   11.5,
    6.8
   ],
   "fits_core_one": true,
@@ -681,7 +700,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 91.8
+  "grams_each": 90.3
  },
  {
   "part": "palm_cover",
@@ -700,7 +719,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 39.6
+  "grams_each": 41.2
  },
  {
   "part": "spread_bar",
@@ -715,11 +734,11 @@
   "bbox": [
    47.0,
    94.0,
-   2.4
+   4.8
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 7.9
+  "grams_each": 8.0
  },
  {
   "part": "wrist_plate",
@@ -744,20 +763,20 @@
   "part": "palm_pad",
   "qty": 1,
   "material": "TPU 95A",
-  "orientation": "flat",
+  "orientation": "bonding face down, grooves up",
   "supports": "none",
   "layer": 0.2,
   "walls": 3,
   "infill": "15% gyroid",
   "top_bottom": "4/4",
   "bbox": [
-   72.0,
-   88.0,
+   56.0,
+   70.0,
    3.0
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 13.7
+  "grams_each": 8.1
  },
  {
   "part": "forearm_front",
@@ -776,7 +795,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 100.5
+  "grams_each": 100.4
  },
  {
   "part": "forearm_rear",
@@ -795,7 +814,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 58.5
+  "grams_each": 56.6
  },
  {
   "part": "forearm_cap",
@@ -829,7 +848,7 @@
   "bbox": [
    38.0,
    95.2,
-   6.1
+   6.2
   ],
   "fits_core_one": true,
   "valid": true,
@@ -928,7 +947,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 1.1
+  "grams_each": 1.0
  },
  {
   "part": "spool_adaptor_R7",
@@ -947,7 +966,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 0.8
+  "grams_each": 0.7
  },
  {
   "part": "spool_adaptor_R6",
@@ -1007,6 +1026,25 @@
   "grams_each": 1.4
  },
  {
+  "part": "spring_ferrule_seat",
+  "qty": 6,
+  "material": "PETG",
+  "orientation": "ferrule face down; 6 mm Kit A spring pilot up",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   6.1,
+   6.1,
+   3.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 0.1
+ },
+ {
   "part": "tension_tool",
   "qty": 4,
   "material": "PETG",
@@ -1023,7 +1061,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 0.9
+  "grams_each": 0.8
  },
  {
   "part": "tension_tool_sleeve",
@@ -1042,7 +1080,7 @@
   ],
   "fits_core_one": true,
   "valid": true,
-  "grams_each": 1.3
+  "grams_each": 1.2
  },
  {
   "part": "stand_tray",
@@ -1081,5 +1119,43 @@
   "fits_core_one": true,
   "valid": true,
   "grams_each": 134.4
+ },
+ {
+  "part": "gopro_connector",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "base down; prototype fit to HERO5 Frame",
+  "supports": "bridge the M5 bore",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   17.0,
+   99.0,
+   24.5
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 6.2
+ },
+ {
+  "part": "arm_base_plate",
+  "qty": 1,
+  "material": "PETG",
+  "orientation": "counterbores up; add robot bolt pattern in Fusion",
+  "supports": "none",
+  "layer": 0.15,
+  "walls": 5,
+  "infill": "40% gyroid",
+  "top_bottom": "6/6",
+  "bbox": [
+   90.0,
+   110.0,
+   8.0
+  ],
+  "fits_core_one": true,
+  "valid": true,
+  "grams_each": 64.3
  }
 ]

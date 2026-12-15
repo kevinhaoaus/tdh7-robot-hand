@@ -1,0 +1,23 @@
+{
+  "source": "cad_out/robot_assembly.step",
+  "export": "cad_out/FusionFactoryMount/START_HERE.step",
+  "source_sha256": "f7724757f2b1e7749bdbe6d630f7a01b7a42405477f20e3967ae646697590ac1",
+  "export_sha256": "f7724757f2b1e7749bdbe6d630f7a01b7a42405477f20e3967ae646697590ac1",
+  "same_bytes": true,
+  "superseded_trial": {
+    "matched_names": 240,
+    "invalid": [],
+    "solid_count_changes": [],
+    "max_center_shift_mm": 0.001281877447502054,
+    "max_abs_volume_change_mm3": 0.6643090216639393,
+    "volume_outliers": [
+      [
+        "housing_comb",
+        0.6643090216639393
+      ]
+    ],
+    "volume_tolerance": "max(0.005 mm3, 1 ppm)",
+    "trial_export_sha256": "71c51f1eb32d4ea3cec26a3cdda80deb4d898aa4a2e060c0afaa68420bd3f97a",
+    "trial_note": "Earlier second-pass STEP conversion. The housing comb volume difference prompted preservation of the original nested assembly."
+  }
+}

@@ -13,6 +13,7 @@ import math
 import cadquery as cq
 import params as P
 import hand_parts as HP
+import servo_mount as SM
 from lib import cyl, rbox, tube
 
 S = P.SERVO
@@ -28,16 +29,16 @@ TH = P.FOREARM_H   # 236 in v2 (was 210): +26 mm gives the top servos room to tu
 HORN_FROM_CENTRE = S["body_l"] / 2 - S["horn_offset"]   # horn axis below the body centre
 
 # (name, y_centre, z_centre of servo body); horn at z_centre - HORN_FROM_CENTRE
-YC = S["body_w"] / 2 + 1.25
+YC = 13.6  # retain proven tendon lane centres while correcting the case envelope
 # v2 order: spread (one tendon, no spring sleeve, pocket nearest the spools) on top, where there
 # is least height left to turn a housing vertical; thumb_abd low so its two far-apart pockets
 # are reached before the finger housings fill the front lane.
-SERVOS = [("index", YC, 30.0), ("ring", -YC, 55.0), ("thumb_abd", YC, 80.0), ("middle", -YC, 105.0),
-          ("thumb_flex", YC, 130.0), ("little", -YC, 155.0), ("spread", YC, 180.0)]
+SERVOS = [("index", YC, 31.4), ("ring", -YC, 56.4), ("thumb_abd", YC, 81.4), ("middle", -YC, 106.4),
+          ("thumb_flex", YC, 131.4), ("little", -YC, 156.4), ("spread", YC, 181.4)]
 SPOOL_R = {"index": P.SPOOL_R_FINGER, "middle": P.SPOOL_R_FINGER, "ring": P.SPOOL_R_FINGER,
            "little": P.SPOOL_R_FINGER, "thumb_flex": P.SPOOL_R_THUMB, "thumb_abd": P.SPOOL_R_ABD,
            "spread": P.SPOOL_R_SPREAD}
-SPOOL_X0 = 2.0                     # horn face
+SPOOL_X0 = 2.0                     # adaptor back face; horn face is -1.4
 SPOOL_END_FL = 2.5                 # v2.2: back / front flange thickness (was 1.5): knot exit holes + front flange cone
 SPOOL_MID_FL = 2.0
 GROOVE_X = (SPOOL_X0 + SPOOL_END_FL + P.SPOOL_GROOVE_W / 2,
@@ -103,10 +104,10 @@ def horn_z(zc):
 # ----------------------------------------------------------------------------- spool
 # v2.3 (review round 2): the horn bolts no longer pass through the spool (on the 14 mm circle they cut the
 # grooves of the R7/R6/R5.5 spools). The back flange is a separate ADAPTOR DISC screwed to the horn with 4 flush
-# countersunk M2 screws; the grooved spool body keys onto the disc's hex boss and is clamped by one long central
+# countersunk M3 screws; the grooved spool body keys onto the disc's hex boss and is clamped by one long central
 # M3 screw (replaces the horn centre screw) through spool body, boss and horn into the servo shaft.
 ADAPTOR_HEX_AF, ADAPTOR_HEX_FIT = 7.0, 0.3
-ADAPTOR_CSK = (3.9, 1.0)          # M2 countersink: head dia, depth
+ADAPTOR_CSK = (6.2, 1.6)          # M3 countersink: head dia, depth
 GROOVE_CHAMFER = 1.0              # 45 deg chamfer at the groove floor / ceiling corner (rest of the ceiling flat)
 KNOT_SLOT_DEPTH = 1.7             # groove-A knot slot in the adaptor back face (2.0 left 0.5 mm under the knot)
 
@@ -148,9 +149,20 @@ def spool(R, grooves=2):
     return body
 
 
+def horn_spacer():
+    """3.4 mm spacer: factory horn face -1.4 to existing spool back face +2."""
+    t=SPOOL_X0-SM.HORN_FACE_X
+    body=cq.Workplane('XY').circle(9.6).extrude(t)
+    body=body.cut(cyl(P.M3_CLEAR,t+2,'Z',(0,0,t/2)))
+    for i in range(4):
+        a=math.pi/4+i*math.pi/2
+        body=body.cut(cyl(3.3,t+2,'Z',(7*math.cos(a),7*math.sin(a),t/2)))
+    return body
+
+
 def spool_adaptor(R, grooves=2):
     """Back flange of the spool as a separate disc (dia 2(R + SPOOL_FLANGE), SPOOL_END_FL thick): 4 countersunk
-    M2 x 5 into the horn on the horn bolt circle, a 7 mm AF hex boss that keys the spool body, central 3.4 hole
+    M3 x 8 through the spacer into the horn on the horn bolt circle, a 7 mm AF hex boss that keys the spool body, central 3.4 hole
     for the long centre screw. Groove A's tendon passes a 1.2 mm hole at r = R + 1 and is knotted in a 2 mm
     deep radial slot on the back (horn) face. Printed horn face down."""
     fe, fm, g, w, sock, cb = _spool_dims(R, grooves)
@@ -369,17 +381,33 @@ def forearm_front():
 
 def forearm_rear():
     body = cq.Workplane("XY").box(REAR_T, TW, TH, centered=(False, True, False)).translate((X_REAR_BACK, 0, 0))
-    body = body.cut(_servo_recess(X_REAR_FRONT, REC_R, -1))
+    # Open windows, not blind rear pockets: no residual pocket floors behind
+    # the case/connector. Factory mounting pads and four PA2 screws retain each case.
+    body = body.cut(_servo_recess(X_REAR_FRONT + 0.01, REAR_T + 0.02, -1))
     col_len = X_FRONT_BACK - X_REAR_FRONT
     for y, z in column_positions():
         if True:
             col = cq.Workplane("XY").box(col_len, 9.0, 9.0, centered=(False, True, True)).translate((X_REAR_FRONT, y, z))
             col = col.cut(cyl(P.M3_INSERT_D, P.M3_INSERT_L, "X", (X_FRONT_BACK - P.M3_INSERT_L / 2 + 0.01, y, z)))
             body = body.union(col)
-    for name, y, zc in SERVOS:      # access to the servo's idler boss + ventilation
-        body = body.cut(cyl(12.0, REAR_T + 2, "X", (X_REAR_BACK + REAR_T / 2, y, horn_z(zc))))
-        body = body.cut(cq.Workplane("XY").box(REAR_T + 2, 8.0, 22.0, centered=True).translate((X_REAR_BACK + REAR_T / 2, y, zc + 10)))
-    body = body.cut(cq.Workplane("XY").box(REAR_T + 2, 12.0, TH - 30, centered=(True, True, False)).translate((X_REAR_BACK + REAR_T / 2, 0, 15)))
+    # Keep the central spine; wiring can exit each full case window. A separate
+    # top cable window sits above the highest servo rather than slicing the spine.
+    body = body.cut(cq.Workplane("XY").box(REAR_T+2, 12.0, 18.0).translate(
+        (X_REAR_BACK+REAR_T/2, 0, TH-17.0)))
+    # Two crossbars per servo attach to its four factory PA2 mounting pilots.
+    # Counterbores leave a 2 mm land against the rear mounting-pad plane.
+    for _, y, zc in SERVOS:
+        for dz in SM.REAR_HOLE_Z_FROM_AXIS:
+            hz = horn_z(zc)+dz
+            length = SM.REAR_MOUNT_X-X_REAR_BACK
+            bar = cq.Workplane().box(length, S["body_w"]+1.0, 7.0).translate(
+                ((X_REAR_BACK+SM.REAR_MOUNT_X)/2,y,hz+(0.7 if dz>20 else 0)))
+            body = body.union(bar)
+        for hy,hz in SM.mounting_holes(y,horn_z(zc)):
+            body = body.cut(cyl(SM.MOUNT_CLEAR_D, REAR_T+2, 'X',
+                                (X_REAR_BACK+REAR_T/2,hy,hz)))
+            depth = SM.REAR_MOUNT_X-SM.MOUNT_LAND_T-X_REAR_BACK
+            body = body.cut(cyl(4.5,depth+0.01,'X',(X_REAR_BACK+depth/2-0.005,hy,hz)))
     body = _insert_bosses(body, INSERT_X_REAR, X_REAR_BACK)
     return body
 
@@ -527,6 +555,10 @@ def stand_lid():
     return body
 
 
+SEAT_FLOOR = 1.3  # spring contact to ferrule contact
+SLEEVE_LIP = 1.6
+
+
 def spring_ferrule_seat():
     """Sliding seat for Kit A 6 mm OD / 5 mm ID spring, local spring contact at z=0.
 
@@ -535,18 +567,18 @@ def spring_ferrule_seat():
     """
     body = cyl(6.1, 2.0, "Z", (0, 0, 1.0))
     body = body.union(cyl(4.6, 1.6, "Z", (0, 0, -0.7)))
-    body = body.cut(cyl(5.1, 0.8, "Z", (0, 0, 1.7)))
+    body = body.cut(cyl(P.HOUSING_FERRULE_OD + 0.2, 0.8, "Z", (0, 0, SEAT_FLOOR + 0.4)))
     return body.cut(cyl(2.2, 5.0, "Z"))
 
 
 def extensor_spring_sleeve():
     """Sits on the barrel adjuster of every extensor (and thumb-adduct) tendon. v2.2: its bottom cup (ID 8.3,
     6 ribs to 7.7) is pressed over the top 6 mm of the knurled barrel, so turning the sleeve (tension_tool tab in
-    the window) turns the adjuster. The 1 N/mm compression spring sits on the inner lip; the housing ferrule
-    rests on the spring. The window shows the spring so the 8 mm pre-compression can be read. Print upright."""
+    the window) turns the adjuster. The Kit A spring sits on the inner lip and supports
+    a sliding ferrule seat. Use the window to check installed length. Print upright."""
     import housing_routes as HR
     od, idd, L, cup = HR.SLEEVE_D, 6.4, HR.SLEEVE_L, HR.SLEEVE_CUP
-    lip = 1.6
+    lip = SLEEVE_LIP
     body = cyl(od, L, "Z", (0, 0, L / 2))
     body = body.cut(cyl(8.3, cup + 0.01, "Z", (0, 0, cup / 2 - 0.005)))
     for k in range(6):                                                # grip ribs on the knurl
@@ -571,6 +603,11 @@ def _hex_round(af, dia, L):
     return hx.intersect(cyl(dia, L, "Z", (0, 0, L / 2)))
 
 
+def _housing_exit():
+    """Flare the last 6 mm so the housing can curve away from the socket axis."""
+    return cq.Workplane().add(cq.Solid.makeCone(2.6, 3.3, 6.04, cq.Vector(0, 0, 11.98)))
+
+
 def tension_tool():
     """v2.3 barrel-adjuster tensioning tool (unsleeved routes): 18 mm slotted socket (ID 8.3 with 6 ribs to 7.7,
     12 mm engagement on the knurled barrel), outside 11 mm AF flats (corners turned to 12.4) so it can be turned
@@ -582,7 +619,7 @@ def tension_tool():
     for k in range(6):
         rib = cq.Workplane("XY").box(1.0, 0.3, 11.0, centered=(True, False, False)).translate((0, 3.85, 0))
         body = body.union(rib.rotate((0, 0, 0), (0, 0, 1), 60.0 * k + 30.0))
-    body = body.cut(cyl(5.0, L - 12.0 + 0.02, "Z", (0, 0, 12.0 + (L - 12.0) / 2)))   # housing passes through
+    body = body.cut(_housing_exit())
     body = body.cut(cq.Workplane("XY").box(4.4, 10.0, L + 2, centered=(True, False, False)).translate((0, 0, -1)))
     return body
 
@@ -597,6 +634,6 @@ def tension_tool_sleeve():
     body = body.cut(cyl(11.4, 12.0 + 0.01, "Z", (0, 0, 6.0 - 0.005)))
     tab = cq.Workplane("XY").box(2.6, 1.0, 10.0, centered=(True, False, False)).translate((0, 4.75, 1.0))
     body = body.union(tab.rotate((0, 0, 0), (0, 0, 1), 180.0))
-    body = body.cut(cyl(5.0, L - 12.0 + 0.02, "Z", (0, 0, 12.0 + (L - 12.0) / 2)))
+    body = body.cut(_housing_exit())
     body = body.cut(cq.Workplane("XY").box(4.4, 10.0, L + 2, centered=(True, False, False)).translate((0, 0, -1)))
     return body

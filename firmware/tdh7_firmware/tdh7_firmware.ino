@@ -42,9 +42,7 @@ static const float CURRENT_DERATE_A = 1.8f;          // sustained > 1 s -> derat
 static const float VBAT_WARN = 7.0f, VBAT_SOFTSTOP = 6.8f;
 static const float VBAT_HW_OFF = 6.4f;               // hardware latch drops below this (no re-arm: press START)
 static const float VDIV_RATIO = 22.0f / 122.0f;      // 100k / 22k divider
-static const uint8_t REG_MAX_INPUT_VOLTAGE = 14;     // STS EEPROM, 0.1 V units (factory 80 = 8.0 V on some lots)
 static const uint8_t REG_MAX_TORQUE_L = 16;          // STS EEPROM word, permil; RAM torque limit (48) loads it at power-up
-static const uint8_t VMAX_SETTING = 85;              // 8.5 V: full 2S charge is 8.4 V
 static const uint8_t OFFLINE_AFTER_FAILS = 25;       // consecutive feedback failures (~250 ms) -> offline
 static const uint32_t PROBE_MS = 500;                // re-ping one offline servo every 500 ms
 
@@ -282,20 +280,19 @@ void torqueAll(bool on) {
 }
 float tensionN(int i) { return fabsf((float)act[i].load) / 1000.0f * STALL_NM * 1000.0f / SPOOL_R_MM[i]; }
 
-// Configure one servo (boot and every reconnect): EEPROM max voltage and max torque (only written
-// when different, to spare the EEPROM), torque off, RAM torque limit written unconditionally.
+// Leave the servo's voltage protection unchanged on boot and reconnect.
+// The supply must match the delivered servo variant.
 bool servoConfig(int i) {
   uint8_t id = SERVO_ID[i];
   if (st.Ping(id) == -1) return false;
-  int vmax = st.readByte(id, REG_MAX_INPUT_VOLTAGE);
+  st.EnableTorque(id, 0);
   int tmax = st.readWord(id, REG_MAX_TORQUE_L);
-  if (vmax != VMAX_SETTING || tmax != TORQUE_PEAK_PERMIL) {
+  if (tmax < 0) return false;
+  if (tmax != TORQUE_PEAK_PERMIL) {
     st.unLockEprom(id);
-    if (vmax != VMAX_SETTING) st.writeByte(id, REG_MAX_INPUT_VOLTAGE, VMAX_SETTING);
-    if (tmax != TORQUE_PEAK_PERMIL) st.writeWord(id, REG_MAX_TORQUE_L, TORQUE_PEAK_PERMIL);
+    st.writeWord(id, REG_MAX_TORQUE_L, TORQUE_PEAK_PERMIL);
     st.LockEprom(id);
   }
-  st.EnableTorque(id, 0);
   act[i].torque_lim = min(act[i].torque_lim, min(TORQUE_PEAK_PERMIL, act[i].cap));
   st.writeWord(id, SMS_STS_TORQUE_LIMIT_L, act[i].torque_lim);   // never run at the factory 100 %
   act[i].online = true; act[i].tq = false; act[i].fails = 0;

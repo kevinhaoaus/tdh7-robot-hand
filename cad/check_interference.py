@@ -25,7 +25,7 @@ import build_all as B
 
 TOL = 0.05          # mm^3 reported
 DIGITS = ("index", "middle", "ring", "little", "thumb")
-PALM = ("palm_frame", "palm_cover", "wrist_plate", "spread_bar")
+PALM = ("palm_frame", "palm_cover", "wrist_plate", "spread_bar", "palm_pad")
 OUTER = ("middle", "distal", "tip_pad", "pad_middle", "idler1", "idler2")
 
 POSES = [  # (finger q deg MCP/PIP/DIP, spread 0..1, thumb abduction deg, thumb q MCP/IP)

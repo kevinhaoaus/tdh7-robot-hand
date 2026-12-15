@@ -1,0 +1,171 @@
+{
+  "source": "cad_out/assembly.step",
+  "sha256": "0852acd3037c7d24d27bbff663366a823c03f32e2b036ded47348654fa242141",
+  "components": 240,
+  "tolerance_mm3": 0.05,
+  "scope_prefix": "",
+  "note": "Single exported pose; all overlaps require review, including hardware envelopes.",
+  "invalid": [],
+  "overlaps": [
+    {
+      "a": "adjuster_index_ext",
+      "b": "sleeve_index_ext",
+      "volume_mm3": 5.024116151555623,
+      "center_mm": [
+        39.24091832020382,
+        21.84043634956431,
+        56.27907377892451
+      ]
+    },
+    {
+      "a": "adjuster_middle_ext",
+      "b": "sleeve_middle_ext",
+      "volume_mm3": 5.024116151588557,
+      "center_mm": [
+        29.288993818840055,
+        -9.081120372616935,
+        140.5574689295959
+      ]
+    },
+    {
+      "a": "adjuster_ring_ext",
+      "b": "sleeve_ring_ext",
+      "volume_mm3": 5.024116151578151,
+      "center_mm": [
+        34.66183361170164,
+        -7.182377933307838,
+        87.14856022187593
+      ]
+    },
+    {
+      "a": "adjuster_little_flex",
+      "b": "tool_little_flex",
+      "volume_mm3": 6.7823250759854155,
+      "center_mm": [
+        13.732223880711167,
+        -8.839712218690249,
+        190.5706617969937
+      ]
+    },
+    {
+      "a": "adjuster_little_ext",
+      "b": "sleeve_little_ext",
+      "volume_mm3": 5.024116151474711,
+      "center_mm": [
+        23.882169113191868,
+        -18.483953083532676,
+        193.67678597772152
+      ]
+    },
+    {
+      "a": "adjuster_thumb_flex",
+      "b": "tool_thumb_flex",
+      "volume_mm3": 6.782325075314494,
+      "center_mm": [
+        20.1492081853145,
+        14.2924782478398,
+        165.10839165980178
+      ]
+    },
+    {
+      "a": "adjuster_thumb_ext",
+      "b": "sleeve_thumb_ext",
+      "volume_mm3": 5.02411615158121,
+      "center_mm": [
+        14.679003921988832,
+        32.045860168302475,
+        167.56899221533243
+      ]
+    },
+    {
+      "a": "adjuster_thumb_adduct",
+      "b": "sleeve_thumb_adduct",
+      "volume_mm3": 5.024116151634467,
+      "center_mm": [
+        27.351938747388783,
+        8.985287211663985,
+        113.2136582527928
+      ]
+    },
+    {
+      "a": "adjuster_spread",
+      "b": "tool_spread",
+      "volume_mm3": 6.782325075689043,
+      "center_mm": [
+        12.423692210312907,
+        5.292796363179783,
+        210.954457259001
+      ]
+    },
+    {
+      "a": "servo_horn_index",
+      "b": "servo_output_shaft_index",
+      "volume_mm3": 1.8427179147637773,
+      "center_mm": [
+        -4.64378459534567,
+        13.600000702919871,
+        18.900000496694044
+      ]
+    },
+    {
+      "a": "servo_horn_ring",
+      "b": "servo_output_shaft_ring",
+      "volume_mm3": 1.842717384028736,
+      "center_mm": [
+        -4.643784719496297,
+        -13.599998822974458,
+        43.90000058272708
+      ]
+    },
+    {
+      "a": "servo_horn_thumb_abd",
+      "b": "servo_output_shaft_thumb_abd",
+      "volume_mm3": 1.8427178488174982,
+      "center_mm": [
+        -4.643784613816739,
+        13.600000762527143,
+        68.90000049167881
+      ]
+    },
+    {
+      "a": "servo_horn_middle",
+      "b": "servo_output_shaft_middle",
+      "volume_mm3": 1.8417745974305944,
+      "center_mm": [
+        -4.643827370559732,
+        -13.601340097480767,
+        93.9000085938487
+      ]
+    },
+    {
+      "a": "servo_horn_thumb_flex",
+      "b": "servo_output_shaft_thumb_flex",
+      "volume_mm3": 1.838947026221137,
+      "center_mm": [
+        -4.64395576737811,
+        13.602266997139376,
+        118.90100607874558
+      ]
+    },
+    {
+      "a": "servo_horn_little",
+      "b": "servo_output_shaft_little",
+      "volume_mm3": 1.838947409448137,
+      "center_mm": [
+        -4.643955703699878,
+        -13.597283883472095,
+        143.89955920028595
+      ]
+    },
+    {
+      "a": "servo_horn_spread",
+      "b": "servo_output_shaft_spread",
+      "volume_mm3": 1.8389470960270167,
+      "center_mm": [
+        -4.643955644363331,
+        13.597320764036608,
+        168.9006211089272
+      ]
+    }
+  ]
+}
