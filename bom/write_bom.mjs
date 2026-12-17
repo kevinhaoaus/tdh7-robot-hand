@@ -12,19 +12,27 @@ if (process.argv.includes('--inspect')) {
   process.exit(0);
 }
 const rows = JSON.parse(await fs.readFile(path.join(root, 'bom/bom_items.json'), 'utf8'));
+const guide = JSON.parse(await fs.readFile(path.join(root, 'bom/taobao.json'), 'utf8'));
+function hyperlink(url, label) {
+  if (url.length > 255 || !url.startsWith('https://') || url.includes('"'))
+    throw Error('Invalid Excel link: ' + url);
+  return `=HYPERLINK("${url}","${label.replaceAll('"','""')}")`;
+}
 const prints = JSON.parse(await fs.readFile(path.join(root, 'bom/printed_parts.json'), 'utf8'));
 const start=4, last=start+rows.length-1, total=last+2;
 const allowances=JSON.parse(await fs.readFile(path.join(root,'bom/budget_allowances.json'),'utf8'));
 // Preserve the existing purchase columns. Each fallback is per purchase unit.
 sheet.getRange('A4:L100').clear({applyTo:'contents'});
 sheet.getRange('A1').values=[['TDH-7 arm build BOM (USD estimates)']];
-sheet.getRange('A2').values=[['Enter a unit price in F to replace its allowance. Use 0 for items you own. Quantities count units or packs as listed.']];
+sheet.getRange('A2').values=[['See Taobao for variants and bundled parts. Enter USD per unit or pack in F to replace an allowance. Use 0 for items you own.']];
+sheet.getRange('H3:J3').values=[['Source','Taobao link','Estimate basis (USD)']];
 sheet.getRange('K3:L3').values=[['Fallback per unit (USD)','Applied allowance (USD)']];
 sheet.getRange('K3:L3').format={fill:'#D9E1F2',font:{name:'Arial',size:10,bold:true},wrapText:true};
 sheet.getRange('K3:L3').format.columnWidth=18;
 for (let i=0;i<rows.length;i++) {
   const [cat,item,spec,qty,unit,supplier,url,basis]=rows[i], r=start+i;
-  sheet.getRange(`A${r}:J${r}`).values=[[i+1,cat,item,spec,qty,unit,null,supplier,url,basis]];
+  sheet.getRange(`A${r}:J${r}`).values=[[i+1,cat,item,spec,qty,unit,null,supplier,null,basis]];
+  sheet.getRange(`I${r}`).formulas=[[hyperlink(url,guide[item][0].query)]];
   sheet.getRange(`G${r}`).formulas=[[`=IF(COUNT(E${r})=0,"QTY",IF(E${r}=0,0,IF(COUNT(F${r}),E${r}*F${r},"QUOTE")))`]];
   sheet.getRange(`K${r}`).values=[[allowances[item]??null]];
   sheet.getRange(`L${r}`).formulas=[[`=IF(B${r}="Excluded filament",0,IF(G${r}="QTY","MISSING",IF(G${r}="QUOTE",IF(COUNT(K${r}),E${r}*K${r},"MISSING"),0)))`]];
@@ -69,6 +77,7 @@ sheet.getRange(`G${total+3}`).format.font.color='#0000FF';
 sheet.getRange('A1:J2').format.rowHeight=23;
 sheet.getRange('A3:J3').format.rowHeight=32;
 sheet.getRange('A3:J3').format.wrapText=true;
+sheet.getRange('I3').format.columnWidth=37;
 sheet.getRange(`A4:J${last}`).format.autofitRows();
 sheet.getRange(`G4:G${last}`).conditionalFormats.clear();
 sheet.getRange(`G4:G${last}`).conditionalFormats.add('containsText',{
@@ -108,6 +117,46 @@ ps.getRange('F3:H3').format.columnWidth=13;
 for(const [col,width] of [['A',32],['B',11],['C',13],['D',20],['E',45]]) ps.getRange(`${col}:${col}`).format.columnWidth=width;
 ps.getRange(`A3:E${prints.length+3}`).format.rowHeight=21;
 ps.freezePanes.freezeRows(3);
+
+// A bundle can have multiple shopping links but only one cost in the BOM.
+let tb = wb.worksheets.getItemOrNullObject('Taobao');
+if (!tb || tb.isNullObject) tb=wb.worksheets.add('Taobao');
+tb.getRange('A1:F300').clear({applyTo:'all'});
+tb.getRange('A1').values=[['Taobao shopping guide   /   淘宝采购清单']];
+tb.getRange('A2').values=[['Confirm variants, pack sizes and stock. Price each BOM number once. Use the search if a listing has moved. References include third-party catalogs.']];
+tb.getRange('A3:F3').values=[['#','BOM item','Candidate item','Search Taobao','What to check','Reference']];
+const linkStyle={name:'Arial',size:10,color:'#0563C1',underline:'single'};
+const entries=rows.flatMap(([,item,,,,,url],i)=>guide[item].map((part,j)=>({
+  ...part, number:i+1, item, link:j ? part.link : url
+})));
+const bottom=entries.length+3;
+tb.getRange(`A1:F${bottom}`).format.font={name:'Arial',size:10,color:'#222222'};
+tb.getRange('A1').format.font.bold=true;
+tb.getRange('A3:F3').format={fill:'#D9E1F2',font:{name:'Arial',size:10,bold:true}};
+tb.getRange('A1:F3').format.rowHeight=23;
+for(const [col,width] of [['A',6],['B',30],['C',21],['D',39],['E',64],['F',22]])
+  tb.getRange(col+'3').format.columnWidth=width;
+for (const [index,part] of entries.entries()) {
+  const r=index+4, {number,item,query,note,link,reference}=part;
+  const search='https://s.taobao.com/search?q='+encodeURIComponent(query);
+  const id=link && new URL(link).searchParams.get('id');
+  const line=tb.getRange(`A${r}:F${r}`);
+  line.values=[[number,item,id ? null : 'Search only',null,note,null]];
+  if(number%2===0) line.format.fill='#F3F7FB';
+  const addLink=(col,url,label)=>{
+    const cell=tb.getRange(col+r);
+    cell.formulas=[[hyperlink(url,label)]];
+    cell.format.font=linkStyle;
+  };
+  if(id) addLink('C',link,'Item '+id);
+  addLink('D',search,query);
+  if(reference) addLink('F',reference,new URL(reference).hostname.replace(/^www\./,''));
+}
+const details=tb.getRange(`A4:F${bottom}`);
+details.format.verticalAlignment='center';
+details.format.wrapText=true;
+details.format.rowHeight=52;
+tb.freezePanes.freezeRows(3);
 wb.recalculate();
 // Exercise quantity and blank-price behavior, then restore all user-facing inputs.
 const original=sheet.getRange('E4').values[0][0];
@@ -151,6 +200,10 @@ for(const [tag,range] of [['top','A1:L9'],['power','A10:L27'],['hardware',`A28:L
 }
 const printPreview=await wb.render({sheetName:'Printed parts',range:`A1:H${end+3}`,scale:1});
 await fs.writeFile('/tmp/tdh7-bom-printed.png',new Uint8Array(await printPreview.arrayBuffer()));
+for(const [tag,range] of [['guide','A1:F14'],['options','A45:F56'],['end',`A${bottom-10}:F${bottom}`]]){
+  const png=await wb.render({sheetName:'Taobao',range,scale:1});
+  await fs.writeFile(`/tmp/tdh7-bom-${tag}.png`,new Uint8Array(await png.arrayBuffer()));
+}
 const out=await SpreadsheetFile.exportXlsx(wb);
 await out.save(path.join(root,'bom/TDH7_BOM.xlsx'));
 console.log(JSON.stringify({rows:rows.length,knownPriceSubtotal:known,missingPrices:sheet.getRange(`G${total+1}`).values[0][0]}));

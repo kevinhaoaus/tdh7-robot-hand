@@ -1,0 +1,491 @@
+{
+  "Serial bus servo": [
+    {
+      "query": "飞特 STS3215 C001 7.4V 1:345",
+      "note": "Order seven individual C001 servos. Recheck 7.4 V and 1:345 after opening. Ask which horns and leads ship with them.",
+      "reference": "https://github.com/TheRobotStudio/SO-ARM100"
+    }
+  ],
+  "Controller": [
+    {
+      "query": "微雪 ESP32 舵机驱动扩展板",
+      "note": "Match Waveshare SKU 21593 with the onboard ESP32, USB and TTL bus ports.",
+      "reference": "https://www.waveshare.net/shop/Servo-Driver-with-ESP32.htm"
+    }
+  ],
+  "Fingertip force sensor": [
+    {
+      "query": "FSR402 薄膜压力传感器 0.5英寸",
+      "note": "Candidate only. Check the full outline and tail against a printed tip before buying five. Include one resistor and capacitor per tip.",
+      "reference": "https://buy2taobao.com/en/taobao/item/537487427250.html"
+    },
+    {
+      "query": "10K 金属膜电阻 1%",
+      "link": "https://item.taobao.com/item.htm?id=566425705802",
+      "note": "Five 10 kΩ resistors, one per sensor.",
+      "reference": "https://tao.hooos.com/goods_566425705802.html"
+    },
+    {
+      "query": "104 100nF 独石电容",
+      "link": "https://item.taobao.com/item.htm?id=10192009570",
+      "note": "Five 100 nF capacitors, one per sensor. Check lead pitch.",
+      "reference": "https://tao.hooos.com/goods_10192009570.html"
+    }
+  ],
+  "16-bit ADC breakout": [
+    {
+      "query": "ADS1115 16位 I2C ADC 模块",
+      "note": "Choose ADS1115. Confirm access to ADDR for three distinct I²C addresses.",
+      "reference": "https://openkits-wiki.easyeda.com/zh-hans/tkx/tkx-hc32f4a0pitb/module/sensor/ads1115-multichannel-a-to-d-sensor.html"
+    }
+  ],
+  "Battery (user-supplied)": [
+    {
+      "query": "2S 7.4V 航模锂电池 XT60",
+      "note": "Optional. Confirm 2S LiPo chemistry, connector, discharge rating and bay fit. Wait for the regulator design.",
+      "reference": "https://www.yeyulingfeng.com/a/1655593.html"
+    }
+  ],
+  "Balance charger (user-supplied)": [
+    {
+      "query": "天空创新 SKYRC e430 平衡充电器",
+      "note": "Optional. Match 2S LiPo support, charge current and balance plug to the pack."
+    },
+    {
+      "query": "B3 2S 7.4V 平衡充电器",
+      "link": "https://item.taobao.com/item.htm?id=684317263477",
+      "note": "Alternative 10 W charger only. Confirm pack compatibility and current. The estimate is for the original reference.",
+      "reference": "https://tao.hooos.com/goods_684317263477.html"
+    }
+  ],
+  "LiPo safety bag": [
+    {
+      "query": "航模 锂电池 防火防爆袋",
+      "note": "Check internal dimensions with the battery and cable fitted. Verify intended charging or storage use.",
+      "reference": "https://tao.hooos.com/goods_653131042224.html"
+    }
+  ],
+  "Regulated servo supply": [
+    {
+      "query": "安泰信 TPR3020 30V 20A 可调直流稳压电源",
+      "note": "The listing includes a 10 A model. Verify 20 A continuous output at 7.4 V and adjustable current limit. Power design pending.",
+      "reference": "https://tao.hooos.com/goods_7406435658.html"
+    }
+  ],
+  "Main switch / source select": [
+    {
+      "query": "船型开关 单刀双掷 三脚三档 中间关 30x22",
+      "note": "Verify centre-off SPDT operation, DC rating and 30 × 22 mm cutout before ordering.",
+      "reference": "https://tao.hooos.com/goods_Xa3XXMkHGtXaKo6zjKcVmvhBtg-jdZqqnCv48xGbBpHO.html"
+    }
+  ],
+  "Fuse": [
+    {
+      "query": "多路 保险丝盒 多进多出 直流",
+      "note": "Hold for power design. Confirm DC ratings, independent feeds, branch count and fuse sizes. Include a separate disconnect.",
+      "reference": "https://tao.hooos.com/goods_553333961973.html"
+    },
+    {
+      "query": "直流 电源隔离开关 大电流",
+      "note": "Select only after sizing the DC disconnect and wiring."
+    },
+    {
+      "query": "汽车 插片保险丝 直流",
+      "note": "Match the selected holder and branch design."
+    }
+  ],
+  "Connectors": [
+    {
+      "query": "艾迈斯 XT60 插头 公母 一对",
+      "note": "Select five mating XT60 cable pairs. Check whether the seller counts halves or pairs.",
+      "reference": "https://giaiphapchung.vn/do-choi-cong-nghe?page=3&view=list"
+    }
+  ],
+  "Wall-power inlet": [
+    {
+      "query": "DC 5.5x2.5 面板 电源母座 10A",
+      "note": "Check DC rating of at least 7 A and panel fit. The driver pigtail uses a different bore.",
+      "reference": "https://tao.hooos.com/goods_559437395509.html"
+    },
+    {
+      "query": "DC 5.5x2.1 公头 带线",
+      "link": "https://item.taobao.com/item.htm?id=542335106616",
+      "note": "Board pigtail only. Confirm polarity and wire rating.",
+      "reference": "https://tao.hooos.com/goods_542335106616.html"
+    }
+  ],
+  "START button": [
+    {
+      "query": "12mm 金属按钮 常开 自复位",
+      "note": "Select momentary normally open. Avoid the latching option.",
+      "reference": "https://tao.hooos.com/goods_576741944493.html"
+    }
+  ],
+  "Low-voltage latch parts": [
+    {
+      "query": "IRF4905 P沟道 MOS管 TO220",
+      "note": "Optional latch. Cost all components together and count the five sensor filters only once.",
+      "reference": "https://tao.hooos.com/goods_W8xnRa8Cot2B5RgjMXharBcQta-d8ZBBDFn3zXGVzcPe.html"
+    },
+    {
+      "query": "2N3904 NPN 三极管 TO92",
+      "note": "Check pinout and package.",
+      "reference": "https://tao.hooos.com/goods_590070718175.html"
+    },
+    {
+      "query": "金属膜电阻 10K 1K 100K",
+      "link": "https://item.taobao.com/item.htm?id=566425705802",
+      "note": "Three 10 kΩ, one 1 kΩ and one 100 kΩ for latch only.",
+      "reference": "https://tao.hooos.com/goods_566425705802.html"
+    },
+    {
+      "query": "22K 金属膜电阻 1%",
+      "note": "One 22 kΩ resistor."
+    },
+    {
+      "query": "1uF 电容 直插",
+      "note": "One 1 µF capacitor. Check type and rating."
+    }
+  ],
+  "Servo hub / perfboard": [
+    {
+      "query": "5x7cm 洞洞板 2.54mm",
+      "note": "One 50 × 70 mm board. Check usable hole count and header orientation. Confirm the power distribution separately.",
+      "reference": "https://tao.hooos.com/goods_522684567305.html"
+    },
+    {
+      "query": "5264 3P 2.54mm 直针座",
+      "link": "https://item.taobao.com/item.htm?id=36990706513",
+      "note": "Eight 3-pin board headers. Confirm actual pitch and latch orientation.",
+      "reference": "https://tao.hooos.com/goods_36990706513.html"
+    },
+    {
+      "query": "2.54mm 单排针 直针",
+      "link": "https://item.taobao.com/item.htm?id=528139479302",
+      "note": "Select male headers for the perfboard.",
+      "reference": "https://tao.hooos.com/goods_528139479302.html"
+    }
+  ],
+  "Wire": [
+    {
+      "query": "16AWG 硅胶线 红黑",
+      "note": "16 AWG lead. Confirm silicone insulation, copper conductor and colours. Allow 2 m of red/black wire.",
+      "reference": "https://oshwhub.com/qsszbsc/class-d-quasi-hifi-power-amplifi"
+    },
+    {
+      "query": "28AWG 硅胶线 四色",
+      "note": "Allow 5 m of four-colour sensor wire.",
+      "reference": "https://tao.hooos.com/goods_oRDab5zsrtK9aO0GKrcDDJsntN-KaykkBHj29QGXaKu5.html"
+    }
+  ],
+  "PETG filament": [
+    {
+      "query": "天瑞 PETG 1.75mm 1kg",
+      "note": "Choose 1.75 mm PETG, 1 kg net. Confirm the spool size against the slicer estimate.",
+      "reference": "https://oshwhub.com/aknice/5.1wu-xian-huan-rao-yin-xiang"
+    }
+  ],
+  "TPU filament": [
+    {
+      "query": "TPU 95A 1.75mm 500g 打印耗材",
+      "note": "Verify 95A hardness, 1.75 mm diameter and 500 g net. Use the search if hardness is unspecified.",
+      "reference": "https://pashiran.tistory.com/1102"
+    }
+  ],
+  "Tendon": [
+    {
+      "query": "8编 大力马 PE线 100磅 100米",
+      "note": "Confirm UHMWPE, 8 strands, 100 lb and 0.55–0.60 mm actual diameter. A line number alone is insufficient.",
+      "reference": "https://tao.hooos.com/goods_525398967663.html"
+    }
+  ],
+  "PTFE liner": [
+    {
+      "query": "PTFE 四氟管 内径1 外径2",
+      "note": "Request 5 m of PTFE with a 1 mm bore and 2 mm outside diameter. Confirm the dimension order.",
+      "reference": "https://tao.hooos.com/goods_535558451500.html"
+    }
+  ],
+  "Cable housing": [
+    {
+      "query": "自行车 变速线管 4mm 带内衬",
+      "note": "Choose lined 4 mm shift housing. Confirm usable lengths for the cut list and 3 m total.",
+      "reference": "https://tao.hooos.com/goods_535569673009.html"
+    }
+  ],
+  "Housing ferrules": [
+    {
+      "query": "自行车 变速线管帽 4mm",
+      "note": "Select 4 mm shift caps. Verify 4.9 mm outside diameter against the 5.1 mm pockets. Order at least 26.",
+      "reference": "https://tao.hooos.com/goods_561074236100.html"
+    }
+  ],
+  "Tensioning screws": [
+    {
+      "query": "自行车 刹把 微调螺丝 M5 空心 带螺母",
+      "note": "Require a hollow M5 × 0.8 threaded adjuster with lock ring. Check thread, length and bore before ordering 13."
+    }
+  ],
+  "M5 nuts": [
+    {
+      "query": "DIN934 M5 六角螺母 正牙",
+      "note": "Check M5 × 0.8, 8 mm across flats and 4 mm thick. Reserve 13 for the blocks.",
+      "reference": "https://tao.hooos.com/goods_610328470527.html"
+    }
+  ],
+  "Redirect bearings": [
+    {
+      "query": "V623ZZ 3x12x4 V型槽 走线轴承",
+      "note": "Ask for a drawing showing 3 × 12 × 4 mm and a V groove. Reject a plain 623 bearing or a 10 mm outside diameter. Need 13.",
+      "reference": "https://tao.hooos.com/goods_532647952379.html"
+    }
+  ],
+  "Pivot pins": [
+    {
+      "query": "3mm 淬火 圆柱销 定位销",
+      "note": "Select hardened 3 mm dowels. Buy the seven lengths in the BOM and confirm available tolerances.",
+      "reference": "https://www.buy2taobao.com/ms/taobao/item/5214073099.html"
+    },
+    {
+      "query": "淬火 圆柱销 3x20mm",
+      "note": "5 × 3 mm diameter, 20 mm long."
+    },
+    {
+      "query": "淬火 圆柱销 3x18mm",
+      "note": "4 × 3 mm diameter, 18 mm long."
+    },
+    {
+      "query": "淬火 圆柱销 3x16mm",
+      "note": "6 × 3 mm diameter, 16 mm long."
+    },
+    {
+      "query": "淬火 圆柱销 3x13mm",
+      "note": "4 × 3 mm diameter, 13 mm long."
+    },
+    {
+      "query": "淬火 圆柱销 3x12mm",
+      "note": "1 × 3 mm diameter, 12 mm long."
+    },
+    {
+      "query": "淬火 圆柱销 3x8mm",
+      "note": "5 × 3 mm diameter, 8 mm long."
+    },
+    {
+      "query": "淬火 圆柱销 3x5mm",
+      "note": "1 × 3 mm diameter, 5 mm long."
+    }
+  ],
+  "Small pins": [
+    {
+      "query": "圆柱销 2x5mm",
+      "note": "Three 2 × 5 mm spread lever pins. Add the smaller anchor pins below.",
+      "reference": "https://tao.hooos.com/goods_640632356988.html"
+    },
+    {
+      "query": "圆柱销 1.5x8mm",
+      "link": "https://item.taobao.com/item.htm?id=640632356988",
+      "note": "Nine anchor pins. Trim each to fit.",
+      "reference": "https://tao.hooos.com/goods_640632356988.html"
+    }
+  ],
+  "Screws": [
+    {
+      "query": "304 内六角 圆柱头 螺丝 M3",
+      "note": "For the M3 socket screws, order 8 mm ×20, 10 mm ×6, 12 mm ×14, 16 mm ×1 and 18 mm ×6. Additional screws appear separately.",
+      "reference": "https://buy2taobao.com/zh-CHT/taobao/item/16454439902.html"
+    },
+    {
+      "query": "M2.5x6 内六角 圆柱头 螺丝",
+      "link": "https://item.taobao.com/item.htm?id=16454439902",
+      "note": "Four socket screws.",
+      "reference": "https://buy2taobao.com/zh-CHT/taobao/item/16454439902.html"
+    },
+    {
+      "query": "M2x3 内六角 紧定螺丝",
+      "link": "https://item.taobao.com/item.htm?id=543909038875",
+      "note": "One set screw. Verify point style.",
+      "reference": "https://tao.hooos.com/goods_543909038875.html"
+    },
+    {
+      "query": "M3x12 沉头螺丝 DIN7991",
+      "link": "https://item.taobao.com/item.htm?id=521539089511",
+      "note": "One countersunk axle screw.",
+      "reference": "https://tao.hooos.com/goods_521539089511.html"
+    },
+    {
+      "query": "M3 0.5mm 精密调整垫片",
+      "note": "Optional 26 bearing shims. Check inner and outer diameters.",
+      "reference": "https://tao.hooos.com/goods_4Vzer4njUgtNRvm2bGKHwQBcNtg-ejZ00KFX3b39QGDUD.html"
+    },
+    {
+      "query": "M2 M2.5 M3 六角螺母 套装",
+      "note": "Match thread sizes to the screw assortment."
+    },
+    {
+      "query": "M2 M2.5 M3 平垫圈 套装",
+      "note": "Check washer thicknesses against the assembly."
+    }
+  ],
+  "Servo mounting screw packs": [
+    {
+      "query": "M3x8 沉头内六角螺丝 DIN7991",
+      "note": "28 countersunk horn screws. Measure length including head. Also obtain 28 case screws below.",
+      "reference": "https://tao.hooos.com/goods_521539089511.html"
+    },
+    {
+      "query": "PA2x5 盘头 十字 自攻螺丝",
+      "note": "28 pan-head case screws. Confirm thread form and pilot depth with the servo supplier.",
+      "reference": "https://tao.hooos.com/goods_84jarpint9zKzWAo0HgKaubt8-oMZ778FByjOOKwmiJ.html"
+    }
+  ],
+  "Long M3 screws": [
+    {
+      "query": "304 M3x30 内六角 圆柱头",
+      "note": "Six 30 mm socket heads. Check availability of this length in 304 stainless.",
+      "reference": "https://tao.hooos.com/goods_19031733228.html"
+    }
+  ],
+  "Heat-set inserts": [
+    {
+      "query": "热熔铜螺母 M3 5 4.6 3D打印",
+      "note": "Confirm heat-set profile, M3 thread, 5 mm length and 4.6 mm outside diameter. Test one pilot before printing all parts.",
+      "reference": "https://tao.hooos.com/goods_GKXQ96ZMS8tYkrxgk6BsYYmCQtJ-ZWRNNbuGdowJQdphq.html"
+    }
+  ],
+  "Extension springs": [
+    {
+      "query": "微型 拉簧 外径3mm 带钩",
+      "note": "Custom spring supplier. Request nine extension springs. Specify 3 mm outside diameter, hook geometry and approximately 1 N/mm.",
+      "reference": "https://tao.hooos.com/goods_600672962688.html"
+    },
+    {
+      "query": "微型 拉伸弹簧 外径3mm 短拉簧",
+      "note": "DIP body ≤8 mm, PIP ≤14 mm. Verify thumb spring length separately."
+    }
+  ],
+  "Kit A compression springs": [
+    {
+      "query": "压缩弹簧 0.3x4x15",
+      "note": "Alternatives to Kit A. Two spread springs, 0.3 mm wire × 4 mm OD × 15 mm free length. Check both rates and coil counts.",
+      "reference": "https://tao.hooos.com/goods_2GBxyVdtotgVydOJwqfaKdhDtD-oMZ778FBAn4Apb5i45.html"
+    },
+    {
+      "query": "压缩弹簧 0.5x6x20",
+      "note": "Six returns, 0.5 mm wire × 6 mm OD × 20 mm free length. Price both sizes as a set.",
+      "reference": "https://tao.hooos.com/goods_Q23Jya8UQtB0ZQNrxOiXQGSatQ-oMZ778FBAn4Apb5i45.html"
+    }
+  ],
+  "Feet": [
+    {
+      "query": "自粘 橡胶脚垫 圆形 12mm",
+      "note": "Check the diameter is 12 mm and adhesive is included.",
+      "reference": "https://tao.hooos.com/goods_626062804142.html"
+    }
+  ],
+  "Consumables": [
+    {
+      "query": "尼龙扎带 3x150",
+      "note": "Check width and pack size. Add both adhesive types below.",
+      "reference": "https://buy2taobao.com/zh-CHS/taobao/item/41578411223.html"
+    },
+    {
+      "query": "502 瞬干胶 稀型",
+      "link": "https://item.taobao.com/item.htm?id=630389153806",
+      "note": "Check for low viscosity.",
+      "reference": "https://tao.hooos.com/goods_630389153806.html"
+    },
+    {
+      "query": "瞬干胶 啫喱 凝胶型",
+      "note": "Select a gel formulation.",
+      "reference": "https://tao.hooos.com/goods_5BJ5Xz3hxtyvqR56mdu70NiMtV-3RZ770F000WzW03hqB.html"
+    }
+  ],
+  "Servo bus leads": [
+    {
+      "query": "5264 3P 双头 总线舵机线",
+      "note": "Check three pins, pitch, pin order, conductor rating and routed length. Subtract any compatible leads shipped with servos.",
+      "reference": "https://gitextract.com/timqian/bambot"
+    }
+  ],
+  "GoPro HERO5 Frame": [
+    {
+      "query": "GoPro HERO5 Black 保护边框 标准",
+      "note": "Check HERO5 Black dimensions and mounting fingers. Exclude Session frames.",
+      "reference": "https://tao.hooos.com/goods_rXj4WJWeCOtVeoG5p5zF66zhqtZ-oMZ778FeOOzKAJjI4d.html"
+    }
+  ],
+  "GoPro pivot fastener": [
+    {
+      "query": "M5x25 圆柱头 内六角螺丝",
+      "note": "Choose 25 mm under the head. Add a matching nut and washer. Check clamping on the fitted frame.",
+      "reference": "https://www.buy2taobao.com/zh-CHS/taobao/item/15865454853.html"
+    },
+    {
+      "query": "DIN934 M5 六角螺母",
+      "link": "https://item.taobao.com/item.htm?id=610328470527",
+      "note": "One nut. Check spare stock from the captive nut pack.",
+      "reference": "https://tao.hooos.com/goods_610328470527.html"
+    },
+    {
+      "query": "M5 平垫圈 不锈钢",
+      "note": "One flat washer.",
+      "reference": "https://tao.hooos.com/goods_k3V7Mxz0SYtaYjJaeyYTG6JUPtJ-63XvvVcdzkY5VaiK.html"
+    }
+  ],
+  "Longer cover screws": [
+    {
+      "query": "M3x18 内六角 圆柱头 螺丝",
+      "note": "Two additional 18 mm screws and two 1 mm head washers. These replace two short cover screws.",
+      "reference": "https://tao.hooos.com/goods_19031733228.html"
+    },
+    {
+      "query": "M3 平垫片 厚1mm",
+      "note": "Two head washers, 1 mm thick.",
+      "reference": "https://tao.hooos.com/goods_k3V7Mxz0SYtaYjJaeyYTG6JUPtJ-63XvvVcdzkY5VaiK.html"
+    }
+  ],
+  "Tower-to-base screws": [
+    {
+      "query": "M3x10 内六角 圆柱头 螺丝",
+      "note": "Four additional 10 mm screws. Combine with the general screw order if the pack contains enough.",
+      "reference": "https://tao.hooos.com/goods_19031733228.html"
+    }
+  ],
+  "Arm flange fasteners / adapter": [
+    {
+      "query": "机器人 法兰 转接板 来图加工",
+      "note": "Quote only after selecting the robot and confirming its bolt pattern, threads, material and plate drawing.",
+      "reference": "https://tao.hooos.com/goods_YJe3ZwQtptXKQ63vBjHWa8u2t6-bWZ332uv7W7q4GeIo.html"
+    }
+  ],
+  "Raspberry Pi and USB lead": [
+    {
+      "query": "树莓派 4B 开发板",
+      "note": "Optional host example. Confirm model and power before ordering a data cable.",
+      "reference": "https://developer.cloud.tencent.com/article/2219404"
+    },
+    {
+      "query": "USB 数据线 ESP32",
+      "note": "Match both connectors to the host and controller. Check data support."
+    },
+    {
+      "query": "树莓派 4B 电源 USB-C",
+      "note": "Only for the example Pi 4B. Match supply to selected board."
+    }
+  ],
+  "GoPro HERO5 camera / storage": [
+    {
+      "query": "GoPro HERO5 Black 运动相机",
+      "note": "Optional camera. Verify the model, condition and included accessories before buying a frame."
+    },
+    {
+      "query": "GoPro HERO5 Black 电池",
+      "note": "Confirm camera compatibility and pack condition."
+    },
+    {
+      "query": "运动相机 microSD 存储卡",
+      "note": "Verify capacity and speed for the chosen recording mode.",
+      "reference": "https://tao.hooos.com/goods_537132554286.html"
+    }
+  ]
+}

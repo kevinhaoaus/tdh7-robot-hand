@@ -70,6 +70,14 @@ It includes factory servo screws, horn spacers, camera/base hardware and a print
 
 Enter unit prices in column F. A numeric price, including zero, replaces the fallback in K. Column L shows the allowance still applied. The cost plan shows INCOMPLETE if a required item has neither a price nor an allowance.
 
+### Shopping on Taobao
+
+Open column I of the [workbook](bom/TDH7_BOM.xlsx) or the Link column of the [CSV](bom/TDH7_BOM.csv). Each row identifies a Taobao item or a Chinese search. The **Taobao** tab groups components by BOM number and includes backup searches, selection notes and sources. For bundled rows, enter the combined cost once on the BOM. The CSV includes the primary link and selection note for each purchase row.
+
+The links were researched on 17 December 2026 using published parts lists and indexed product catalogs. Item pages may offer several variants. Check stock, pack size, shipping and price before ordering. Confirm the 7.4 V C001 servo, the 3 × 12 × 4 mm V-groove bearing and the servo connector pinout. Power distribution and the robot flange still need design decisions. The USD figures above remain historical estimates.
+
+The main links live in `bom/bom_items.json`. In `bom/taobao.json`, the first entry for each item gives its search terms and selection notes. Later entries cover individual components or alternatives. Keep the primary search URL in sync when editing search-only rows.
+
 For persistent edits use `bom/bom_items.json` and `bom/budget_allowances.json` (USD per purchase unit). Regenerating overwrites workbook edits. Printed quantities and mass estimates come from `docs/parts.json` via the CAD catalog. `python bom/make_bom.py` rebuilds the CSV and workbook
 using Artifact Tool (available in the Codex runtime; outside it, set
 `TDH7_NODE_MODULES` to a node_modules directory containing `@oai/artifact-tool`).
